@@ -1,5 +1,50 @@
 [
   {
+    "id": "omaveloxolone-tek-olgu-2026",
+    "drug": "skyclarys",
+    "topic_label": "Hakemli yayın · Tek hastalık olgu sunumu",
+    "iso": "2026-11-27",
+    "homepage_added_iso": "2026-11-29",
+    "date": "27 Kasım 2026",
+    "title": "Tek hastaya ait omaveloxolone olgu sunumu: ölçülen değişimler neden genellenemez?",
+    "summary": "El Lahawi ve çalışma arkadaşları, 23 yaşındaki tek bir FA hastasında altı aylık omaveloxolone izlemi sırasında mFARS puanının 62'den 55,5'e ve sol ventrikül ejeksiyon fraksiyonunun yüzde 55–60'tan yüzde 65'e değiştiğini bildirdi. Kontrol grubu, kör değerlendirme ve bağımsız doğrulama bulunmadığından bu gözlem tedavinin nörolojik veya kardiyak iyileşmeye neden olduğunu göstermez.",
+    "primary_source": [
+      "Clinical Case Reports · El Lahawi ve ark. · Hakemli olgu sunumu",
+      "https://pubmed.ncbi.nlm.nih.gov/43105379/"
+    ],
+    "source_review": {
+      "checked_on": "2026-11-29",
+      "checked_label": "29 Kasım 2026"
+    },
+    "sections": [
+      [
+        "Yayın ve kanıt düzeyi nedir?",
+        "El Lahawi ve çalışma arkadaşlarının hakemli makalesi 27 Kasım 2026'da Clinical Case Reports dergisinde yayımlandı. Bu metin, araştırmacıların tek bir hastaya ilişkin bulgularının Türkçe özetidir. Bildirilen kişi çocuklukta başlayan, genetik olarak doğrulanmış Friedreich ataksisi bulunan, 23 yaşında ve tekerlekli sandalye kullanan bir kadındı. Omaveloxolone 27 Mayıs 2025'te 150 mg/gün dozunda başlandı ve altı ay izlendi. Kanıt düzeyi tek hastalık olgu sunumudur; klinik çalışma, kontrollü gerçek yaşam kohortu veya düzenleyici değerlendirme değildir."
+      ],
+      [
+        "Nörolojik ölçümde ne bildirildi?",
+        "Araştırmacılar toplam mFARS puanının başlangıçta 62 iken altıncı ayda 55,5 olduğunu, yani 6,5 puan azaldığını bildirdi; düşük puan daha az nörolojik bozulmayı ifade eder. Konuşma, göz hareketleri ve üst ekstremite koordinasyonunda gözlenen değişikliklerin en belirgin alanlar olduğu yazıldı. Ancak aynı dönemde konuşma terapisi uygulandı, değerlendirme kör değildi, karşılaştırma grubu yoktu ve video gibi bağımsız nesnel belgeleme yayımlanmadı. Bu nedenle değişimin ne kadarının ilaçtan, ölçüm değişkenliğinden, eşlik eden terapiden veya başka etkenlerden kaynaklandığı ayrılamaz."
+      ],
+      [
+        "Kalp bulgusu nasıl yorumlanmalı?",
+        "Makale, sol ventrikül ejeksiyon fraksiyonunun başlangıçtaki yüzde 55–60 aralığından altıncı ayda yüzde 65'e çıktığını bildirdi. Bu tek ekokardiyografi izlemi omaveloxolone'un FA kardiyomiyopatisini iyileştirdiğini kanıtlamaz. Eşzamanlı kontrol, seri ölçüm dağılımı ve diğer kalp yapısı ölçümleri sunulmadığından gözlem; ölçüm değişkenliği, klinik durum ve eşlik eden bakım gibi etkenlerden ayrılamaz. Ruhsatlı nörolojik kullanım alanından ayrı bir kardiyak etkinlik sonucu çıkarılmamalıdır."
+      ],
+      [
+        "Güvenlilik açısından ne oldu?",
+        "Tedavinin ilk ayında AST 16,3'ten 86 U/L'ye, ALT 12'den 54 U/L'ye yükseldi. Omaveloxolone geçici olarak durduruldu; enzimler bir ay içinde normale döndükten sonra tedavi yeniden başlandı ve yazarlar sonraki dönemde başka karaciğer anormalliği bildirmedi. Bu tek kişilik izlem, seyrek veya uzun dönem güvenlilik sorunlarını dışlamaz. Karaciğer testleri ve tedavi kesme ya da yeniden başlama kararları ruhsat bilgisi ve hekim gözetimiyle yürütülmelidir."
+      ],
+      [
+        "Hastalar için ne anlama geliyor?",
+        "Olgu, daha ileri işlev kaybı bulunan bir kişide yapılandırılmış nörolojik ölçüm ve kalp izleminin nasıl raporlandığına dair bir klinik gözlem sağlar. Fakat tek bir kişinin sonucu, başka bir kişinin aynı yanıtı vereceğini öngöremez ve mevcut ruhsatı, doz önerisini ya da izlem gerekliliklerini değiştirmez. Tedavinin nörolojik ve özellikle kardiyak etkisini değerlendirmek için daha büyük, karşılaştırmalı ve daha uzun süreli veriler gerekir; kişiler bu yayına dayanarak tedavilerini kendi başlarına değiştirmemelidir."
+      ],
+      [
+        "Başlıca sınırlamalar",
+        "Yayın tek hastaya dayanıyor; plasebo veya eşzamanlı doğal seyir grubu, kör değerlendirici ve bağımsız tekrar yok. Tam genetik rapor ile eski beyin görüntüleri kurumun kayıt sistemi değişikliği nedeniyle erişilebilir değildi; GAA tekrar uzunluğu doğrulanamadı. Altı aylık takip kısa, konuşma terapisi önemli bir karıştırıcı ve mFARS ile ekokardiyografi ölçümlerinin tekrarlanabilirliği bu olguda gösterilmedi. Yazarların 'iyileşme' yorumu nedensellik kanıtı değildir."
+      ]
+    ],
+    "category": "publication"
+  },
+  {
     "id": "meg-motor-fizyoloji-2026",
     "topic_label": "Hakemli yayın · MEG ve motor fizyoloji",
     "iso": "2026-11-19",
