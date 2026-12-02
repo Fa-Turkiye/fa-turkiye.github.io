@@ -57,7 +57,7 @@
       ],
       [
         "Düzenleyici süreç nerede?",
-        "FDA, Ağustos 2025’te başvuru için ek kontrollü çalışma gerektiğini bildiren bir Complete Response Letter verdi. Bu, ilacın onaylandığı anlamına gelmez. PTC’nin 2026 üçüncü çeyrek raporu, yeni PROVE-FA çalışmasının üçüncü çeyrekte başlatıldığını bildiriyor. Amaç, gelecekte yeniden yapılabilecek ruhsat başvurusunu destekleyecek ek kanıt üretmektir; yeniden başvuru ve onay tarihleri kesin değildir."
+        "FDA’nın 18 Ağustos 2025 tarihli Complete Response Letter belgesi, MOVE-FA’nın önceden belirlenmiş birincil mFARS sonlanımında ve temel ikincil etkinlik sonlanımlarında istatistiksel olarak anlamlı fark göstermediğini; başvurunun yeterli etkinlik kanıtı sağlamadığını bildiriyor. FDA ayrıca yeniden başvuruyu desteklemek için ek, yeterli ve iyi kontrollü çalışma gerektiği sonucuna vardı. Bu mektup vatiquinone’un onaylandığı anlamına gelmez. PTC’nin 2026 üçüncü çeyrek raporu, yeni PROVE-FA çalışmasının üçüncü çeyrekte başlatıldığını bildiriyor. Amaç, gelecekte yeniden yapılabilecek ruhsat başvurusunu destekleyecek ek kanıt üretmektir; yeniden başvuru ve onay tarihleri kesin değildir."
       ],
       [
         "PROVE-FA’nın tasarımı ve ölçümleri",
@@ -74,6 +74,10 @@
     ],
     "sources": [
       [
+        "FDA: vatiquinone Complete Response Letter · 18 Ağustos 2025",
+        "https://download.open.fda.gov/crl/CRL_NDA220049_20250818.pdf"
+      ],
+      [
         "FARA: vatiquinone ve MOVE-FA geçmişi",
         "https://www.curefa.org/drug-development/vatiquinone-ptc-743/"
       ],
@@ -85,7 +89,11 @@
         "FARA: PROVE-FA ölçütleri, merkezler ve iletişim",
         "https://www.curefa.org/clinical-studies/long-term-efficacy-study-of-vatiquinone-for-the-treatment-of-friedreichs-ataxia-prove-fa/"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_on": "2026-12-02",
+      "checked_label": "2 Aralık 2026"
+    }
   },
   "nomlabofusp": {
     "title": "Nomlabofusp: frataxin yerine koyma, uzun dönem veriler ve FORWARD-FA",

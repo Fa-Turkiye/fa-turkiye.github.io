@@ -659,6 +659,7 @@
     "id": "vatiquinone-prove",
     "date": "29 Ekim 2026",
     "iso": "2026-10-29",
+    "updated_iso": "2026-12-02",
     "drug": "vatiquinone",
     "title": "PROVE-FA için şirket ve merkez durumları neden farklı görünüyor?",
     "summary": "PTC çalışmanın üçüncü çeyrekte başlatıldığını bildirirken FARA henüz alım yok durumunu gösteriyor. Merkeze başvuru öncesi teyit gerekiyor.",
@@ -669,7 +670,7 @@
       ],
       [
         "Yeni araştırma neden gerekli?",
-        "MOVE-FA genel grubunda birincil sonlanım karşılanmamıştı. Bazı alt ölçeklerde olumlu bulgular açıklansa da FDA 2025 yanıtında ek yeterli ve iyi kontrollü çalışma gerekliliğini bildirdi. PROVE-FA, yeniden başvuruya destek olabilecek ek kanıt üretmeyi amaçlıyor. Yeni tasarımın varlığı, önceki ana sonucun değiştiği anlamına gelmez."
+        "FDA’nın 18 Ağustos 2025 tarihli Complete Response Letter belgesi, MOVE-FA’nın önceden belirlenmiş birincil mFARS sonlanımında ve temel ikincil etkinlik sonlanımlarında vatiquinone ile plasebo arasında istatistiksel olarak anlamlı fark göstermediğini bildiriyor. FDA, mevcut başvurunun yeterli etkinlik kanıtı sağlamadığı ve yeniden başvuruyu desteklemek için ek, yeterli ve iyi kontrollü bir çalışma gerektiği sonucuna vardı. Bazı alt ölçeklerde açıklanan olumlu bulgular bu ana sonucu değiştirmez. PROVE-FA, yeniden başvuruya destek olabilecek ek kanıt üretmeyi amaçlıyor; yeni tasarımın varlığı onay veya kanıtlanmış klinik yarar anlamına gelmiyor."
       ],
       [
         "Kayıtlardaki fark nasıl yorumlanmalı?",
@@ -684,6 +685,10 @@
       "PTC Therapeutics",
       "https://clinicaltrials.ptcbio.com/trials/PTC743-FA-304"
     ],
+    "source_review": {
+      "checked_on": "2026-12-02",
+      "checked_label": "2 Aralık 2026"
+    },
     "category": "clinical"
   },
   {

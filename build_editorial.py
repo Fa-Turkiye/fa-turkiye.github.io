@@ -120,6 +120,19 @@ for key, item in profiles.items():
             if len(re.findall(pattern, existing, flags=re.S)) != 1:
                 raise ValueError(f'{filename}: gelişme çizelgesi bulunamadı')
             existing = re.sub(pattern, lambda _: treatment_updates(key), existing, count=1, flags=re.S)
+            if key == 'vatiquinone':
+                old_review = '<time datetime="2026-11-01">1 Kasım 2026</time>'
+                existing = existing.replace(old_review, '<time datetime="2026-12-02">2 Aralık 2026</time>', 1)
+                regulatory_pattern = r'(<section id="bolum-3" class="article-section"><h2>Düzenleyici süreç nerede\?</h2><p>).*?(</p></section>)'
+                if len(re.findall(regulatory_pattern, existing, flags=re.S)) != 1:
+                    raise ValueError('ilac-vatiquinone.html: düzenleyici süreç bölümü bulunamadı')
+                existing = re.sub(regulatory_pattern, lambda match: match.group(1) + esc(item['sections'][2][1]) + match.group(2), existing, count=1, flags=re.S)
+                fda_source = source_anchor(item['sources'][0])
+                if item['sources'][0][1] not in existing:
+                    source_list = '<section id="kaynaklar" class="article-section article-sources"><h2>Kaynaklar ve doğrulama</h2><ol>'
+                    if source_list not in existing:
+                        raise ValueError('ilac-vatiquinone.html: kaynak listesi bulunamadı')
+                    existing = existing.replace(source_list, source_list + f'<li>{fda_source}</li>', 1)
             path.write_text(existing, encoding='utf-8')
         continue
     body = article_body(item['title'],item['status'],item['sections'],item['sources'],'İlaç kütüphanesi','ilaclar.html',sponsors[key],more,studies=study_centers.dossier(key), updates=treatment_updates(key), quick=quick, **review)
@@ -202,7 +215,8 @@ for n in news:
     reviewed = review.get('checked_label', '1 Kasım 2026')
     if review:
         followup = 'Sonraki açıklamalar için ilaç dosyasına bakabilirsiniz.' if drug else 'Sonraki çalışmalar için haber arşivini ve klinik araştırma rehberini izleyebilirsiniz.'
-        scope_text = f'Gelişmenin tarihi {n["date"]}. Kaynaklar {reviewed} tarihinde kontrol edildi. {followup}'
+        revised = f' Haber {date_label(date.fromisoformat(n["updated_iso"]))} tarihinde güncellendi.' if n.get('updated_iso') else ''
+        scope_text = f'Gelişmenin tarihi {n["date"]}.{revised} Kaynaklar {reviewed} tarihinde kontrol edildi. {followup}'
     else:
         scope_text = f'Gelişmenin tarihi: {n["date"]}. Bu haber 1 Kasım 2026 kaynak kontrolüyle hazırlanmıştır; sonraki açıklamalar için ilgili ilaç dosyasına bakın.'
     sections = [('Haber tarihi ve kapsamı', scope_text)] + n['sections']
@@ -219,16 +233,22 @@ gvbody = article_body('GV101 için klinik araştırma izni: ne değişti, ne hen
 
 ordered_news = sorted(news, key=lambda item: item['iso'], reverse=True)
 gvcard = '<article class="card dossier-card" data-news-category="clinical" data-news-drug="gv101"><span class="badge">Klinik araştırma</span> <time class="badge" datetime="2026-08-11">11 Ağustos 2026</time><h2><a href="haber-gv101.html">GV101 için FA klinik araştırma izni</a></h2><p>ROCK2 hedefi, planlanan araştırma ve henüz doğrulanmayan katılım bilgileri.</p><a class="textlink" href="haber-gv101.html">Haberin tamamını oku →</a></article>'
+def archive_revised(item):
+    if not item.get('updated_iso'):
+        return ''
+    return f' <small>· {date_label(date.fromisoformat(item["updated_iso"]))} tarihinde güncellendi</small>'
+
 newscards = ''.join(
     (gvcard if n['iso'] < '2026-08-11' and (i == 0 or ordered_news[i - 1]['iso'] >= '2026-08-11') else '')
-    + f'<article class="card dossier-card" data-news-category="{esc(n["category"])}" data-news-drug="{esc(n.get("drug", ""))}"><span class="badge">{esc(news_categories[n["category"]])}</span> <time class="badge" datetime="{n["iso"]}">{n["date"]}</time><h2><a href="haber-{n["id"]}.html">{esc(n["title"])}</a></h2><p>{esc(n["summary"])}</p><a class="textlink" href="haber-{n["id"]}.html">Haberin tamamını oku →</a></article>'
+    + f'<article class="card dossier-card" data-news-category="{esc(n["category"])}" data-news-drug="{esc(n.get("drug", ""))}"><span class="badge">{esc(news_categories[n["category"]])}</span> <time class="badge" datetime="{n["iso"]}">{n["date"]}</time>{archive_revised(n)}<h2><a href="haber-{n["id"]}.html">{esc(n["title"])}</a></h2><p>{esc(n["summary"])}</p><a class="textlink" href="haber-{n["id"]}.html">Haberin tamamını oku →</a></article>'
     for i, n in enumerate(ordered_news)
 )
 def home_news_card(item):
     drug = item.get('drug')
     label, url = item.get('primary_source') or profiles[drug]['sources'][0]
     dossier = f'<a href="ilac-{drug}.html">{esc(names[drug])} dosyası</a>' if drug else '<a href="klinik-arastirmalar.html">Klinik araştırma rehberi</a>'
-    revised = f' <small>· {date_label(date.fromisoformat(item["homepage_updated_iso"]))} tarihinde güncellendi</small>' if item.get('homepage_updated_iso') else ''
+    revised_iso = item.get('homepage_updated_iso') or item.get('updated_iso')
+    revised = f' <small>· {date_label(date.fromisoformat(revised_iso))} tarihinde güncellendi</small>' if revised_iso else ''
     return f'''<article class="news-card">
       <p class="news-card-meta"><time datetime="{esc(item['iso'])}">{esc(item['date'])}</time> · {esc(news_categories[item['category']])}{revised}</p>
       <h3><a href="haber-{item['id']}.html">{esc(item['title'])}</a></h3>
