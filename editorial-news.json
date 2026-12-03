@@ -1,5 +1,50 @@
 [
   {
+    "id": "omaveloxolone-5-yil-eslestirilmis-analiz-2026",
+    "drug": "skyclarys",
+    "topic_label": "Hakemli yayın · Uzun dönem dış kontrollü analiz",
+    "iso": "2026-12-01",
+    "homepage_added_iso": "2026-12-03",
+    "date": "1 Aralık 2026",
+    "title": "Omaveloxolone için beş yıla uzanan analiz: ilerleme daha yavaştı, karşılaştırma randomize değildi",
+    "summary": "Lynch ve çalışma arkadaşları, MOXIe açık etiketli uzatmasındaki omaveloxolone grubunu tedavisiz FACOMS doğal seyir katılımcılarıyla eşleştirdi. Dördüncü yılda ortalama mFARS artışı 4,2 ve 7,8 puandı; 3,6 puanlık fark daha yavaş nörolojik ilerlemeyle uyumluydu. Analiz sonradan planlandı, eşzamanlı randomize plasebo kolu yoktu ve dördüncü yılda FACOMS izlem sayısı yarıdan fazla azaldı.",
+    "primary_source": [
+      "Neurology and Therapy · Lynch ve ark. · Hakemli özgün araştırma",
+      "https://link.springer.com/article/10.1007/s40120-026-01070-3"
+    ],
+    "source_review": {
+      "checked_on": "2026-12-03",
+      "checked_label": "3 Aralık 2026"
+    },
+    "sections": [
+      [
+        "Yayın ve kanıt düzeyi nedir?",
+        "David R. Lynch (Children's Hospital of Philadelphia), Christian Rummey ve çok kurumlu araştırma ekibinin hakemli makalesi 1 Aralık 2026'da Neurology and Therapy dergisinde yayımlandı. Bu metin, ilgili makaledeki araştırmacı bulgularının Türkçe özetidir. Çalışma yeni bir randomize klinik deney değil; tamamlanan MOXIe açık etiketli uzatmasının verilerini tedavisiz FACOMS doğal seyir kohortuyla sonradan planlanmış eğilim skoru eşleştirmesiyle karşılaştıran gözlemsel dış kontrollü bir analizdir. Kanıt düzeyi uzun dönem klinik takip analizidir; tedavinin ruhsatını veya onaylı kullanım alanını değiştiren düzenleyici işlem değildir."
+      ],
+      [
+        "Kimler ve hangi süre karşılaştırıldı?",
+        "Birincil analiz, açık etiketli uzatma başlangıcında 16–41 yaşında ve mFARS puanı 20–80 arasında olan katılımcılara odaklandı. Omaveloxolone alan 131 kişi, yaş, cinsiyet, FA başlangıç yaşı, başlangıç mFARS ve yürüme puanı gibi ölçülen özellikler kullanılarak 131 FACOMS katılımcısıyla bire bir eşleştirildi. Ana zaman noktası uzatmanın dördüncü yılıydı; bu noktada modele veri sağlayan kişi sayısı omaveloxolone grubunda 111, FACOMS grubunda 45'ti. Ayrı bir analiz, MOXIe Part 2'den beri kesintisiz tedavi alan grupta toplam maruziyeti yaklaşık beş yıla uzattı."
+      ],
+      [
+        "mFARS sonucunda ne bulundu?",
+        "Birincil havuzlanmış karşılaştırmada dördüncü yılda ortalama mFARS artışı omaveloxolone grubunda 4,2, eşleştirilmiş FACOMS grubunda 7,8 puandı; gruplar arası fark −3,6 puandı (nominal p<0,01). Daha düşük mFARS artışı daha yavaş nörolojik işlev kaybıyla uyumludur. Kesintisiz tedavi alan ve başlangıcı MOXIe Part 2 olarak belirlenen ek analizde, yaklaşık beş yıllık sürede mFARS artışı 4,0'a karşı 10,9 puandı; fark −6,9 puandı (nominal p<0,01). Plasebodan açık etiketli omaveloxolone'a geçen alt gruptaki yön benzer olsa da fark istatistiksel anlamlılığa ulaşmadı."
+      ],
+      [
+        "Klinik iyileşme mi, ilerlemenin yavaşlaması mı?",
+        "Bildirilen ana sonuç, tedavi grubunda mFARS puanının zaman içinde yine artmasına karşın artışın dış doğal seyir grubundan daha düşük olmasıdır. Bu nedenle bulgu 'hastalık geri döndü' veya 'iyileşme sağlandı' şeklinde değil, ölçülen nörolojik ilerlemenin eşleştirilmiş karşılaştırmaya göre daha yavaş olması şeklinde yorumlanmalıdır. Çalışma yeni bir biyobelirteç sonucu bildirmiyor ve kalp işlevi, günlük yaşam ölçekleri ya da yaşam süresi üzerinde ayrı bir nedensel yarar kanıtlamıyor."
+      ],
+      [
+        "Başlıca sınırlamalar",
+        "Eşleştirme yalnızca ölçülen özellikleri dengeleyebilir; ölçülmeyen hastalık, bakım ve katılım farkları kalabilir. GAA1 tekrar uzunluğu eksik veriler nedeniyle eşleştirme değişkeni olarak kullanılmadı. FACOMS grubunda dördüncü ve beşinci yıllarda mevcut katılımcı sayısı yüzde 50'den fazla azaldı; çalışma ile doğal seyir kohortunun ziyaret sıklıkları da farklıydı. Eksik veriler istatistiksel modelle ele alındı ancak dış kontrol, eşzamanlı randomize plasebo kolunun yerini tam olarak tutmaz. Sonuçlardaki p değerleri nominaldir ve analiz sonradan planlanmıştır."
+      ],
+      [
+        "Finansman ve hastalar için anlamı",
+        "Çalışma ve yayın ücreti Biogen tarafından finanse edildi; bazı yazarlar Biogen çalışanı veya şirketle danışmanlık ve araştırma ilişkisi bildirdi. FACOMS verilerinin toplanması FARA ve FA Global Clinical Consortium tarafından desteklendi. Bulgular, omaveloxolone'un kontrollü MOXIe döneminden sonra da nörolojik ilerlemeyi yavaşlatan etkinin sürebileceğine ilişkin uzun dönem destekleyici kanıt sağlıyor. Bununla birlikte bireysel yanıtı öngörmez, tedavi değişikliği için tek başına yeterli değildir ve hekim değerlendirmesinin yerini almaz."
+      ]
+    ],
+    "category": "publication"
+  },
+  {
     "id": "omaveloxolone-tek-olgu-2026",
     "drug": "skyclarys",
     "topic_label": "Hakemli yayın · Tek hastalık olgu sunumu",
