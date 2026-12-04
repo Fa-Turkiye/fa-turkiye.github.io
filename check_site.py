@@ -136,7 +136,7 @@ def check_news(pages):
 def check_page_catalog(pages):
     entries = json.loads((ROOT / "panel" / "pages.json").read_text(encoding="utf-8"))
     paths = [entry["path"] for entry in entries]
-    root_pages = {name for name in pages if "/" not in name}
+    root_pages = set(pages)
     if set(paths) != root_pages or len(paths) != len(root_pages) or paths[0] != "index.html":
         yield "Panelin sayfa listesi yayımlanan sayfalarla eşleşmiyor."
     if any(not entry["title"].strip() for entry in entries):

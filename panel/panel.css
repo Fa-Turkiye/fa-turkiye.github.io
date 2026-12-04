@@ -170,3 +170,40 @@ body:has(#layout:not([hidden])) main { width: min(100% - 2rem, 112rem); }
 }
 #page-order button::before { content: '⠿'; color: var(--jade); }
 #page-order button[aria-current] { border-color: var(--jade); }
+
+/* A complete page canvas: content stays central, editing controls stay close. */
+.page-help { font-size: .875rem; line-height: 1.5; }
+.page-rail select { width: 100%; margin-block: .35rem 1rem; }
+.page-inspector { max-height: 86vh; overflow: auto; position: sticky; top: .75rem; }
+#page-section { min-height: 3rem; }
+.preview-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .6rem 1rem; border-bottom: 1px solid var(--line); }
+.preview-tools a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: .4rem; }
+.preview-size-label { display: flex; align-items: center; gap: .4rem; font-size: .875rem; }
+.preview-size-label select { padding: .45rem; }
+.preview-viewport { overflow: hidden; background: #070e1a; height: 70vh; min-height: 26rem; }
+.preview-viewport #page-preview { max-width: none; min-height: 0; transform-origin: top left; }
+.preview-viewport.phone #page-preview { margin-inline: auto; }
+#page-parent { margin-bottom: 1rem; font-size: .875rem; }
+#page-element-path { overflow-wrap: anywhere; }
+.page-settings { margin-block: 1rem; padding-block: .75rem; border-block-start: 1px solid var(--line); }
+.page-settings summary { cursor: pointer; font-weight: 600; }
+.page-settings[open] summary { margin-bottom: .75rem; }
+#page-styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+#page-styles label { font-size: .875rem; }
+#page-styles input, #page-styles select { margin-bottom: 0; width: 100%; }
+#page-styles input[type=color] { min-height: 44px; padding: .25rem; }
+#page-fields label { margin-top: .75rem; }
+#page-fields input[type=color] { height: 44px; }
+.danger { color: #ffc3d8; border-color: #ad6686; }
+.page-reset { margin-block: 1rem; width: 100%; }
+#page-deleted { list-style: none; padding: 0; }
+#page-deleted li { border-bottom: 1px solid var(--line); padding-bottom: .5rem; font-size: .875rem; }
+#page-deleted button { margin: .3rem 0 0; }
+@media (max-width: 1120px) { .page-inspector { position: static; max-height: none; } }
+@media (max-width: 690px) {
+  .preview-tools { padding: .6rem; }
+  .preview-tools .page-actions { width: 100%; }
+  .page-toolbar .page-actions { width: 100%; }
+  .page-inspector { order: 3; }
+  .preview-viewport { height: 60vh; min-height: 20rem; }
+}

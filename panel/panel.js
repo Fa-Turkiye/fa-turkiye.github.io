@@ -1,4 +1,4 @@
-import { createPageWorkspace } from './pages.js';
+import { createPageWorkspace } from './pages.js?v=full-editor-1';
 
 const byId = id => document.getElementById(id);
 const panelUrl = 'https://fa-turkiye.github.io/panel/';

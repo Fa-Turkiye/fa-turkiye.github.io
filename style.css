@@ -30,7 +30,7 @@ body {
   overflow-wrap: break-word;
 }
 
-[hidden] { display: none !important; }
+[hidden], [data-fa-layout-hidden] { display: none !important; }
 
 .wrap {
   width: min(1220px, calc(100% - 80px));

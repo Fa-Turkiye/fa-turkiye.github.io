@@ -266,5 +266,157 @@
   {
     "path": "haber-nbib223-kasim.html",
     "title": "Voyager, NBIB-223’ün Faz I çalışma planını güncelledi"
+  },
+  {
+    "path": "merkezler/de-1.html",
+    "title": "Almanya FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/de-2.html",
+    "title": "Almanya FA merkezleri · Sayfa 2"
+  },
+  {
+    "path": "merkezler/us-1.html",
+    "title": "Amerika Birleşik Devletleri FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/us-2.html",
+    "title": "Amerika Birleşik Devletleri FA merkezleri · Sayfa 2"
+  },
+  {
+    "path": "merkezler/us-3.html",
+    "title": "Amerika Birleşik Devletleri FA merkezleri · Sayfa 3"
+  },
+  {
+    "path": "merkezler/ar-1.html",
+    "title": "Arjantin FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/au-1.html",
+    "title": "Avustralya FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/at-1.html",
+    "title": "Avusturya FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/be-1.html",
+    "title": "Belçika FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/gb-1.html",
+    "title": "Birleşik Krallık FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/br-1.html",
+    "title": "Brezilya FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/dk-1.html",
+    "title": "Danimarka FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/fr-1.html",
+    "title": "Fransa FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/fr-2.html",
+    "title": "Fransa FA merkezleri · Sayfa 2"
+  },
+  {
+    "path": "merkezler/fr-3.html",
+    "title": "Fransa FA merkezleri · Sayfa 3"
+  },
+  {
+    "path": "merkezler/in-1.html",
+    "title": "Hindistan FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/nl-1.html",
+    "title": "Hollanda FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/ir-1.html",
+    "title": "İran FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/ie-1.html",
+    "title": "İrlanda FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/es-1.html",
+    "title": "İspanya FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/se-1.html",
+    "title": "İsveç FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/ch-1.html",
+    "title": "İsviçre FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/it-1.html",
+    "title": "İtalya FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/it-2.html",
+    "title": "İtalya FA merkezleri · Sayfa 2"
+  },
+  {
+    "path": "merkezler/it-3.html",
+    "title": "İtalya FA merkezleri · Sayfa 3"
+  },
+  {
+    "path": "merkezler/it-4.html",
+    "title": "İtalya FA merkezleri · Sayfa 4"
+  },
+  {
+    "path": "merkezler/it-5.html",
+    "title": "İtalya FA merkezleri · Sayfa 5"
+  },
+  {
+    "path": "merkezler/it-6.html",
+    "title": "İtalya FA merkezleri · Sayfa 6"
+  },
+  {
+    "path": "merkezler/it-7.html",
+    "title": "İtalya FA merkezleri · Sayfa 7"
+  },
+  {
+    "path": "merkezler/it-8.html",
+    "title": "İtalya FA merkezleri · Sayfa 8"
+  },
+  {
+    "path": "merkezler/ca-1.html",
+    "title": "Kanada FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/mx-1.html",
+    "title": "Meksika FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/pl-1.html",
+    "title": "Polonya FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/tr-1.html",
+    "title": "Türkiye FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/nz-1.html",
+    "title": "Yeni Zelanda FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/gr-1.html",
+    "title": "Yunanistan FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/cz-1.html",
+    "title": "Çekya FA merkezleri · Sayfa 1"
+  },
+  {
+    "path": "merkezler/cl-1.html",
+    "title": "Şili FA merkezleri · Sayfa 1"
   }
 ]

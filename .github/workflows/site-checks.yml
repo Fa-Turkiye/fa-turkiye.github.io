@@ -12,6 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Görsel düzenleyici bağımlılıklarını kur
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Düzenleyici davranışı ve güvenli veri uygulamasını doğrula
+        run: npm test
       - name: Yayına hazırlanan dosyaları doğrula
         run: python3 -X utf8 check_site.py
       - name: Merkezi ve editoryal sayfaları yeniden üret

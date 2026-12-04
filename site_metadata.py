@@ -64,7 +64,7 @@ def build(root):
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0a1224">
 <link rel="stylesheet" href="/style.css?v=sitewide-1"><link rel="icon" href="/fa-turkiye-logo.png" type="image/png">
 <script src="/script.js?v=aqua-jade-1" defer></script></head>
-<body><a class="skip-link" href="#main-content">İçeriğe geç</a>{header}
+<body data-fa-page="404.html"><a class="skip-link" href="#main-content">İçeriğe geç</a>{header}
 <main class="wrap" id="main-content" tabindex="-1"><section aria-labelledby="not-found-title">
 <p class="eyebrow">404 · Sayfa bulunamadı</p><h1 id="not-found-title">Aradığınız sayfaya ulaşılamadı</h1>
 <p>Bağlantı değişmiş veya adres yanlış yazılmış olabilir. Aramayı kullanabilir ya da aşağıdaki sayfalardan devam edebilirsiniz.</p>
@@ -76,6 +76,9 @@ def build(root):
 
     for path in [*root.glob("*.html"), *(root / "merkezler").glob("*.html"), *(root / "panel").glob("*.html")]:
         text = path.read_text(encoding="utf-8")
+        if path.parent != root / "panel":
+            text = re.sub(r'(src="/?script\.js)\?[^"\s]+', r'\1?v=full-editor-1', text)
+            text = re.sub(r'(href="/?style\.css)\?[^"\s]+', r'\1?v=full-editor-1', text)
         if path.parent == root and path.name != "404.html" and not Metadata(text).canonical:
             text = text.replace('</head>', f'<link rel="canonical" href="{ORIGIN}{path.name}"></head>', 1)
         path.write_text(re.sub(r'<img\b[^>]*>', logo_alternative, text), encoding="utf-8")

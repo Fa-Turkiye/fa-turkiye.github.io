@@ -1,472 +1,466 @@
 import {
-  applyLayout, blankLayout, blockName, indexLayout, isSitePage, orderedBlocks, readLayout,
-} from '../page-layout.js';
+  applyLayout, blankLayout, blockName, canPlace, indexLayout, isSharedKey, isSitePage,
+  mergeLayouts, readLayout, SHARED_PAGE, storagePage, STYLE_FIELDS, validStyle, watchLayout,
+} from '../page-layout.js?v=full-editor-1';
 
 const byId = id => document.getElementById(id);
-const list = byId('page-list');
-const search = byId('page-search');
-const frame = byId('page-preview');
-const heading = byId('page-title');
-const status = byId('page-status');
-const save = byId('page-save');
-const publish = byId('page-publish');
-const properties = byId('page-properties');
-const fields = byId('page-fields');
-const moveUp = byId('page-up');
-const moveDown = byId('page-down');
-const sectionSelect = byId('page-section');
-const orderList = byId('page-order');
-
-function unwrap({ data, error }) {
-  if (error) throw error;
-  return data;
-}
+const frame = byId('page-preview'), list = byId('page-list'), scope = byId('page-scope');
+const properties = byId('page-properties'), fields = byId('page-fields'), styles = byId('page-styles');
+const sectionSelect = byId('page-section'), orderList = byId('page-order'), destination = byId('page-destination');
+const unwrap = ({data, error}) => {if (error) throw error; return data;};
+const clone = value => structuredClone(readLayout(value));
 
 export function createPageWorkspace(client) {
   const drafts = new Map();
-  let pages = [];
-  let request = 0;
-  let opened = false;
-  let loading = false;
-  let pending = false;
-  let selected = null;
-  let index = null;
-  let fieldEntry = null;
-  let block = null;
-  let orderGroup = null;
-  let drag = null;
-  let dropBlock = null;
-
-  function say(text) {
-    status.textContent = text;
+  let pages = [], currentPage = null, pageState = null, sharedState = null, selected = null;
+  let index = null, watcher = null, choice = null, request = 0, opened = false, pending = false, loading = false;
+  let selecting = true, drag = null, dropTarget = null, typing = null, previewController = null;
+  function resizePreview() {
+    const viewport = frame.parentElement;
+    if (!viewport.clientWidth) return;
+    const width = byId('page-size').value === 'phone' ? 390 : 1100;
+    const scale = Math.min(1, viewport.clientWidth / width);
+    frame.style.width = width + 'px';
+    frame.style.height = Math.max(400, viewport.clientHeight / scale) + 'px';
+    frame.style.transform = `scale(${scale})`;
   }
+  new ResizeObserver(resizePreview).observe(frame.parentElement);
 
-  function controls() {
-    save.disabled = !index || pending || !selected?.dirty;
-    publish.disabled = !index || pending || !selected ||
-      (!selected.dirty && (selected.revision === null || selected.revision === selected.published));
-    properties.inert = pending;
-    list.inert = pending;
-    orderList.inert = pending;
-
-    const order = block ? orderedBlocks(block.group, selected.settings.order[block.group.key]) : [];
-    const position = order.indexOf(block);
-    moveUp.disabled = pending || position < 1;
-    moveDown.disabled = pending || position < 0 || position === order.length - 1;
-  }
-
-  function describe() {
-    if (selected.dirty) say('Kaydedilmemiş değişiklikler var.');
-    else if (selected.revision === null) say('Sitedeki mevcut görünüm.');
-    else if (selected.revision === selected.published) say('Bu düzen yayında.');
-    else say('Taslak kaydedildi. Yayın için Düzeni yayımla düğmesini kullan.');
-  }
-
-  function renderList() {
-    const query = search.value.trim().toLocaleLowerCase('tr-TR');
-    const visible = pages.filter(page => (page.title + ' ' + page.path).toLocaleLowerCase('tr-TR').includes(query));
-    const items = visible.map(page => {
-      const item = document.createElement('li');
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.dataset.path = page.path;
-      button.textContent = page.title;
-      if (page.path === selected?.page.path) button.setAttribute('aria-current', 'page');
-      button.addEventListener('click', () => openPage(page));
-      item.append(button);
-      return item;
-    });
-    if (!items.length) {
-      const item = document.createElement('li');
-      item.textContent = 'Eşleşen sayfa yok.';
-      items.push(item);
+  const say = text => {byId('page-status').textContent = text;};
+  const editable = entry => entry && (scope.value !== 'shared' || isSharedKey(entry.key));
+  const currentParent = entry => index?.elements.get(entry?.element.parentElement);
+  const siblings = entry => [...(entry?.element.parentElement?.children || [])]
+    .map(element => index.elements.get(element)).filter(item => editable(item));
+  function effectiveSettings() {
+    if (!pageState || !sharedState) return blankLayout();
+    const page = clone(pageState.settings);
+    if (scope.value === 'shared') for (const name of ['fields','order','hidden','styles','placements']) {
+      for (const key of Object.keys(page[name])) if (isSharedKey(key)) delete page[name][key];
     }
-    list.replaceChildren(...items);
+    return mergeLayouts(scope.value === 'shared' ? sharedState.settings : sharedState.releasedSettings, page);
   }
-
+  function describe() {
+    const prefix = scope.value === 'shared' ? 'Tüm sayfaların üst ve alt alanı. ' : '';
+    if (!selected) return;
+    if (selected.dirty) say(prefix + 'Kaydedilmemiş değişiklikler var.');
+    else if (selected.revision === null) say(prefix + 'Sitedeki mevcut görünüm.');
+    else if (selected.revision === selected.published) say(prefix + 'Bu düzen yayında.');
+    else say(prefix + 'Taslak kaydedildi; ziyaretçiler için Düzeni yayımla düğmesini kullan.');
+  }
+  function controls() {
+    const active = Boolean(selected && index && !pending);
+    byId('page-save').disabled = !active || !selected.dirty;
+    byId('page-publish').disabled = !active || (!selected.dirty && (selected.revision === null || selected.revision === selected.published));
+    byId('page-undo').disabled = !active || !selected.history.length;
+    byId('page-redo').disabled = !active || !selected.future.length;
+    byId('page-reset').disabled = !active;
+    properties.inert = pending; list.inert = pending; scope.disabled = pending; frame.inert = pending;
+    const order = choice ? siblings(choice) : [], position = order.indexOf(choice);
+    byId('page-up').disabled = !active || position < 1;
+    byId('page-down').disabled = !active || position < 0 || position === order.length - 1;
+    byId('page-parent').disabled = !editable(currentParent(choice));
+    byId('page-delete').disabled = !active || !choice || choice.element === index.root;
+    byId('page-place-first').disabled = !active || !destination.value;
+    byId('page-place-last').disabled = !active || !destination.value;
+  }
+  function change(operation, merge = null) {
+    if (!selected || !index || pending) return;
+    const before = JSON.stringify(selected.settings);
+    operation(selected.settings);
+    if (JSON.stringify(selected.settings) === before) return;
+    if (!merge || typing?.key !== merge || performance.now() - typing.time > 700) {
+      selected.history.push(JSON.parse(before));
+      if (selected.history.length > 60) selected.history.shift();
+    }
+    typing = merge ? {key:merge, time:performance.now()} : null;
+    selected.future.length = 0;
+    selected.dirty = JSON.stringify(selected.settings) !== selected.saved;
+    watcher.apply();
+    renderDeleted(); describe(); controls();
+  }
+  function historyStep(direction) {
+    if (!selected || pending) return;
+    const from = direction === 'undo' ? selected.history : selected.future;
+    const to = direction === 'undo' ? selected.future : selected.history;
+    if (!from.length) return;
+    to.push(clone(selected.settings));
+    selected.settings = clone(from.pop());
+    selected.dirty = JSON.stringify(selected.settings) !== selected.saved;
+    typing = null;
+    watcher.apply();
+    refreshInspector(); renderDeleted(); renderElements(); describe(); controls();
+  }
+  function renderList() {
+    const query = byId('page-search').value.trim().toLocaleLowerCase('tr');
+    const fragment = document.createDocumentFragment();
+    for (const page of pages.filter(page => (page.title + ' ' + page.path).toLocaleLowerCase('tr').includes(query))) {
+      const li = document.createElement('li'), button = document.createElement('button');
+      button.type = 'button'; button.textContent = page.title;
+      button.title = page.path;
+      if (page.path === currentPage?.path) button.setAttribute('aria-current','page');
+      button.addEventListener('click', () => openPage(page));
+      li.append(button); fragment.append(li);
+    }
+    if (!fragment.childNodes.length) {const li = document.createElement('li'); li.textContent = 'Eşleşen sayfa yok.'; fragment.append(li);}
+    list.replaceChildren(fragment);
+  }
   function clearSelection() {
-    block?.element.removeAttribute('data-fa-selected');
-    fieldEntry?.element.removeAttribute('data-fa-field-selected');
-    block = null;
-    fieldEntry = null;
-    fields.replaceChildren();
-    properties.hidden = true;
-    sectionSelect.value = '';
+    choice?.element.removeAttribute('data-fa-selected'); choice = null;
+    properties.hidden = true; fields.replaceChildren(); styles.replaceChildren(); orderList.replaceChildren();
+    sectionSelect.value = ''; byId('page-order-region').hidden = true;
     byId('page-selection-note').hidden = false;
   }
-
-  function markChange() {
-    selected.dirty = true;
-    describe();
-    controls();
-  }
-
-  function selectEntry(entry, focus = false) {
-    clearSelection();
-    fieldEntry = entry.fields.length ? entry : null;
-    for (let target = entry.element; target && !block; target = target.parentElement) {
-      const candidate = index.elements.get(target);
-      if (candidate?.group) block = candidate;
+  function renderElements() {
+    if (!index) return;
+    const query = byId('page-element-search').value.trim().toLocaleLowerCase('tr');
+    const settings = effectiveSettings();
+    const options = [new Option('Öğe seç', '')];
+    for (const entry of index.entries.values()) {
+      if (!editable(entry)) continue;
+      const label = blockName(entry);
+      if (query && !label.toLocaleLowerCase('tr').includes(query)) continue;
+      const deleted = settings.hidden[entry.key] === true ? ' [silindi]' : '';
+      options.push(new Option('  '.repeat(Math.min(entry.depth, 4)) + label + deleted, entry.key));
     }
-    if (block) orderGroup = block.group;
-    block?.element.setAttribute('data-fa-selected', '');
-    fieldEntry?.element.setAttribute('data-fa-field-selected', '');
-    sectionSelect.value = block?.key ?? '';
-    byId('page-selection-note').hidden = true;
-    properties.hidden = false;
+    sectionSelect.replaceChildren(...options);
+    if (choice && [...sectionSelect.options].some(option => option.value === choice.key)) sectionSelect.value = choice.key;
+  }
+  function renderDeleted() {
+    const deleted = byId('page-deleted'); deleted.replaceChildren();
+    if (!selected || !index) return;
+    const removed = Object.entries(selected.settings.hidden).filter(([, value]) => value === true);
+    byId('page-deleted-count').textContent = removed.length ? `(${removed.length})` : '';
+    for (const [key] of removed) {
+      const entry = index.entries.get(key), li = document.createElement('li');
+      li.append(document.createTextNode(entry ? blockName(entry) : 'Bu görünümde yüklenmeyen öğe'));
+      const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Geri getir';
+      button.addEventListener('click', () => {
+        change(settings => {delete settings.hidden[key];});
+        renderElements(); if (entry) select(entry);
+      });
+      li.append(document.createElement('br'), button); deleted.append(li);
+    }
+    if (!removed.length) {const li = document.createElement('li'); li.textContent = 'Silinen öğe yok.'; deleted.append(li);}
+  }
+  function select(entry, focus = false) {
+    if (!editable(entry) || pending) return;
+    clearSelection(); choice = entry;
+    choice.element.setAttribute('data-fa-selected','');
+    properties.hidden = false; byId('page-selection-note').hidden = true;
     byId('page-selected-label').textContent = blockName(entry);
-    byId('page-move').hidden = !block;
-
+    const trail = []; for (let node = entry.element; node && node !== index.root; node = node.parentElement) {
+      const parent = index.elements.get(node); if (parent) trail.unshift(blockName(parent).split(':')[0]);
+    }
+    byId('page-element-path').textContent = trail.join(' / ');
+    sectionSelect.value = entry.key;
     for (const field of entry.fields) {
-      const label = document.createElement('label');
-      label.textContent = field.label;
-      const input = document.createElement(field.label.startsWith('Metin') ? 'textarea' : 'input');
-      const change = selected.settings.fields[field.id];
-      input.value = change?.base === field.base && typeof change.value === 'string' && field.valid(change.value)
-        ? change.value : field.base;
+      const label = document.createElement('label'); label.textContent = field.label;
+      const input = document.createElement(field.kind === 'color' ? 'input' : field.label.startsWith('Metin') ? 'textarea' : 'input');
+      input.value = field.current;
+      if (field.kind === 'color') input.type = 'color';
       if (input.tagName === 'TEXTAREA') input.rows = input.value.length > 90 ? 4 : 2;
       input.maxLength = field.label.endsWith('adresi') ? 2048 : 16000;
       input.addEventListener('input', () => {
         const value = input.value;
-        const valid = field.valid(value);
-        input.setCustomValidity(valid ? '' : 'Geçerli bir adres veya metin gir.');
-        if (!valid) return;
-        const previous = selected.settings.fields[field.id];
-        if (previous?.value === value || (!previous && value === field.base)) return;
-        if (value === field.base) delete selected.settings.fields[field.id];
-        else selected.settings.fields[field.id] = { base: field.base, value };
-        field.write(value);
-        field.current = value;
-        markChange();
+        input.setCustomValidity(field.valid(value) ? '' : 'Geçerli bir metin, renk veya güvenli adres gir.');
+        if (!input.checkValidity()) return;
+        change(settings => {
+          if (value === field.base) delete settings.fields[field.id];
+          else settings.fields[field.id] = {base:field.base, value};
+        }, field.id);
       });
-      label.append(input);
-      fields.append(label);
+      label.append(input); fields.append(label);
     }
-
-    renderOrder();
+    if (!entry.fields.length) {const p = document.createElement('p'); p.className = 'page-help'; p.textContent = 'Bu alanı taşıyabilir, silebilir veya görünümünü değiştirebilirsin. İçindeki metin için ilgili alt öğeyi seç.'; fields.append(p);}
+    renderStyles(entry); renderDestinations(entry); renderOrder();
+    const hidden = effectiveSettings().hidden[entry.key] === true;
+    byId('page-delete').hidden = hidden;
+    byId('page-restore').hidden = !hidden;
     controls();
-    if (focus) (fields.querySelector('textarea, input') ?? byId('page-selected-label')).focus();
+    if (focus) (fields.querySelector('input,textarea') || byId('page-selected-label')).focus({preventScroll:true});
   }
-
+  function refreshInspector() {
+    if (!choice) return;
+    const entry = index.entries.get(choice.key);
+    if (entry) select(entry); else clearSelection();
+  }
+  function renderStyles(entry) {
+    styles.replaceChildren();
+    for (const [property, text, kind] of STYLE_FIELDS) {
+      const label = document.createElement('label'); label.textContent = text;
+      const input = document.createElement(['align','weight'].includes(kind) ? 'select' : 'input');
+      if (input.tagName === 'SELECT') {
+        const choices = kind === 'align' ? [['start','Sola / başlangıca'],['center','Ortala'],['end','Sağa / sona'],['justify','İki yana']] :
+          [['normal','Normal'],['bold','Kalın'],['300','İnce'],['500','Orta'],['600','Yarı kalın'],['800','Çok kalın']];
+        input.append(new Option('Mevcut tasarım',''), ...choices.map(([value,label]) => new Option(label,value)));
+      } else {input.type = 'text'; input.placeholder = kind === 'color' ? '#42dcc4' : kind === 'opacity' ? '0–1' : 'Örn. 24px'; input.maxLength = 80;}
+      input.value = selected.settings.styles[entry.key]?.[property] || '';
+      input.addEventListener('input', () => {
+        const value = input.value.trim();
+        input.setCustomValidity(validStyle(property,value) ? '' : 'Geçerli bir renk veya boyut gir. Örnek: 24px, 2rem, 80%.');
+        if (!input.checkValidity()) return;
+        change(settings => {
+          settings.styles[entry.key] ||= {};
+          if (value) settings.styles[entry.key][property] = value; else delete settings.styles[entry.key][property];
+          if (!Object.keys(settings.styles[entry.key]).length) delete settings.styles[entry.key];
+        }, entry.key + '/style/' + property);
+      });
+      label.append(input); styles.append(label);
+    }
+  }
+  function renderDestinations(entry) {
+    destination.replaceChildren(new Option('Hedef alan seç',''));
+    for (const target of index.entries.values()) if (editable(target) && canPlace(entry,target)) {
+      destination.append(new Option(blockName(target),target.key));
+    }
+  }
   function renderOrder() {
-    byId('page-order-region').hidden = !orderGroup;
     orderList.replaceChildren();
-    if (!orderGroup) return;
-    const entries = orderedBlocks(orderGroup, selected.settings.order[orderGroup.key]);
-    let source = null;
-    for (const entry of entries) {
-      const item = document.createElement('li');
-      const handle = document.createElement('button');
-      handle.type = 'button';
-      handle.draggable = true;
-      handle.textContent = blockName(entry);
-      if (entry === block) handle.setAttribute('aria-current', 'true');
-      handle.addEventListener('click', () => {
-        entry.element.scrollIntoView({ block: 'center', inline: 'nearest' });
-        selectEntry(entry, true);
-      });
-      handle.addEventListener('dragstart', event => {
-        source = entry;
-        event.dataTransfer.effectAllowed = 'move';
-        event.dataTransfer.setData('text/plain', blockName(entry));
-      });
-      handle.addEventListener('dragend', () => { source = null; });
-      item.addEventListener('dragover', event => {
-        if (!source || source === entry) return;
-        event.preventDefault();
-        event.dataTransfer.dropEffect = 'move';
-      });
-      item.addEventListener('drop', event => {
-        if (!source || source === entry) return;
-        event.preventDefault();
-        move(source, entry, entries.indexOf(source) < entries.indexOf(entry));
-      });
-      item.append(handle);
-      orderList.append(item);
+    byId('page-order-region').hidden = !choice;
+    if (!choice) return;
+    const order = siblings(choice);
+    for (const entry of order) {
+      const li = document.createElement('li'), button = document.createElement('button');
+      button.type = 'button'; button.draggable = true; button.textContent = blockName(entry);
+      if (entry === choice) button.setAttribute('aria-current','true');
+      button.addEventListener('click', () => {select(entry); entry.element.scrollIntoView({block:'center',behavior:'instant'});});
+      button.addEventListener('dragstart', event => {drag=entry; event.dataTransfer.setData('text/plain',entry.key);});
+      button.addEventListener('dragend', clearDrag);
+      li.addEventListener('dragover', event => {if (drag && drag !== entry) event.preventDefault();});
+      li.addEventListener('drop', event => {event.preventDefault(); if (drag) place(drag,currentParent(entry),entry.key); clearDrag();});
+      li.append(button); orderList.append(li);
     }
   }
-
-  function move(source, target, after) {
-    if (pending || !source || !target || source === target || source.group !== target.group) return;
-    const group = source.group;
-    const order = orderedBlocks(group, selected.settings.order[group.key]).filter(entry => entry !== source);
-    order.splice(order.indexOf(target) + Number(after), 0, source);
-    if (order.every((entry, i) => entry === group.blocks[i])) delete selected.settings.order[group.key];
-    else selected.settings.order[group.key] = order.map(entry => entry.key);
-    applyLayout(index, selected.settings);
-    renderOrder();
-    markChange();
-  }
-
-  function moveSelected(direction) {
-    if (!block) return;
-    const order = orderedBlocks(block.group, selected.settings.order[block.group.key]);
-    const position = order.indexOf(block);
-    const target = order[position + direction];
-    if (!target) return;
-    move(block, target, direction > 0);
-    const next = direction < 0 ? moveUp : moveDown;
-    (next.disabled ? (direction < 0 ? moveDown : moveUp) : next).focus();
-  }
-
-  function clearDrag() {
-    drag?.element.removeAttribute('data-fa-dragging');
-    dropBlock?.element.removeAttribute('data-fa-drop');
-    drag = null;
-    dropBlock = null;
-  }
-
-  function attachEditing(doc) {
-    const css = doc.createElement('link');
-    css.rel = 'stylesheet';
-    css.href = new URL('./preview.css', location.href).href;
-    doc.head.append(css);
-
-    const options = [new Option('Bölüm seç', '')];
-    for (const entry of index.entries.values()) {
-      if (entry.fields.length || entry.group) {
-        entry.element.dataset.faEditable = '';
-        if (entry.fields.length && !entry.element.hasAttribute('tabindex')) entry.element.tabIndex = 0;
+  function place(entry, parent, before = null) {
+    if (!editable(entry) || !editable(parent) || !canPlace(entry,parent)) {say('Bu öğe seçilen alanın içine taşınamaz. Başka bir alan seç.'); return;}
+    const sourceParent = currentParent(entry);
+    const order = [...parent.element.children].map(element => index.elements.get(element))
+      .filter(item => item && item !== entry).map(item => item.key);
+    const position = before ? order.indexOf(before) : -1;
+    order.splice(position < 0 ? order.length : position, 0, entry.key);
+    change(settings => {
+      if (sourceParent !== parent) {
+        settings.placements[entry.key] = {parent:parent.key,before:null};
+        if (settings.order[sourceParent?.key]) settings.order[sourceParent.key] = settings.order[sourceParent.key].filter(key => key !== entry.key);
       }
-      if (entry.group) {
-        entry.element.draggable = true;
-        entry.element.dataset.faBlock = '';
-        options.push(new Option(blockName(entry), entry.key));
-      } else if (entry.element.matches('a, img')) entry.element.draggable = false;
-    }
-    sectionSelect.replaceChildren(...options);
-
-    function pick(event) {
-      const target = event.target.closest?.('[data-fa-editable]');
-      if (event.target.closest?.('a') || target) event.preventDefault();
-      if (!target || pending) return;
-      const summary = event.target.closest('summary');
-      if (summary?.parentElement.matches('details')) summary.parentElement.open = true;
-      selectEntry(index.elements.get(target), true);
-    }
-
-    doc.addEventListener('click', pick, true);
-    doc.addEventListener('keydown', event => {
-      if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('[data-fa-editable]')) pick(event);
-    }, true);
-    doc.addEventListener('submit', event => event.preventDefault(), true);
-    doc.addEventListener('dragstart', event => {
-      const entry = index.elements.get(event.target);
-      if (pending || !entry?.group) return;
-      drag = entry;
-      entry.element.setAttribute('data-fa-dragging', '');
-      event.dataTransfer.effectAllowed = 'move';
-      event.dataTransfer.setData('text/plain', blockName(entry));
+      settings.order[parent.key] = order;
     });
+    select(entry); renderElements(); entry.element.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  function moveSelected(direction) {
+    if (!choice) return;
+    const order = siblings(choice), position = order.indexOf(choice), target = order[position + direction];
+    if (!target) return;
+    const after = direction > 0 ? order[position + 2]?.key || null : target.key;
+    place(choice,currentParent(target),after);
+  }
+  function clearDrag() {
+    drag?.element.removeAttribute('data-fa-dragging'); dropTarget?.element.removeAttribute('data-fa-drop');
+    drag = null; dropTarget = null;
+  }
+  function annotate() {
+    if (!index) return;
+    index.doc.documentElement.classList.add('fa-edit-preview');
+    index.doc.documentElement.classList.toggle('fa-browse-preview', !selecting);
+    for (const entry of index.entries.values()) {
+      const allowed = editable(entry);
+      entry.element.toggleAttribute('data-fa-editable',allowed);
+      if (entry.element !== index.root) entry.element.draggable = allowed && selecting;
+    }
+  }
+  function attachEditing(doc) {
+    previewController?.abort(); previewController = new AbortController();
+    const options = {capture:true,signal:previewController.signal};
+    const css = doc.createElement('link'); css.rel = 'stylesheet';
+    css.href = new URL('./preview.css?v=full-editor-1',location.href).href;
+    css.setAttribute('data-fa-editor-ui',''); doc.head.append(css);
+    annotate();
+    doc.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href]');
+      if (!selecting) {
+        if (link) {
+          const url = new URL(link.getAttribute('href'),doc.baseURI);
+          const next = pages.find(page => '/' + page.path === url.pathname);
+          if (url.origin === location.origin && next && url.pathname !== doc.location.pathname) {event.preventDefault(); openPage(next);}
+          else if (url.origin !== location.origin) {event.preventDefault(); say('Dış kaynakları açmak için Canlı sayfayı aç bağlantısını kullan.');}
+        }
+        return;
+      }
+      event.preventDefault(); event.stopPropagation();
+      const target = event.target.closest?.('[data-fa-editable]');
+      if (!target || pending) return;
+      const details = target.closest('details'); if (details) details.open = true;
+      select(index.elements.get(target));
+    },options);
+    doc.addEventListener('submit', event => {event.preventDefault(); event.stopPropagation();},options);
+    doc.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {event.preventDefault(); historyStep(event.shiftKey?'redo':'undo');}
+      if (event.key === 'Escape') clearSelection();
+    },options);
+    doc.addEventListener('dragstart', event => {
+      if (!selecting || pending) return;
+      const entry = index.elements.get(event.target.closest?.('[data-fa-editable]'));
+      if (!entry || entry.element === index.root) return;
+      event.stopPropagation(); drag = entry; entry.element.setAttribute('data-fa-dragging','');
+      event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain',entry.key);
+    },options);
     doc.addEventListener('dragover', event => {
       if (!drag) return;
-      dropBlock?.element.removeAttribute('data-fa-drop');
-      dropBlock = null;
-      for (let target = event.target; target; target = target.parentElement) {
-        const candidate = index.elements.get(target);
-        if (candidate?.group !== drag.group) continue;
-        if (candidate !== drag) {
-          dropBlock = candidate;
-          candidate.element.setAttribute('data-fa-drop', '');
-          event.preventDefault();
-          event.dataTransfer.dropEffect = 'move';
-        }
-        break;
-      }
-    });
+      const target = index.elements.get(event.target.closest?.('[data-fa-editable]'));
+      if (!target || target === drag || !canPlace(drag,currentParent(target))) return;
+      dropTarget?.element.removeAttribute('data-fa-drop'); dropTarget = target;
+      target.element.setAttribute('data-fa-drop',''); event.preventDefault();
+    },options);
     doc.addEventListener('drop', event => {
-      if (!drag || !dropBlock) return;
-      event.preventDefault();
-      const source = drag;
-      const target = dropBlock;
-      const box = target.element.getBoundingClientRect();
-      const sourceBox = source.element.getBoundingClientRect();
-      const sameRow = Math.abs(box.top - sourceBox.top) < 12 && box.left !== sourceBox.left;
-      const after = sameRow ? event.clientX > box.left + box.width / 2 : event.clientY > box.top + box.height / 2;
-      clearDrag();
-      move(source, target, after);
-      selectEntry(source);
-    });
-    doc.addEventListener('dragend', clearDrag);
+      if (!drag || !dropTarget) return;
+      event.preventDefault(); event.stopPropagation();
+      const source = drag, target = dropTarget, box = target.element.getBoundingClientRect();
+      const order = siblings(target), position = order.indexOf(target);
+      const before = event.clientY > box.top + box.height/2 ? order[position+1]?.key || null : target.key;
+      clearDrag(); place(source,currentParent(target),before);
+    },options);
+    doc.addEventListener('dragend', clearDrag,options);
   }
-
   function attachPreview() {
-    if (!selected || index || !opened) return;
+    if (!opened || !selected || index) return;
     const doc = frame.contentDocument;
-    if (!doc || doc.readyState !== 'complete' || doc.location.pathname !== '/' + selected.page.path) return;
+    if (!doc || doc.readyState !== 'complete' || doc.location.pathname !== '/' + currentPage.path) return;
     index = indexLayout(doc);
-    if (!index.root) {
-      index = null;
-      say('Bu sayfanın önizlemesi açılamadı.');
-      return;
-    }
-
-    const defaultHome = ['Karşılama', 'Son Haberler', 'FA’yı keşfet', 'Topluluk'];
-    const homeBlocks = index.groups.get('main')?.blocks;
-    if (selected.legacy && homeBlocks?.length === defaultHome.length &&
-        selected.legacy.some((name, i) => name !== defaultHome[i]) &&
-        selected.legacy.every(name => defaultHome.includes(name))) {
-      selected.settings.order.main = selected.legacy.map(name => homeBlocks[defaultHome.indexOf(name)].key);
-      selected.dirty = true;
-    }
-    selected.legacy = null;
-    applyLayout(index, selected.settings);
-    attachEditing(doc);
-    orderGroup = index.groups.get('main') ?? [...index.groups.values()].at(-1) ?? null;
-    renderOrder();
-    controls();
-    describe();
+    if (!index.root) {say('Sayfa önizlemesi açılamadı. Sayfayı yeniden seç.'); index=null; return;}
+    watcher = watchLayout(doc,effectiveSettings,next => {
+      const key = choice?.key; index = next; annotate(); renderElements(); renderDeleted();
+      if (key && index.entries.has(key)) select(index.entries.get(key)); else clearSelection();
+      controls();
+    },index);
+    attachEditing(doc); renderElements(); renderDeleted(); controls(); describe();
   }
-
-  async function openPage(page) {
-    if (pending || !opened || page.path === selected?.page.path) return;
+  async function loadState(key, page) {
+    if (drafts.has(key)) return drafts.get(key);
+    const [draft,release] = await Promise.all([
+      client.from('fa_panel_page_drafts').select('settings,revision').eq('page_path',key).maybeSingle().then(unwrap),
+      client.from('fa_panel_published_pages').select('settings,revision').eq('page_path',key).maybeSingle().then(unwrap),
+    ]);
+    const settings = draft ? readLayout(draft.settings) : blankLayout();
+    const state = {key,page,settings,revision:draft?.revision ?? null,published:release?.revision ?? null,
+      releasedSettings:readLayout(release?.settings),saved:JSON.stringify(settings),dirty:false,history:[],future:[]};
+    drafts.set(key,state); return state;
+  }
+  async function openPage(page, force = false) {
+    if (pending || !opened || (!force && currentPage?.path === page.path && index)) return;
     const version = ++request;
-    clearDrag();
-    clearSelection();
-    orderGroup = null;
-    renderOrder();
-    selected = null;
-    index = null;
-    sectionSelect.replaceChildren(new Option('Bölüm seç', ''));
-    controls();
-    heading.textContent = page.title;
-    say('Sayfa açılıyor.');
-    const url = new URL('/' + page.path, location.origin);
-    url.searchParams.set('fa-panel-preview', '1');
-    frame.src = url.href;
-
+    watcher?.stop(); watcher=null; previewController?.abort(); clearDrag(); clearSelection();
+    index=null; selected=null; currentPage=page; controls(); renderList();
+    byId('page-title').textContent=page.title; byId('page-live').href='/' + page.path;
+    say('Sayfa ve kayıtlı düzenler açılıyor.');
+    const url = new URL('/' + page.path,location.origin); url.searchParams.set('fa-panel-preview','1');
+    frame.src=url.href;
     try {
-      let state = drafts.get(page.path);
-      if (!state) {
-        const [draft, release, legacy] = await Promise.all([
-          client.from('fa_panel_page_drafts').select('settings,revision').eq('page_path', page.path).maybeSingle().then(unwrap),
-          client.from('fa_panel_published_pages').select('revision').eq('page_path', page.path).maybeSingle().then(unwrap),
-          page.path === 'index.html'
-            ? client.from('fa_panel_layout').select('sections').eq('id', 1).maybeSingle().then(unwrap) : null,
-        ]);
-        if (version !== request) return;
-        state = {
-          page, settings: draft ? readLayout(draft.settings) : blankLayout(),
-          revision: draft?.revision ?? null, published: release?.revision ?? null,
-          legacy: draft ? null : legacy?.sections,
-          dirty: false,
-        };
-        drafts.set(page.path, state);
-      }
-      selected = state;
-      renderList();
+      const states = await Promise.all([loadState(storagePage(page.path),page), loadState(SHARED_PAGE,{title:'Tüm sayfaların üst ve alt alanı'})]);
+      if (version !== request) return;
+      [pageState,sharedState]=states;
+      selected=scope.value === 'shared' ? sharedState : pageState;
       attachPreview();
     } catch {
-      if (version === request) say('Sayfa taslağı açılamadı. Sayfayı yeniden seçip dene.');
+      if (version === request) say('Kayıtlı düzen açılamadı. Bağlantıyı kontrol edip sayfayı yeniden seç.');
     }
   }
-
   async function storePage(makePublic) {
     if (!selected || !index || pending || !properties.reportValidity()) return;
-    const state = selected;
-    const version = request;
-    pending = true;
-    controls();
-    say(makePublic ? 'Düzen yayımlanıyor.' : 'Taslak kaydediliyor.');
+    const state=selected, version=request;
+    if (new TextEncoder().encode(JSON.stringify(state.settings)).length > 230000) {say('Bu düzen tek taslağın boyut sınırını aşıyor. Bazı uzun metinleri kısaltıp tekrar dene.'); return;}
+    pending=true; controls(); say(makePublic?'Düzen yayımlanıyor.':'Taslak kaydediliyor.');
     try {
       if (state.dirty) {
-        const query = client.from('fa_panel_page_drafts');
-        const patch = { settings: state.settings };
-        const result = state.revision === null
-          ? await query.insert({ ...patch, page_path: state.page.path }).select('revision').single()
-          : await query.update(patch).eq('page_path', state.page.path).eq('revision', state.revision).select('revision').maybeSingle();
+        const query=client.from('fa_panel_page_drafts'), patch={settings:state.settings};
+        const result=state.revision === null
+          ? await query.insert({...patch,page_path:state.key}).select('revision').single()
+          : await query.update(patch).eq('page_path',state.key).eq('revision',state.revision).select('revision').maybeSingle();
         if (version !== request) return;
-        if ((!result.error && !result.data) || result.error?.code === '23505') {
-          say('Başka bir oturum taslağı değiştirdi. Metnini kopyalayıp paneli yenile.');
-          return;
-        }
-        state.revision = unwrap(result).revision;
-        state.dirty = false;
+        if ((!result.error && !result.data) || result.error?.code === '23505') {say('Başka bir oturum taslağı değiştirdi. Değişikliklerin burada korunuyor; son sürümü almak için paneli yenile.'); return;}
+        state.revision=unwrap(result).revision; state.dirty=false; state.saved=JSON.stringify(state.settings);
       }
       if (makePublic) {
-        state.published = unwrap(await client.rpc('fa_panel_publish_page', {
-          target_path: state.page.path,
-          expected_revision: state.revision,
-        }));
+        state.published=unwrap(await client.rpc('fa_panel_publish_page',{target_path:state.key,expected_revision:state.revision}));
+        state.releasedSettings=clone(state.settings);
       }
       if (version === request) describe();
-    } catch (error) {
+    } catch(error) {
       if (version !== request) return;
-      if (error?.code === '40001') say('Başka bir oturum taslağı değiştirdi. Paneli yenile.');
-      else if (makePublic && !state.dirty) say('Taslak kaydedildi. Yayın tamamlanamadı. Tekrar dene.');
-      else say('Taslak kaydedilemedi. Bağlantıyı kontrol edip tekrar dene.');
-    } finally {
-      if (version === request) {
-        pending = false;
-        controls();
-      }
-    }
+      if (error?.code === '40001') say('Başka bir oturum taslağı değiştirdi. Değişikliklerini kaybetmeden son sürümü kontrol et.');
+      else if (makePublic && !state.dirty) say('Taslak kaydedildi; yayın tamamlanamadı. Yeniden Düzeni yayımla düğmesine bas.');
+      else say('Taslak kaydedilemedi. Değişiklikler önizlemede duruyor; bağlantıyı kontrol edip yeniden dene.');
+    } finally {if (version === request) {pending=false; controls();}}
   }
 
-  frame.addEventListener('load', attachPreview);
-  search.addEventListener('input', renderList);
-  save.addEventListener('click', () => storePage(false));
-  publish.addEventListener('click', () => storePage(true));
-  moveUp.addEventListener('click', () => moveSelected(-1));
-  moveDown.addEventListener('click', () => moveSelected(1));
-  properties.addEventListener('submit', event => event.preventDefault());
-  sectionSelect.addEventListener('change', () => {
-    const entry = index?.entries.get(sectionSelect.value);
-    if (!entry) {
-      clearSelection();
-      controls();
-      return;
-    }
-    entry.element.scrollIntoView({ block: 'center', inline: 'nearest' });
-    selectEntry(entry, true);
+  frame.addEventListener('load',attachPreview);
+  byId('page-search').addEventListener('input',renderList);
+  byId('page-element-search').addEventListener('input',renderElements);
+  byId('page-save').addEventListener('click',()=>storePage(false));
+  byId('page-publish').addEventListener('click',()=>storePage(true));
+  byId('page-undo').addEventListener('click',()=>historyStep('undo'));
+  byId('page-redo').addEventListener('click',()=>historyStep('redo'));
+  byId('page-up').addEventListener('click',()=>moveSelected(-1));
+  byId('page-down').addEventListener('click',()=>moveSelected(1));
+  byId('page-parent').addEventListener('click',()=>select(currentParent(choice)));
+  byId('page-delete').addEventListener('click',()=>{if(choice) {change(settings=>{settings.hidden[choice.key]=true;}); refreshInspector(); renderElements();}});
+  byId('page-restore').addEventListener('click',()=>{if(choice) {change(settings=>{settings.hidden[choice.key]=false;}); refreshInspector(); renderElements();}});
+  byId('page-reset').addEventListener('click',()=>{
+    change(settings=>{Object.assign(settings,blankLayout());}); clearSelection(); renderElements(); renderDeleted();
   });
-  window.addEventListener('beforeunload', event => {
-    if (![...drafts.values()].some(state => state.dirty)) return;
-    event.preventDefault();
-    event.returnValue = '';
+  byId('page-place-first').addEventListener('click',()=>{
+    const parent=index?.entries.get(destination.value);
+    const first=[...(parent?.element.children || [])].map(element=>index.elements.get(element)).find(entry=>entry && entry !== choice);
+    place(choice,parent,first?.key || null);
   });
-
+  byId('page-place-last').addEventListener('click',()=>place(choice,index?.entries.get(destination.value)));
+  destination.addEventListener('change',controls);
+  properties.addEventListener('submit',event=>event.preventDefault());
+  sectionSelect.addEventListener('change',()=>{
+    const entry=index?.entries.get(sectionSelect.value);
+    if (!entry) {clearSelection(); controls(); return;}
+    select(entry); if (!entry.element.closest('[hidden]')) entry.element.scrollIntoView({block:'center',behavior:'instant'});
+  });
+  scope.addEventListener('change',()=>{
+    if (!index || !pageState || !sharedState) return;
+    selected=scope.value === 'shared'? sharedState:pageState; clearSelection();
+    watcher.apply(); annotate(); renderElements(); renderDeleted(); controls(); describe();
+  });
+  byId('page-mode').addEventListener('click',()=>{
+    selecting=!selecting; byId('page-mode').setAttribute('aria-pressed',String(selecting));
+    byId('page-mode').textContent=selecting?'Seçerek düzenle':'Sayfayı kullan'; annotate();
+  });
+  byId('page-size').addEventListener('change',()=>{
+    frame.parentElement.classList.toggle('phone',byId('page-size').value==='phone'); resizePreview();
+  });
+  for (const [id,direction] of [['page-scroll-up',-1],['page-scroll-down',1]]) byId(id).addEventListener('click',()=>{
+    frame.contentWindow?.scrollBy({top:direction*frame.clientHeight*.7,behavior:'smooth'});
+  });
+  window.addEventListener('beforeunload',event=>{
+    if (![...drafts.values()].some(state=>state.dirty)) return;
+    event.preventDefault(); event.returnValue='';
+  });
   return {
     async open() {
-      opened = true;
+      opened=true;
       if (selected || loading) return;
       if (pages.length) return openPage(pages[0]);
-      loading = true;
-      const version = request;
+      loading=true; const version=request;
       try {
-        const response = await fetch('./pages.json', { cache: 'no-cache' });
+        const response=await fetch('./pages.json',{cache:'no-store'});
         if (!response.ok) throw new Error('Page list unavailable');
-        const catalog = await response.json();
-        if (request !== version) return;
-        pages = catalog.filter(page => isSitePage(page.path) && typeof page.title === 'string');
+        const catalog=await response.json(); if (request !== version) return;
+        pages=catalog.filter(page=>isSitePage(page.path) && typeof page.title==='string');
         if (!pages.length) throw new Error('Page list empty');
-        loading = false;
-        renderList();
-        await openPage(pages[0]);
-      } catch {
-        if (request === version) say('Sayfa listesi yüklenemedi. Paneli yenile.');
-      } finally {
-        if (request === version) loading = false;
-      }
+        renderList(); await openPage(pages[0]);
+      } catch {if (request === version) say('Sayfa listesi yüklenemedi. Paneli yenile.');}
+      finally {loading=false;}
     },
     clear() {
-      request++;
-      opened = false;
-      pending = false;
-      loading = false;
-      drafts.clear();
-      selected = null;
-      index = null;
-      clearDrag();
-      clearSelection();
-      orderGroup = null;
-      renderOrder();
-      search.value = '';
-      frame.removeAttribute('src');
-      sectionSelect.replaceChildren(new Option('Bölüm seç', ''));
-      heading.textContent = 'Sayfalar';
-      renderList();
-      controls();
+      request++; opened=false; pending=false; loading=false; watcher?.stop(); watcher=null; previewController?.abort();
+      drafts.clear(); selected=null; pageState=null; sharedState=null; currentPage=null; index=null;
+      clearDrag(); clearSelection(); byId('page-search').value=''; byId('page-element-search').value='';
+      frame.removeAttribute('src'); scope.value='page'; byId('page-title').textContent='Sayfalar';
+      renderList(); renderDeleted(); controls();
     },
   };
 }

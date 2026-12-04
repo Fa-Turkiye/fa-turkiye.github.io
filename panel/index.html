@@ -7,10 +7,10 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js; style-src 'self'; img-src 'self' https:; connect-src 'self' https://*.supabase.co; frame-src 'self'; base-uri 'none'; form-action 'self'">
 <title>Editör paneli · FA Türkiye</title>
-<link rel="stylesheet" href="./panel.css?v=sitewide-1">
+<link rel="stylesheet" href="./panel.css?v=full-editor-1">
 </head>
 <body>
-<header><div class="bar"><div class="brand"><span class="mark" aria-hidden="true">fa<img src="../fa-dna-simgesi.svg" alt="" width="28" height="35"></span> FA Türkiye</div><div id="session" class="session" hidden>
+<header><div class="bar"><div class="brand"><img src="../fa-turkiye-logo.png" alt="FA Türkiye logosu" width="44" height="44"> FA Türkiye</div><div id="session" class="session" hidden>
 <span id="identity"></span>
 <button type="button" id="sign-out">Çıkış yap</button>
 </div></div></header>
@@ -55,6 +55,9 @@
 <section id="layout" class="page-workbench" aria-label="Sayfa düzenleyici" hidden>
 <aside class="page-rail">
 <h2>Sayfalar</h2>
+<p class="page-help">Tüm sayfalarda görünen öğeleri seç, düzenle, sil veya taşı.</p>
+<label for="page-scope">Düzenleme kapsamı</label>
+<select id="page-scope"><option value="page">Bu sayfa</option><option value="shared">Tüm sayfaların üst ve alt alanı</option></select>
 <label for="page-search">Sayfa ara</label>
 <input id="page-search" type="search" autocomplete="off">
 <ul id="page-list" aria-label="Site sayfaları"></ul>
@@ -66,29 +69,45 @@
 <output id="page-status" aria-live="polite"></output>
 </div>
 <div class="page-actions">
+<button id="page-undo" type="button" disabled>Geri al</button>
+<button id="page-redo" type="button" disabled>Yeniden yap</button>
 <button id="page-save" type="button" disabled>Taslak kaydet</button>
 <button id="page-publish" class="primary" type="button" disabled>Düzeni yayımla</button>
 </div>
 </div>
-<iframe id="page-preview" title="Seçilen sayfanın düzenlenebilir önizlemesi" sandbox="allow-scripts allow-same-origin"></iframe>
+<div class="preview-tools" aria-label="Önizleme araçları">
+<div class="page-actions"><button id="page-mode" type="button" aria-pressed="true">Seçerek düzenle</button>
+<div class="preview-size-label"><label for="page-size">Görünüm</label><select id="page-size"><option value="desktop">Masaüstü</option><option value="phone">Telefon</option></select></div></div>
+<div class="page-actions"><button id="page-scroll-up" type="button">Yukarı kaydır</button><button id="page-scroll-down" type="button">Aşağı kaydır</button><a id="page-live" target="_blank" rel="noopener" href="../">Canlı sayfayı aç</a></div>
+</div>
+<div class="preview-viewport"><iframe id="page-preview" title="Seçilen sayfanın düzenlenebilir önizlemesi" sandbox="allow-scripts allow-same-origin"></iframe></div>
 </div>
 <aside class="page-inspector" aria-label="Bölüm düzenleme">
-<h2>Düzenle</h2>
-<label for="page-section">Sayfadaki bölümler</label>
+<h2>Öğeyi düzenle</h2>
+<label for="page-element-search">Öğe ara</label><input id="page-element-search" type="search" placeholder="Başlık, logo, menü…">
+<label for="page-section">Sayfadaki tüm öğeler</label>
 <select id="page-section"><option value="">Bölüm seç</option></select>
-<p id="page-selection-note">Önizlemede bir metne veya görsele tıkla. Bölümleri listeden sürükleyerek taşı.</p>
+<p id="page-selection-note">Önizlemede istediğin öğeye tıkla veya listeden seç. Üst menü, logo, animasyon ve alt alan da düzenlenebilir.</p>
 <form id="page-properties" hidden>
 <h3 id="page-selected-label" tabindex="-1"></h3>
+<p id="page-element-path" class="page-help"></p><button id="page-parent" type="button">Üst öğeyi seç</button>
 <div id="page-fields"></div>
 <div class="page-actions" id="page-move">
 <button id="page-up" type="button">Yukarı taşı</button>
 <button id="page-down" type="button">Aşağı taşı</button>
 </div>
+<div class="page-actions"><button id="page-delete" class="danger" type="button">Öğeyi sil</button><button id="page-restore" type="button" hidden>Öğeyi geri getir</button></div>
+<details class="page-settings"><summary>Başka bir alana taşı</summary><label for="page-destination">Hedef alan</label><select id="page-destination"></select>
+<div class="page-actions"><button id="page-place-first" type="button">Alan başına taşı</button><button id="page-place-last" type="button">Alan sonuna taşı</button></div></details>
+<details class="page-settings"><summary>Boyut, renk ve boşluklar</summary><p class="page-help">Boş bırakılan özellik sayfanın mevcut tasarımını kullanır. Boyutlarda px, rem veya % kullanabilirsin.</p><div id="page-styles"></div></details>
 </form>
+<details class="page-settings"><summary>Silinen öğeler <span id="page-deleted-count"></span></summary><ul id="page-deleted"></ul></details>
 <section id="page-order-region" hidden aria-labelledby="page-order-title">
-<h3 id="page-order-title">Bölüm sırası</h3>
+<h3 id="page-order-title">Aynı alandaki öğeler</h3>
 <ol id="page-order"></ol>
 </section>
+<button id="page-reset" class="page-reset" type="button" disabled>Bu düzeni aslına döndür</button>
+<p class="page-help">Değişiklikler önce önizlemede görünür. Ziyaretçilere uygulamak için Düzeni yayımla düğmesini kullan.</p>
 </aside>
 </section>
 <section id="team" class="card" hidden>
@@ -110,6 +129,6 @@
 </dialog>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
 <script defer src="./config.js"></script>
-<script type="module" src="./panel.js"></script>
+<script type="module" src="./panel.js?v=full-editor-1"></script>
 </body>
 </html>

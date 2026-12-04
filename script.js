@@ -15,5 +15,5 @@ if (themeColor) themeColor.content = "#0a1224";
 
 // Published visual edits are optional. A service outage leaves the static page usable.
 window.addEventListener("load", () => {
-  import("./page-layout.js").then(module => module.showPublishedLayout()).catch(() => {});
+  import("./page-layout.js?v=full-editor-1").then(module => module.showPublishedLayout()).catch(() => {});
 }, { once: true });

@@ -5,10 +5,29 @@ Panelin yayın adresi `https://fa-turkiye.github.io/panel/`. Ekip üyeleri e-pos
 | Rol | Yetki |
 | --- | --- |
 | Yazar | Kendi taslaklarını oluşturur, düzenler ve incelemeye gönderir |
-| Editör | Haberleri inceler. Sayfalar ekranında her sayfanın içeriğini ve bölüm sırasını düzenler, önizler ve yayımlar. |
+| Editör | Haberleri inceler. Tüm yayın sayfalarında metin, görsel, görünürlük ve yerleşimi düzenler, önizler ve yayımlar. |
 | Yönetici | Editör yetkilerine ek olarak ekibe davet gönderir, yazar ve editör rollerini değiştirir, panel erişimini kaldırır |
 
-Editör ve yönetici girişte **Sayfalar** ekranını açar. Bir sayfa seç, önizlemedeki metne, bağlantıya veya görsele tıkla. Bölümleri aynı kapsayıcı içinde sürükleyebilir veya taşıma düğmelerini kullanabilirsin. **Taslak kaydet** düzeni ekiple saklar. **Düzeni yayımla** ziyaretçilerin gördüğü sürümü günceller.
+Editör ve yönetici girişte **Sayfalar** ekranını açar. Rehberin ülke alt sayfaları ve 404 sayfası dahil tüm yayın sayfaları listelenir. Önizlemeden veya **Sayfadaki tüm öğeler** listesinden üst menü, logo, metin, görsel, düğme, çizim/animasyon, içerik kartı, form etiketi veya alt alanı seçebilirsin.
+
+- Metni, bağlantıyı, görsel adresini ve açıklamasını değiştir. Çizimlerin renkleri ayrıca düzenlenebilir.
+- **Yukarı taşı / Aşağı taşı** aynı alandaki sıralamayı değiştirir. **Başka bir alana taşı** ile hedef alan seçip başına veya sonuna yerleştir. Sürükleyip bırakma da kullanılabilir. Geçersiz iç içe yapılar ve döngüler engellenir.
+- **Öğeyi sil** öğeyi ziyaretçilerin görünümünden kaldırır. **Silinen öğeler**, **Geri al** ve **Yeniden yap** ile geri getirilebilir. Kaynak dosyalar silinmez.
+- **Boyut, renk ve boşluklar** yazı, zemin, genişlik, yükseklik, hizalama ve üst/alt boşlukları değiştirir. Boş bırakılan özellik kaynak tasarımını kullanır.
+- **Bu sayfa** yalnız seçilen sayfayı düzenler. **Tüm sayfaların üst ve alt alanı** ortak menü, logo ve alt alan değişikliklerini tüm sitede uygular. Sayfaya özel ayarlar ortak ayarların önüne geçer.
+- **Seçerek düzenle / Sayfayı kullan** ile seçim ve normal önizleme arasında geç. Telefon görünümü ve kaydırma düğmeleri dar ekranda da kullanılabilir.
+
+**Taslak kaydet** düzeni ekiple saklar. **Düzeni yayımla** ziyaretçilerin gördüğü sürümü günceller. Yayın yetkileri mevcut Supabase oturumu ve editör/yönetici kurallarıyla doğrulanır. Çakışan kayıtlar sessizce ezilmez. **Bu düzeni aslına döndür** panel değişikliklerini temizler; bu işlem de geri alınabilir. Sekme kapanmadan önce kaydedilmemiş değişiklik uyarısı gösterilir. Geri alma geçmişi açık panel oturumunda tutulur.
+
+Sonradan oluşturulan merkez kartları ve arama sonuçları yeniden indekslenir. Metin değişiklikleri dayandıkları kaynak metinle birlikte saklanır; kaynak güncellenmişse eski metin düzeltmesi yeni kaynağın üzerine yazılmaz.
+
+## Düzen verisi ve kontroller
+
+`page-layout.js` genel sayfa ve panel önizlemesinde aynı veri uygulamasını kullanır. Mevcut `version: 1`, `fields` ve `order` biçimi korunur; `hidden`, `styles` ve `placements` haritaları eklenmiştir. Eski kayıtlar okunabilir. Aynı taslak/yayın tabloları ve `fa_panel_publish_page` işlevi kullanılır; bu sürüm için veritabanı yetkisi veya şema değişikliği gerekmez.
+
+Ortak düzen `fa-shared-layout.html` kayıt anahtarında saklanır. Ülke alt sayfaları, mevcut tablonun kök HTML adı kuralıyla uyumlu `fa-path-<UTF-8 hex>.html` anahtarını kullanır. Gerçek sayfa adresi değişmez. Ortak ayarlar ana içerik alanına uygulanmaz. Haricî kod/HTML enjekte edilmez; metin, izin verilen adresler ve sınırlı CSS özellikleri uygulanır.
+
+`npm ci --ignore-scripts` ve `npm test`, silme/geri alma, taşıma, eski kayıt uyumu, kaynak güncellemesi, güvenli adresler, ortak kapsam ve dinamik içerik davranışını denetler. Test bağımlılıkları ziyaretçi sayfalarında yüklenmez. Yerel arayüz kontrolünde kullanılan kayıt taklitleri `.openai/` içinde tutulur ve yayımlanmaz.
 
 Haber taslakları, kaynak kontrolü ve sayfa düzenleri Supabase'de tutulur. Kaynak kontrolünden geçen haber panelde **Yayına hazır** durumuna geçer. Haberin sitede yayımlanması için mevcut `editorial-news.json` yayın akışı kullanılır.
 

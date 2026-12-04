@@ -384,11 +384,11 @@ page_labels = {
     'ilaclar.html': 'İlaç kütüphanesi',
     'haberler.html': 'Haberler',
 }
-for path in ROOT.glob('*.html'):
+for path in [*ROOT.glob('*.html'), *(ROOT / 'merkezler').glob('*.html')]:
     title = html.unescape(re.search(r'<title>(.*?)</title>', path.read_text(), re.S).group(1)).strip()
     title = re.sub(r'\s*[·|—–-]\s*FA Türkiye(?: Haber Merkezi)?$', '', title)
-    page_catalog.append({'path': path.name, 'title': page_labels.get(path.name, title)})
+    page_catalog.append({'path': path.relative_to(ROOT).as_posix(), 'title': page_labels.get(path.name, title)})
 page_catalog.sort(key=lambda item: (
-    item['path'] != 'index.html', item['path'].startswith(('haber-', 'ilac-')), item['title'].casefold(),
+    item['path'] != 'index.html', item['path'].startswith('merkezler/'), item['path'].startswith(('haber-', 'ilac-')), item['title'].casefold(),
 ))
 (ROOT / 'panel' / 'pages.json').write_text(json.dumps(page_catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
