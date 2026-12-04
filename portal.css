@@ -88,41 +88,17 @@
 }
 
 .helix-art {
-  position: relative;
   display: grid;
   place-items: center;
   min-width: 0;
   aspect-ratio: 1.55;
   padding: clamp(16px, 2.5vw, 32px);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--card);
 }
 
 .helix-strands {
   display: block;
   inline-size: 100%;
   transform: rotate(-13deg);
-}
-
-.helix-toggle {
-  position: absolute;
-  right: 12px;
-  bottom: 8px;
-  min-height: 44px;
-  padding: 8px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: .875rem;
-  cursor: pointer;
-}
-
-.helix-toggle:hover {
-  color: var(--page-accent);
-  background: var(--soft);
 }
 
 .modern-home section :is(h2, h3) {
