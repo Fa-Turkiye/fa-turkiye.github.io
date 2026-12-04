@@ -48,6 +48,10 @@
     "title": "Klinik araştırmalara katılım rehberi"
   },
   {
+    "path": "404.html",
+    "title": "Sayfa bulunamadı"
+  },
+  {
     "path": "arama.html",
     "title": "Site araması"
   },

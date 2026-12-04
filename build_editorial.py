@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import date
 from study_centers import StudyCenters, center_id
 from trial_finder import build as build_trial_finder
+from site_metadata import build as build_site_metadata
 
 ROOT = Path(__file__).resolve().parent
 study_centers = StudyCenters(ROOT)
@@ -369,6 +370,8 @@ for path in ROOT.glob('*.html'):
         if 'Skyclarys kapsamlı dosyasını oku' not in text:
             text=text.replace('EMA ürün bilgisi</a>', 'EMA ürün bilgisi</a><p><a href="ilac-skyclarys.html">Skyclarys kapsamlı dosyasını oku →</a></p>')
     path.write_text(text)
+
+build_site_metadata(ROOT)
 
 print(json.dumps({'profiles':len(profiles),'news':len(news)+1,'profile_words':{k:sum(len(p.split()) for _,p in v['sections']) for k,v in profiles.items()}},ensure_ascii=False))
 

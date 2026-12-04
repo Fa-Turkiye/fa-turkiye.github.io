@@ -7,6 +7,7 @@ import posixpath
 import re
 import sys
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
 SITE = "fa-turkiye.github.io"
@@ -19,17 +20,30 @@ LINK_ATTRIBUTES = {"href", "src", "action"}
 
 
 class Page(HTMLParser):
-    def __init__(self, path):
+    def __init__(self, path=None, text=None):
         super().__init__()
         self.anchors = set()
         self.links = []
         self.source_links = set()
         self.in_sources = False
-        self.feed(path.read_text(encoding="utf-8"))
+        self.descriptions = []
+        self.canonicals = []
+        self.logo_errors = []
+        self.noindex = False
+        self.feed(text if text is not None else path.read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "meta" and attrs.get("name") == "description":
+            self.descriptions.append(attrs.get("content", ""))
+        if tag == "meta" and attrs.get("name") == "robots":
+            self.noindex = "noindex" in attrs.get("content", "").lower()
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonicals.append(attrs.get("href", ""))
+        if tag == "img" and "fa-turkiye-logo.png" in attrs.get("src", ""):
+            if attrs.get("alt") != "FA Türkiye logosu" or attrs.get("aria-hidden") == "true":
+                self.logo_errors.append("Logo açıklaması eksik veya ekran okuyucudan gizlenmiş.")
         if tag == "section" and attrs.get("id") == "kaynaklar":
             self.in_sources = True
         if attrs.get("id"):
@@ -69,8 +83,10 @@ def local_target(page, href):
     return posixpath.normpath(path.lstrip("/")), unquote(url.fragment)
 
 
-def check_links(pages):
+def check_links(pages, only=None):
     for name, page in pages.items():
+        if only is not None and name not in only:
+            continue
         for href in page.links:
             target = local_target(name, href)
             if target is None:
@@ -120,7 +136,8 @@ def check_news(pages):
 def check_page_catalog(pages):
     entries = json.loads((ROOT / "panel" / "pages.json").read_text(encoding="utf-8"))
     paths = [entry["path"] for entry in entries]
-    if set(paths) != set(pages) or len(paths) != len(pages) or paths[0] != "index.html":
+    root_pages = {name for name in pages if "/" not in name}
+    if set(paths) != root_pages or len(paths) != len(root_pages) or paths[0] != "index.html":
         yield "Panelin sayfa listesi yayımlanan sayfalarla eşleşmiyor."
     if any(not entry["title"].strip() for entry in entries):
         yield "Panelin sayfa listesinde başlıksız sayfa var."
@@ -156,9 +173,85 @@ def check_discovery():
             yield f'{item["id"]}: çalışma kaydı, kaynak bağlantısı veya kontrol tarihi eksik.'
 
 
+def check_directory(pages):
+    catalogs = list((ROOT / "merkezler").glob("index.*.json"))
+    if len(catalogs) != 1:
+        yield "Merkez rehberinin tek bir güncel dizini olmalı."
+        return
+    catalog = json.loads(catalogs[0].read_text(encoding="utf-8"))
+    from study_centers import center_id
+    source = json.loads((ROOT / "centers.json").read_text(encoding="utf-8"))
+    source_ids = {center_id(center) for center in source["centers"]}
+    indexed = [center["id"] for center in catalog["centers"]]
+    if set(indexed) != source_ids or len(indexed) != len(source_ids):
+        yield "Merkez dizininde kayıp veya tekrarlanan kayıt var."
+    for name, page in pages.items():
+        if name == "merkezler.html" or name.startswith("merkezler/"):
+            if len(page.anchors & source_ids) > catalog["pageSize"]:
+                yield f"{name}: bir sayfada gereğinden fazla merkez var."
+    # Shared dossier/search links target records rendered by merkezler.js.
+    pages["merkezler.html"].anchors.update(source_ids)
+    pages["merkezler.html"].anchors.update("ulke-" + code.lower() for code in catalog["countries"])
+    chunks = {}
+    for code, filename in catalog["assets"].items():
+        path = ROOT / "merkezler" / filename
+        if not path.is_file():
+            yield f"{code}: merkez veri parçası eksik."
+            continue
+        content = json.loads(path.read_text(encoding="utf-8"))
+        expected = {item["id"] for item in catalog["centers"] if item["country"] == code}
+        if set(content) != expected:
+            yield f"{code}: ayrıntılar dizinle eşleşmiyor."
+        fallback = [page for name, page in pages.items() if name.startswith(f"merkezler/{code.lower()}-")]
+        ids = [identifier for page in fallback for identifier in page.anchors & source_ids]
+        if set(ids) != expected or len(ids) != len(expected):
+            yield f"{code}: JavaScript olmadan kullanılan sayfalarda kayıp veya tekrar var."
+        for identifier, markup in content.items():
+            chunks[f"merkezler/veri-{identifier}.html"] = Page(text=markup)
+    yield from check_links({**pages, **chunks}, only=set(chunks))
+
+
+def check_metadata(pages):
+    expected = set()
+    for name, page in pages.items():
+        if len(page.descriptions) != 1 or not page.descriptions[0].strip():
+            yield f"{name}: tek ve dolu bir meta açıklaması gerekli."
+        if name != "404.html":
+            if len(page.canonicals) != 1 or not page.canonicals[0].startswith(f"https://{SITE}/"):
+                yield f"{name}: geçerli bir canonical adresi gerekli."
+            elif not page.noindex:
+                expected.add(page.canonicals[0])
+        if page.logo_errors:
+            yield f"{name}: {page.logo_errors[0]}"
+    sitemap = ROOT / "sitemap.xml"
+    if not sitemap.is_file():
+        yield "sitemap.xml eksik."
+    else:
+        try:
+            tree = ET.parse(sitemap)
+            urls = [node.text for node in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+            if set(urls) != expected or len(urls) != len(expected):
+                yield "Site haritası canonical adreslerle eşleşmiyor veya tekrar içeriyor."
+            for url in urls:
+                path, _ = local_target("index.html", url)
+                if not (ROOT / path).is_file() or path.startswith("panel/"):
+                    yield f"Site haritasında geçersiz veya özel sayfa: {url}"
+        except ET.ParseError:
+            yield "sitemap.xml geçerli XML değil."
+    robots = ROOT / "robots.txt"
+    if not robots.is_file() or f"Sitemap: https://{SITE}/sitemap.xml" not in robots.read_text():
+        yield "robots.txt içinde site haritası bağlantısı eksik."
+    if "404.html" not in pages or not pages["404.html"].noindex:
+        yield "Özel 404 sayfası eksik veya arama dizinine kapatılmamış."
+
+
 def main():
-    pages = {path.name: Page(path) for path in sorted(ROOT.glob("*.html"))}
-    errors = [*check_links(pages), *check_news(pages), *check_page_catalog(pages), *check_discovery()]
+    paths = [*ROOT.glob("*.html"), *(ROOT / "merkezler").glob("*.html")]
+    pages = {path.relative_to(ROOT).as_posix(): Page(path) for path in sorted(paths)}
+    # Directory validation adds only known generated anchors before ordinary link checks.
+    directory_errors = list(check_directory(pages))
+    errors = [*directory_errors, *check_links(pages), *check_news(pages),
+              *check_page_catalog(pages), *check_discovery(), *check_metadata(pages)]
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

@@ -3,6 +3,8 @@
 from collections import defaultdict
 from datetime import date
 from html import escape
+from html.parser import HTMLParser
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlsplit
 import json
@@ -19,6 +21,25 @@ KINDS = {
 }
 MONTHS = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
           "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
+PAGE_SIZE = 12
+
+
+class SearchText(HTMLParser):
+    def __init__(self, markup):
+        super().__init__()
+        self.parts = []
+        self.feed(markup)
+
+    def handle_data(self, value):
+        self.parts.append(value)
+
+    def handle_starttag(self, tag, attrs):
+        self.parts.append(dict(attrs).get("data-search-aliases", ""))
+
+
+def root_links(markup):
+    """Country pages live one level down; keep local links on the site root."""
+    return re.sub(r'(href|src)="(?![a-z]+:|/|#)([^"]+)"', r'\1="/\2"', markup)
 
 
 def text_key(value):
@@ -120,16 +141,47 @@ def build():
         groups[country].append(center)
 
     codes = sorted(groups, key=lambda code: (code != "TR", text_key(countries[code])))
-    sections = []
+    sections = {}
+    catalog = []
+    terms = {}
+    output = ROOT / "merkezler"
+    output.mkdir(exist_ok=True)
+    # Only remove files owned by this generator, including obsolete countries/pages.
+    for old in [*output.glob("??-*.html"), *output.glob("??.*.json")]:
+        old.unlink()
+    assets = {}
     for code in codes:
         records = sorted(groups[code], key=lambda center: (text_key(center["city"]), text_key(center["name"])))
-        cards = "".join(record_html(center, study_centers) for center in records)
-        sections.append(f"""
+        cards = [record_html(center, study_centers) for center in records]
+        details = {}
+        for center, card in zip(records, cards):
+            identifier = center_id(center)
+            parser = SearchText(card)
+            words = list(dict.fromkeys(re.findall(r"[^\W_]+", text_key(" ".join([countries[code], *parser.parts])))))
+            catalog.append({"id": identifier, "name": center["name"], "country": code,
+                            "city": center["city"], "types": center["types"],
+                            "words": [terms.setdefault(word, len(terms)) for word in words]})
+            details[identifier] = root_links(card)
+        serialized = json.dumps(details, ensure_ascii=False, separators=(",", ":"))
+        asset = f"{code.lower()}.{sha256(serialized.encode()).hexdigest()[:12]}.json"
+        (output / asset).write_text(serialized + "\n", encoding="utf-8")
+        assets[code] = asset
+        sections[code] = []
+        for start in range(0, len(cards), PAGE_SIZE):
+            sections[code].append(f"""
       <section class="center-country" data-country="{code}" id="ulke-{code.lower()}" aria-labelledby="baslik-{code.lower()}">
         <h2 id="baslik-{code.lower()}">{escape(countries[code])} <span data-country-count>{len(records)} merkez</span></h2>
-        <div class="center-grid">{cards}
+        <div class="center-grid">{"".join(cards[start:start + PAGE_SIZE])}
         </div>
       </section>""")
+
+    catalog_data = {"countries": {code: countries[code] for code in codes}, "kinds": KINDS,
+                    "pageSize": PAGE_SIZE, "assets": assets, "terms": list(terms), "centers": catalog}
+    catalog_text = json.dumps(catalog_data, ensure_ascii=False, separators=(",", ":"))
+    catalog_name = f"index.{sha256(catalog_text.encode()).hexdigest()[:12]}.json"
+    for old in output.glob("index.*.json"):
+        old.unlink()
+    (output / catalog_name).write_text(catalog_text + "\n", encoding="utf-8")
 
     options = "".join(f'<option value="{code}">{escape(countries[code])}</option>' for code in codes)
     kind_options = "".join(f'<option value="{kind}">{label}</option>' for kind, label in KINDS.items())
@@ -138,9 +190,10 @@ def build():
     header = header.replace(' aria-current="page"', "").replace(
         'href="merkezler.html"', 'href="merkezler.html" aria-current="page"'
     )
-    turkey = '<a href="#ulke-tr">Türkiye’deki merkezler</a>' if "TR" in groups else ""
+    turkey = '<a href="/merkezler.html#ulke-tr">Türkiye’deki merkezler</a>' if "TR" in groups else ""
     count = len(data["centers"])
-    (ROOT / "merkezler.html").write_text(f"""<!doctype html>
+    country_links = "".join(f'<li><a href="merkezler/{code.lower()}-1.html">{escape(countries[code])} ({len(groups[code])})</a></li>' for code in codes)
+    template = f"""<!doctype html>
 <html lang="tr">
 <head>
   <meta charset="utf-8">
@@ -153,12 +206,12 @@ def build():
   <link rel="stylesheet" href="style.css?v=sitewide-1">
   <link rel="stylesheet" href="merkezler.css?v=sitewide-1">
   <script src="script.js?v=aqua-jade-1" defer></script>
-  <script src="merkezler.js" defer></script>
+  <script src="merkezler.js?v=country-pages-1" defer></script>
 </head>
 <body class="directory-page">
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
   {header}
-  <main class="wrap" id="main-content" tabindex="-1">
+  <main class="wrap" id="main-content" tabindex="-1" data-country="__COUNTRY__" data-page="__PAGE__" data-catalog="/merkezler/{catalog_name}">
     <section class="directory-intro" aria-labelledby="directory-title">
       <h1 id="directory-title">FA Merkezleri</h1>
       <p>Dünya genelinde Friedreich ataksisiyle ilgili klinik bakım, genetik tanı ve araştırma merkezleri. Birimlere, hekimlere ve kurumsal iletişim bilgilerine ulaşın.</p>
@@ -180,13 +233,22 @@ def build():
         <select id="center-country"><option value="">Tüm ülkeler</option>{options}</select>
       </div>
       <div class="directory-field">
+        <label for="center-city">Şehir</label>
+        <select id="center-city"><option value="">Tüm şehirler</option></select>
+      </div>
+      <div class="directory-field">
         <label for="center-kind">Merkez türü</label>
         <select id="center-kind"><option value="">Tüm türler</option>{kind_options}</select>
       </div>
+      <button class="directory-reset" type="reset">Filtreleri temizle</button>
     </form>
     <p class="directory-result" id="center-result" role="status" aria-atomic="true" hidden></p>
     <p class="note" id="center-empty" hidden>Arama sözcüğünü kısaltın veya ülke ve merkez türü filtrelerini genişletin.</p>
-    {"".join(sections)}
+    <div id="center-list">__RECORDS__</div>
+    <nav class="directory-pagination" aria-label="Merkez sayfaları" id="center-pagination">__PAGINATION__</nav>
+    <p id="directory-error" role="status" hidden>Filtreler yüklenemedi. Aşağıdaki ülke bağlantılarıyla rehberi kullanabilirsiniz. <button type="button" class="directory-reset" id="directory-retry">Yeniden dene</button></p>
+    <details class="directory-country-links"><summary>Ülkelere göre tüm merkezler</summary><ul>{country_links}</ul></details>
+    <noscript><p>Türkiye listesi ve ülke sayfaları JavaScript olmadan da kullanılabilir. Ülke bağlantılarından diğer merkezlere ulaşabilirsiniz.</p></noscript>
     <section class="directory-method" aria-labelledby="directory-sources">
       <h2 id="directory-sources">Rehberin kapsamı</h2>
       <p>Rehber, resmî kurum sayfalarında, ulusal nadir hastalık ağlarında veya FA çalışma kayıtlarında bağlantısı doğrulanabilen merkezleri kapsar. Hekim ve ekip bilgileri ilgili kurumun veya çalışmanın yayımladığı kapsamla sınırlıdır. Güncel görev, randevu koşulları ve ziyaret adresi için doğrudan kuruma başvurun.</p>
@@ -204,7 +266,39 @@ def build():
   <footer><div class="wrap">FA Türkiye · Friedreich ataksisi bilgi merkezi.</div></footer>
 </body>
 </html>
-""", encoding="utf-8")
+"""
+
+    def pagination(code, current):
+        total = len(sections[code])
+        if total == 1:
+            return ""
+        links = []
+        if current > 1:
+            links.append(f'<a href="merkezler/{code.lower()}-{current - 1}.html">Önceki</a>')
+        links.append(f'<span>Sayfa {current} / {total}</span>')
+        if current < total:
+            links.append(f'<a href="merkezler/{code.lower()}-{current + 1}.html">Sonraki</a>')
+        return "".join(links)
+
+    def document(code, current):
+        return (template.replace("__COUNTRY__", code).replace("__PAGE__", str(current))
+                .replace("__RECORDS__", sections[code][current - 1])
+                .replace("__PAGINATION__", pagination(code, current)))
+
+    default = "TR" if "TR" in groups else codes[0]
+    (ROOT / "merkezler.html").write_text(document(default, 1), encoding="utf-8")
+    for code in codes:
+        for current in range(1, len(sections[code]) + 1):
+            filename = f"merkezler/{code.lower()}-{current}.html"
+            page = document(code, current)
+            page = page.replace('<title>Dünyada Friedreich ataksisi merkezleri · FA Türkiye</title>',
+                                f'<title>{escape(countries[code])} FA merkezleri · Sayfa {current} · FA Türkiye</title>')
+            canonical = "merkezler.html" if code == default and current == 1 else filename
+            page = page.replace('href="https://fa-turkiye.github.io/merkezler.html"',
+                                f'href="https://fa-turkiye.github.io/{canonical}"')
+            page = page.replace('<h1 id="directory-title">FA Merkezleri</h1>',
+                                f'<h1 id="directory-title">{escape(countries[code])} FA merkezleri</h1>')
+            (ROOT / filename).write_text(root_links(page), encoding="utf-8")
     print(f"{count} merkez, {len(codes)} ülke")
 
 
