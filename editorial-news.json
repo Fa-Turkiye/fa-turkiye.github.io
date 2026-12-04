@@ -1,5 +1,50 @@
 [
   {
+    "id": "nomlabofusp-forward-fa-fiili-baslangic-2026",
+    "drug": "nomlabofusp",
+    "topic_label": "Klinik araştırma · Faz III başlangıç kaydı",
+    "iso": "2026-11-24",
+    "homepage_added_iso": "2026-12-04",
+    "date": "24 Kasım 2026",
+    "title": "FORWARD-FA Faz III kaydı: çalışma 24 Kasım’da fiilen başladı",
+    "summary": "ClinicalTrials.gov, nomlabofusp için 150 katılımcı hedefli FORWARD-FA çalışmasının başlangıcını 24 Kasım 2026 olarak ‘gerçekleşti’ biçiminde kaydetti. Dört ABD merkezi katılımcı alıyor; bu kayıt güncellemesi ilk katılımcının çalışmaya alındığını gösterir, klinik sonuç veya FDA ruhsatı anlamına gelmez.",
+    "primary_source": [
+      "ClinicalTrials.gov · FORWARD-FA resmî çalışma kaydı · NCT07778836",
+      "https://clinicaltrials.gov/study/NCT07778836"
+    ],
+    "source_review": {
+      "checked_on": "2026-12-04",
+      "checked_label": "4 Aralık 2026"
+    },
+    "sections": [
+      [
+        "Kayıtta ne değişti?",
+        "ClinicalTrials.gov’da 2 Aralık 2026 tarihinde yayımlanan güncelleme, FORWARD-FA Faz III çalışmasının başlangıç tarihini 24 Kasım 2026 ve tarih türünü ‘gerçekleşti’ olarak gösteriyor. ClinicalTrials.gov tanımında gerçek başlangıç tarihi, ilk katılımcının araştırmaya kaydolduğu gündür. Bu metin resmî çalışma kaydındaki sponsor bildirimlerinin Türkçe özetidir; ilk dozun ayrıntısı, güvenlilik sonucu veya etkililik bulgusu yayımlanmış değildir."
+      ],
+      [
+        "Çalışmanın tasarımı ve hedefi",
+        "Larimar Therapeutics sponsorlu NCT07778836, yaklaşık 150 katılımcı hedefleyen, randomize, plasebo kontrollü, çok merkezli ve dörtlü maskeli Faz III araştırmadır; katılımcı, bakım sağlayıcı, araştırmacı ve sonuç değerlendiricisi tedavi atamasına karşı maskelenir. Nomlabofusp veya plasebo günlük deri altı enjeksiyonla 72 hafta uygulanacaktır. Kayıtta bölgeye göre birincil sonuç ölçümü olarak mFARS’ın Dik Durma Dengesi alt ölçeğindeki ya da toplam mFARS puanındaki başlangıca göre değişim yer alıyor. Bunlar planlanan sonlanım noktalarıdır; henüz sonuç bildirilmemiştir."
+      ],
+      [
+        "Kimler ve hangi merkezler için alım açık?",
+        "4 Aralık kaynak kontrolünde resmî kayıt 12–40 yaş aralığını, tahmini 150 katılımcıyı ve Tampa, Chicago, Eatontown ile Dallas’taki dört ABD merkezini ‘katılımcı alıyor’ olarak listeliyor. Yaş aralığı tek başına uygunluk sağlamaz; genetik doğrulama, mFARS ve işlev ölçütleri, kalp değerlendirmesi, önceki tedaviler ve başka ayrıntılı koşullar çalışma ekibince incelenir. Merkez durumu zamanla değişebilir."
+      ],
+      [
+        "Fransa ve diğer ülkeler nasıl yorumlanmalı?",
+        "FA Türkiye’nin dosyasında Fransa’daki CTIS kaydı ayrıca izleniyor. Bir ülkenin protokol veya merkez listesinde bulunması, o ülkede başvurunun fiilen açık olduğu anlamına gelmez. Güncel ClinicalTrials.gov kaydı yalnızca dört ABD merkezini alıma açık gösteriyor; Fransa, Kanada, Birleşik Krallık veya Avustralya’da katılım için ülkeye özgü resmî kayıt ve merkez teyidi gerekir. Türkiye’de bir araştırma merkezi listelenmiyor."
+      ],
+      [
+        "Hastalar için ne anlama geliyor?",
+        "Fiili başlangıç, nomlabofuspun doğrulayıcı plasebo kontrollü değerlendirmesinin uygulama aşamasına geçtiğini gösteren önemli bir geliştirme kilometre taşıdır. Bununla birlikte çalışmanın başarılı olduğu, biyobelirteç artışının klinik yarara dönüştüğü veya tedavinin güvenli ve etkili bulunduğu sonucunu vermez. Kademeli BLA dosyasının FDA’ya sunulması, bu Faz III çalışmanın başlaması, FDA’nın başvuruyu incelemeye kabul etmesi ve olası ruhsat kararı birbirinden ayrı süreçlerdir."
+      ],
+      [
+        "Sınırlamalar ve doğrulama",
+        "Kayıt sponsor tarafından sağlanan güncel protokol ve merkez bilgisidir; sonuç verisi içermez. Katılımcı sayısı, tamamlanma tarihleri ve merkezlerin alım durumu tahmini veya değişebilir. Çalışmaya uygunluk yalnızca merkez tarafından belirlenir ve mevcut tedaviler başvuru amacıyla kendiliğinden değiştirilmemelidir. Ana sonuçların yorumlanabilmesi için 72 haftalık kontrollü veri, katılımcı devamlılığı, güvenlilik olayları ve önceden tanımlanmış istatistiksel analizlerin yayımlanması gerekir."
+      ]
+    ],
+    "category": "clinical"
+  },
+  {
     "id": "omaveloxolone-5-yil-eslestirilmis-analiz-2026",
     "drug": "skyclarys",
     "topic_label": "Hakemli yayın · Uzun dönem dış kontrollü analiz",

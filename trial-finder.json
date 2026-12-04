@@ -110,8 +110,8 @@
     "age_max": 40,
     "age_label": "Kayıtlı merkezlerde 12–40 yaş; sonraki çocuk kohortunu ayrıca doğrulayın",
     "country_note": "Fransa’da CTIS kaydı yayımlanmış olsa da merkez alımını ayrıca doğrulayın.",
-    "status_source": "https://www.curefa.org/clinical-studies/a-study-to-evaluate-the-efficacy-and-safety-of-subcutaneous-nomlabofusp-in-subjects-with-friedreichs-ataxia-forward-fa/",
-    "checked_on": "2026-11-24"
+    "status_source": "https://clinicaltrials.gov/study/NCT07778836",
+    "checked_on": "2026-12-04"
   },
   {
     "id": "NCT06447025",
