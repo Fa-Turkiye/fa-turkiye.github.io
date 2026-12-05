@@ -1,5 +1,45 @@
 [
   {
+    "id": "fa-evde-giyilebilir-sensor-on-baski-2026",
+    "topic_label": "Bilimsel ön baskı · Dijital sonuç ölçütü",
+    "iso": "2026-11-25",
+    "homepage_added_iso": "2026-12-05",
+    "date": "25 Kasım 2026",
+    "title": "Evde giyilebilir sensör çalışması: ayak bileği verileri FA işlevi ve ilerlemeyle ilişkiliydi",
+    "summary": "Arrambide ve çalışma arkadaşlarının ön baskısında 57 Friedreich ataksili kişi ile 38 kontrol, evde birer hafta boyunca el bileği ve ayak bileği ivmeölçerleriyle izlendi. Ayak bileği ölçümleri klinisyen ve hasta bildirimli ölçeklerle ilişkiliydi; FA’ya özgü makine öğrenmesi bileşik ölçütleri uzunlamasına değişime duyarlı göründü. Çalışma hakem değerlendirmesinden geçmedi ve bulgular tedavi yararı ya da doğrulanmış klinik biyobelirteç anlamına gelmiyor.",
+    "primary_source": [
+      "medRxiv · Arrambide ve ark. · bilimsel ön baskı",
+      "https://www.medrxiv.org/content/10.64898/2026.11.23.26368776v1"
+    ],
+    "source_review": {
+      "checked_on": "2026-12-05",
+      "checked_label": "5 Aralık 2026"
+    },
+    "sections": [
+      [
+        "Çalışma neyi araştırdı?",
+        "Massachusetts General Hospital, Friedreich’s Ataxia Research Alliance (FARA) ve Children’s Hospital of Philadelphia’dan araştırmacıların 25 Kasım 2026’da medRxiv’de yayımladığı ön baskı, günlük yaşamda sürekli kaydedilen hareket verilerinin FA’daki işlev kaybını ve zaman içindeki değişimi ölçmeye yardımcı olup olamayacağını inceledi. Çalışma 4 Aralık’ta PubMed’e indekslendi. Bu, hakem değerlendirmesi tamamlanmış bir makale değil; araştırmacıların bulgularının Türkçe özetidir."
+      ],
+      [
+        "Örneklem ve yöntem",
+        "Analize 57 FA’lı kişi ve 38 sağlıklı kontrol olmak üzere 2–75 yaş aralığında 95 katılımcı alındı. Katılımcılar her değerlendirme döneminde baskın el ve ayak bileğine takılan GENEActiv ivmeölçerlerini bir hafta boyunca kullandı. Araştırmacılar 85 hareket özelliğini çıkardı ve ayak ile el bileği için makine öğrenmesine dayalı bileşik ölçütleri değerlendirdi. Toplam 60 kişi —35 FA’lı kişi ve 25 kontrol— iki veya daha fazla değerlendirmeye katıldı; takip süresi 2,2 yıla kadar uzandı. Çalışma gözlemseldir ve bir ilaç ya da rehabilitasyon müdahalesi test etmemiştir."
+      ],
+      [
+        "Başlıca bulgular",
+        "Ayak bileği sensör ölçümleri FA İşlevsel Engellilik Evrelemesi ile güçlü ilişkiler gösterdi (mutlak korelasyon 0,66–0,87); toplam mFARS, FA Günlük Yaşam Aktiviteleri ve FA Sağlık İndeksi ile ilişkiler ölçüte göre daha düşük ya da orta-güçlü düzeydeydi. Bir hafta içindeki ölçüm güvenilirliği yüksek bulundu (ICC 0,89–0,96). FA verisiyle eğitilen bileşik ölçütler uzunlamasına ilerlemeye duyarlı görünürken hasta tarafından bildirilen küresel değişim değerlendirmesi aynı değişimi yakalamadı. Korelasyon, sensörün hastalık ilerlemesine neden olduğunu veya kişide klinik iyileşme bulunduğunu göstermez."
+      ],
+      [
+        "Hastalar ve araştırmalar için ne anlama geliyor?",
+        "Evde pasif hareket ölçümü, klinik araştırmalardaki seyrek hastane ziyaretleri arasında günlük işlev hakkında daha sık veri üretme potansiyeline sahip. Çocuklar, yetişkinler ve yürüyemeyen katılımcıların çalışmaya dahil edilmesi yöntemin geniş bir hastalık aralığında incelendiğini gösteriyor. Bununla birlikte bu ölçümler henüz tek başına tanı koymak, tedavi başlatmak, tedavi yanıtını doğrulamak veya resmî bir klinik sonlanım noktası yerine kullanılmak üzere doğrulanmış değildir."
+      ],
+      [
+        "Sınırlamalar ve çıkar çatışmaları",
+        "Araştırmacılar örneklemin görece küçük ve yaş ile hastalık şiddeti bakımından heterojen olduğunu; klinisyen tarafından uygulanan ölçeklerin yalnızca FA grubunun bir bölümünde bulunduğunu ve ayrıntılı alt grup analizlerinin sınırlı kaldığını belirtiyor. Beş model yaklaşımından üçü aynı FA veri kümesinde eğitildi; daha büyük ve bağımsız örneklemlerde dış doğrulama gerekiyor. Her zaman noktasındaki bir haftalık kayıt, bütün dönemlerdeki günlük işlevi temsil etmeyebilir. Alt hareket analiz yöntemine ilişkin Massachusetts General Hospital adına bir patent başvurusu ve bazı araştırmacıların ilaç şirketleriyle danışmanlık/araştırma ilişkileri bildirildi. Çalışma FARA ve ABD Ulusal Sağlık Enstitüleri tarafından desteklendi."
+      ]
+    ],
+    "category": "publication"
+  },
+  {
     "id": "nomlabofusp-forward-fa-fiili-baslangic-2026",
     "drug": "nomlabofusp",
     "topic_label": "Klinik araştırma · Faz III başlangıç kaydı",
