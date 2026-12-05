@@ -193,7 +193,7 @@ export function createPageWorkspace(client) {
         const choices = kind === 'align' ? [['start','Sola / başlangıca'],['center','Ortala'],['end','Sağa / sona'],['justify','İki yana']] :
           [['normal','Normal'],['bold','Kalın'],['300','İnce'],['500','Orta'],['600','Yarı kalın'],['800','Çok kalın']];
         input.append(new Option('Mevcut tasarım',''), ...choices.map(([value,label]) => new Option(label,value)));
-      } else {input.type = 'text'; input.placeholder = kind === 'color' ? '#42dcc4' : kind === 'opacity' ? '0–1' : 'Örn. 24px'; input.maxLength = 80;}
+      } else {input.type = 'text'; input.placeholder = kind === 'color' ? '#087f72' : kind === 'opacity' ? '0–1' : 'Örn. 24px'; input.maxLength = 80;}
       input.value = selected.settings.styles[entry.key]?.[property] || '';
       input.addEventListener('input', () => {
         const value = input.value.trim();
@@ -272,7 +272,7 @@ export function createPageWorkspace(client) {
     previewController?.abort(); previewController = new AbortController();
     const options = {capture:true,signal:previewController.signal};
     const css = doc.createElement('link'); css.rel = 'stylesheet';
-    css.href = new URL('./preview.css?v=full-editor-1',location.href).href;
+    css.href = new URL('./preview.css?v=palette-2',location.href).href;
     css.setAttribute('data-fa-editor-ui',''); doc.head.append(css);
     annotate();
     doc.addEventListener('click', event => {

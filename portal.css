@@ -1,10 +1,25 @@
 /* Homepage and treatment library layouts. */
 .modern-home .research-hero {
+  --paper: var(--midnight-abyss);
+  --card: #13243b;
+  --soft: #20334c;
+  --line: #354960;
+  --control-line: #8998ab;
+  --ink: #f7f9fc;
+  --muted: #c2cedc;
+  --page-accent: #65dbc6;
+  --blue: #65dbc6;
+  color-scheme: dark;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 18px;
+  margin-block-start: clamp(20px, 3vw, 36px);
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: clamp(24px, 4.5vw, 64px);
   align-items: center;
-  padding-block: clamp(48px, 5vw, 72px) 48px;
+  padding: clamp(24px, 4vw, 48px);
+  padding-block: clamp(48px, 5vw, 72px);
 }
 
 .research-hero .portal-label {
@@ -70,7 +85,7 @@
   min-height: 44px;
   align-items: center;
   gap: 8px;
-  color: #73ead7;
+  color: var(--page-accent);
   font-size: .9375rem;
   font-weight: 500;
   text-decoration: none;
@@ -143,12 +158,12 @@
   border: 1px solid var(--line);
   border-inline-start: 4px solid var(--baby-pink);
   border-radius: 12px;
-  background: linear-gradient(125deg, rgba(245,183,207,.09), rgba(66,220,196,.04) 68%), var(--card);
+  background: linear-gradient(125deg, rgba(231,165,189,.16), rgba(8,127,114,.04) 68%), var(--card);
 }
 
 .home-feature-label {
   margin: 0 0 8px;
-  color: var(--baby-pink);
+  color: var(--pink-ink);
   font-size: .8125rem;
   font-weight: 700;
   letter-spacing: .025em;

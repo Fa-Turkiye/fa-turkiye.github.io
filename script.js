@@ -11,7 +11,7 @@ if (mainNavigation && !mainNavigation.querySelector('a[href="arama.html"]')) {
 }
 
 const themeColor = document.querySelector('meta[name="theme-color"]');
-if (themeColor) themeColor.content = "#0a1224";
+if (themeColor) themeColor.content = "#0b1730";
 
 // Published visual edits are optional. A service outage leaves the static page usable.
 window.addEventListener("load", () => {

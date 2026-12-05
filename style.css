@@ -1,16 +1,17 @@
 /* FA Türkiye public pages share the palette, navigation and reading styles. */
 :root {
-  color-scheme: dark;
-  --midnight-abyss: #0a1224;
-  --aqua-jade: #42dcc4;
-  --baby-pink: #f5b7cf;
-  --paper: var(--midnight-abyss);
-  --card: #111d2e;
-  --soft: #172439;
-  --line: #37465e;
-  --control-line: #667690;
-  --ink: #f3f5fc;
-  --muted: #b8c5d9;
+  color-scheme: light;
+  --midnight-abyss: #0b1730;
+  --aqua-jade: #087f72;
+  --baby-pink: #e7a5bd;
+  --pink-ink: #873857;
+  --paper: #f7f9fc;
+  --card: #fff;
+  --soft: #edf4f3;
+  --line: #d2dde5;
+  --control-line: #71849a;
+  --ink: #17283d;
+  --muted: #485a70;
   --page-accent: var(--aqua-jade);
   --blue: var(--page-accent);
 }
@@ -81,6 +82,18 @@ header {
   position: sticky;
   z-index: 40;
   top: 0;
+  --paper: var(--midnight-abyss);
+  --card: #13243b;
+  --soft: #20334c;
+  --line: #354960;
+  --control-line: #8998ab;
+  --ink: #f7f9fc;
+  --muted: #c2cedc;
+  --page-accent: #65dbc6;
+  --aqua-jade: #65dbc6;
+  --blue: #65dbc6;
+  color-scheme: dark;
+  color: var(--ink);
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
@@ -418,6 +431,15 @@ th { background: var(--soft); font-weight: 600; }
 .community-aside { border-inline-start: 1px solid var(--line); }
 
 footer {
+  --paper: var(--midnight-abyss);
+  --card: #13243b;
+  --line: #354960;
+  --control-line: #8998ab;
+  --ink: #f7f9fc;
+  --muted: #c2cedc;
+  --page-accent: #65dbc6;
+  --blue: #65dbc6;
+  color-scheme: dark;
   padding-block: 24px;
   border-block-start: 1px solid var(--line);
   background: var(--paper);
@@ -454,6 +476,7 @@ footer {
 }
 
 .contrast {
+  color-scheme: dark;
   --paper: #000;
   --card: #111;
   --soft: #111;
@@ -462,7 +485,25 @@ footer {
   --ink: #fff;
   --muted: #f0f0f0;
   --page-accent: #ffde8c;
+  --aqua-jade: #ffde8c;
+  --blue: #ffde8c;
 }
+
+.contrast header, .contrast footer, .contrast.modern-home .research-hero {
+  --paper: #000;
+  --card: #111;
+  --soft: #111;
+  --line: #aaa;
+  --control-line: #aaa;
+  --ink: #fff;
+  --muted: #f0f0f0;
+  --page-accent: #ffde8c;
+  --aqua-jade: #ffde8c;
+  --blue: #ffde8c;
+  background: #000;
+}
+
+.contrast .home-feature-label { color: var(--page-accent); }
 
 .large-text { font-size: 120%; }
 .large-text .nav { flex-wrap: wrap; justify-content: flex-start; }
