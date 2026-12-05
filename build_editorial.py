@@ -39,8 +39,8 @@ def page(title, body, filename, description, active='ilaclar.html'):
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} · FA Türkiye</title><meta name="description" content="{esc(description)}">
 <link rel="canonical" href="https://fa-turkiye.github.io/{filename}">
-<link rel="stylesheet" href="style.css?v=sitewide-1"><link rel="stylesheet" href="articles.css?v=sitewide-1">
-<link rel="icon" type="image/png" href="fa-turkiye-logo.png"><script src="script.js?v=aqua-jade-1" defer></script><meta name="theme-color" content="#0a1224">{glossary}</head><body><a class="skip-link" href="#main-content">İçeriğe geç</a>{nav}
+<link rel="stylesheet" href="style.css?v=palette-2"><link rel="stylesheet" href="articles.css?v=palette-2">
+<link rel="icon" type="image/png" href="fa-turkiye-logo.png"><script src="script.js?v=palette-2" defer></script><meta name="theme-color" content="#0b1730">{glossary}</head><body><a class="skip-link" href="#main-content">İçeriğe geç</a>{nav}
 <main class="wrap editorial-main" id="main-content" tabindex="-1">{body}</main><footer><div class="wrap">FA Türkiye · Haber Merkezi. Kaynaklara dayalı bağımsız bilgilendirme. Tedavi ve katılım kararları hekim ve çalışma ekibiyle değerlendirilir.</div></footer></body></html>'''
 
 months = ('Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık')
@@ -197,7 +197,7 @@ filters = f'''<section class="treatment-browse" id="arastirilan" aria-labelledby
 aliases = json.dumps({k:f'ilac-{k}.html' for k in profiles})
 redirect = '<script>const dossierRoutes='+aliases+';const requested=new URLSearchParams(location.search).get("ilac");if(Object.hasOwn(dossierRoutes,requested)){location.replace(dossierRoutes[requested]+location.hash);}</script>'
 library = page('İlaç kütüphanesi',intro + filters,'ilaclar.html','FA için kaynaklı ilaç ve çalışma profilleri.')
-library = library.replace('</head>', '<link rel="stylesheet" href="portal.css?v=sitewide-1"><script src="tedavi-filtreleri.js" defer></script></head>')
+library = library.replace('</head>', '<link rel="stylesheet" href="portal.css?v=palette-2"><script src="tedavi-filtreleri.js" defer></script></head>')
 if not (ROOT / 'ilaclar.html').exists():
     (ROOT / 'ilaclar.html').write_text(library.replace('</body>',redirect+'</body>'))
 

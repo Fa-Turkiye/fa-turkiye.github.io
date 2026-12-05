@@ -61,9 +61,9 @@ def build(root):
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sayfa bulunamadı · FA Türkiye</title>
 <meta name="description" content="Aradığınız FA Türkiye sayfası bulunamadı. Ana sayfaya, aramaya veya merkez rehberine ulaşın.">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#0a1224">
-<link rel="stylesheet" href="/style.css?v=sitewide-1"><link rel="icon" href="/fa-turkiye-logo.png" type="image/png">
-<script src="/script.js?v=aqua-jade-1" defer></script></head>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b1730">
+<link rel="stylesheet" href="/style.css?v=palette-2"><link rel="icon" href="/fa-turkiye-logo.png" type="image/png">
+<script src="/script.js?v=palette-2" defer></script></head>
 <body data-fa-page="404.html"><a class="skip-link" href="#main-content">İçeriğe geç</a>{header}
 <main class="wrap" id="main-content" tabindex="-1"><section aria-labelledby="not-found-title">
 <p class="eyebrow">404 · Sayfa bulunamadı</p><h1 id="not-found-title">Aradığınız sayfaya ulaşılamadı</h1>
@@ -77,8 +77,8 @@ def build(root):
     for path in [*root.glob("*.html"), *(root / "merkezler").glob("*.html"), *(root / "panel").glob("*.html")]:
         text = path.read_text(encoding="utf-8")
         if path.parent != root / "panel":
-            text = re.sub(r'(src="/?script\.js)\?[^"\s]+', r'\1?v=full-editor-1', text)
-            text = re.sub(r'(href="/?style\.css)\?[^"\s]+', r'\1?v=full-editor-1', text)
+            text = re.sub(r'(src="/?script\.js)\?[^"\s]+', r'\1?v=palette-2', text)
+            text = re.sub(r'(href="/?style\.css)\?[^"\s]+', r'\1?v=palette-2', text)
         if path.parent == root and path.name != "404.html" and not Metadata(text).canonical:
             text = text.replace('</head>', f'<link rel="canonical" href="{ORIGIN}{path.name}"></head>', 1)
         path.write_text(re.sub(r'<img\b[^>]*>', logo_alternative, text), encoding="utf-8")
