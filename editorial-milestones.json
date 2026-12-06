@@ -244,6 +244,17 @@
           "Lexeo: Ağustos 2026 SUNRISE-FA 2 güncellemesi",
           "https://lexeotherapeutics.gcs-web.com/news-releases/news-release-details/lexeo-therapeutics-reports-second-quarter-2026-financial-results"
         ]
+      },
+      {
+        "date": "2026-06-17",
+        "title": "LX2006’nın iki erken faz araştırması JAMA Cardiology’de yayımlandı",
+        "summary": "İki açık etiketli ve doz artırımlı araştırmadaki 17 yetişkinin birleşik güvenlilik, kardiyak frataxin, LVMI ve troponin bulguları hakemli olarak yayımlandı. Etkililik ölçümleri keşifseldir ve eşzamanlı kontrol grubu yoktur.",
+        "kind": "Hakemli erken faz klinik yayın",
+        "source": [
+          "JAMA Cardiology · Crystal ve ark.",
+          "https://jamanetwork.com/journals/jamacardiology/fullarticle/2850507"
+        ],
+        "article": "lx2006-jama-kalp-yayini-2026"
       }
     ],
     "expected": [

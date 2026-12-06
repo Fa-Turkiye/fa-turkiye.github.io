@@ -1,5 +1,50 @@
 [
   {
+    "id": "lx2006-jama-kalp-yayini-2026",
+    "drug": "lx2006",
+    "topic_label": "LX2006 · Hakemli erken faz klinik yayın",
+    "iso": "2026-06-17",
+    "homepage_added_iso": "2026-12-06",
+    "date": "17 Haziran 2026",
+    "title": "LX2006’nın 17 kişilik erken faz verileri hakemli yayımlandı: kalp bulguları ön nitelikte",
+    "summary": "Crystal ve çalışma arkadaşları, iki açık etiketli ve doz artırımlı LX2006 araştırmasının 17 yetişkine ait birleşik verilerini JAMA Cardiology’de yayımladı. Ortalama 20 aylık izlemde dört ciddi advers olayın tamamı düzeldi; üçü prednizon bağışıklık baskılamasıyla, biri vektörle ilişkili olabilecek miyokarditle ilişkilendirildi. Kalp frataxini, sol ventrikül kütle indeksi ve troponin bulguları umut verici ancak keşifsel; randomize kontrol grubu bulunmuyor.",
+    "primary_source": [
+      "JAMA Cardiology · Crystal ve ark. · hakemli klinik yayın",
+      "https://jamanetwork.com/journals/jamacardiology/fullarticle/2850507"
+    ],
+    "source_review": {
+      "checked_on": "2026-12-06",
+      "checked_label": "6 Aralık 2026"
+    },
+    "sections": [
+      [
+        "Neden şimdi siteye eklendi?",
+        "Makale 17 Haziran 2026’da çevrim içi yayımlandı ve JAMA Cardiology’nin Ağustos 2026 sayısında yer aldı. FA Türkiye arşivinde LX2006’nın sonraki kongre ve uzun izlem güncellemeleri bulunmasına rağmen bu hakemli erken faz yayın ayrı bir kayıt olarak eksikti. Bu nedenle içerik 6 Aralık denetiminde geriye dönük tamamlandı; yeni Aralık verisi olarak sunulmuyor. Bu metin Crystal ve çalışma arkadaşlarının bulgularının özgün Türkçe özetidir."
+      ],
+      [
+        "Çalışmaların tasarımı ve örneklem",
+        "Yayın, aynı AAVrh.10hFXN vektörünü —Lexeo programında LX2006— kullanan iki bağımsız, açık etiketli ve doz artırımlı erken faz araştırmanın verilerini birleştirdi. NCT05302271 ve NCT05445323 kayıtlarındaki toplam 17 yetişkin FA kardiyomiyopatisi hastası üç doz kohortunda tek damar içi uygulama aldı. Katılımcıların ortalama yaşı 25’ti; 11’i kadındı ve ortalama izlem 20 aydı. Birincil amaç güvenlilikti; kalp biyopsisindeki frataxin, kalp MR’ındaki sol ventrikül kütle indeksi (LVMI), yüksek duyarlıklı troponin I ve nörolojik ölçümler keşifsel sonlanım noktalarıydı."
+      ],
+      [
+        "Güvenlilik bulguları",
+        "Dört ciddi advers olay bildirildi ve tamamı düzeldi. Araştırmacılar bunların üçünü prednizonla yapılan bağışıklık baskılamasıyla, birini ise uygulamadan 12 ay sonra ortaya çıkan ve vektörle ilişkili olabilecek miyokarditle ilişkilendirdi. Diğer advers olaylar geçici, ciddi olmayan veya tedaviyle ilişkisiz olarak sınıflandırıldı. Küçük örneklem ve değişken takip süresi, seyrek ya da gecikmiş güvenlilik sorunlarını dışlamaya yetmez."
+      ],
+      [
+        "Frataxin ve kalp ölçümleri",
+        "Üçüncü ayda kalp biyopsisi bulunan sekiz katılımcının tamamında kardiyak frataxin başlangıca göre arttı; doz kohortlarına göre bildirilen ortalama artışlar yüzde 20, yüzde 81 ve yüzde 123’tü. On yedi katılımcının dokuzunda tedavi sonrası ortalama LVMI en az yüzde 10 daha düşüktü; yedisinde stabil kaldı, miyokardit yaşayan bir kişide yükseldi. Miyokardit vakası dışlandığında yüksek duyarlıklı troponin I on beş kişide en az yüzde 10 azalırken iki kişide arttı. Bunlar biyolojik ve görüntüleme temelli keşifsel bulgulardır; günlük işlevde veya yaşam süresinde kanıtlanmış iyileşmeyle aynı değildir."
+      ],
+      [
+        "Nörolojik ölçümler nasıl yorumlanmalı?",
+        "Yazarlar mFARS puanlarının zaman içinde stabil görünmesini nörolojik etki olasılığı açısından tartıştı. Eşzamanlı tedavisiz veya plasebo kontrollü bir grup olmadığı için doğal hastalık değişkenliği, seçilmiş katılımcılar ve izlem süresi tedavi etkisinden ayrılamaz. Bu yayın nörolojik klinik yararı doğrulamaz; sonraki kontrollü ve önceden tanımlanmış analizler gerekir."
+      ],
+      [
+        "Hastalar için anlamı ve sınırlamalar",
+        "Hakemli yayın, LX2006’nın kalp dokusunda frataxin üretimi ve kardiyak ölçümler açısından erken insan verisini ayrıntılandıran önemli bir kanıt basamağıdır. Bununla birlikte çalışma yalnızca 17 kişilik, randomize olmayan, kontrolsüz ve açık etiketli iki araştırmayı birleştiriyor; katılımcıların çoğunda kalp hastalığı erken evredeydi ve etkililik ölçümleri keşifseldi. Sonuçlar ruhsat, kesin etkinlik veya herkes için uygunluk anlamına gelmez. Devam eden SUNRISE-FA 2 çalışması ve daha uzun güvenlilik izlemi bu soruları ayrıca değerlendirecektir."
+      ]
+    ],
+    "category": "clinical"
+  },
+  {
     "id": "fa-evde-giyilebilir-sensor-on-baski-2026",
     "topic_label": "Bilimsel ön baskı · Dijital sonuç ölçütü",
     "iso": "2026-11-25",
