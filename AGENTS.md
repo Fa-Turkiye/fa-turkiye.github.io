@@ -6,6 +6,13 @@
 - Kullanıcının yetki verdiği değişikliği güncel dal üzerinden uygula. Yayın gerekiyorsa Pages sonucunu ve canlı sayfayı doğrula.
 - Statik HTML, CSS ve JavaScript düzenini, mevcut adresleri, erişilebilirliği ve mobil görünümü koru. Arayüz değişikliklerinde ilgili sayfaları masaüstünde ve dar ekranda kontrol et.
 
+## Site genelinde görünüm ve yazı dili
+
+- Bu standart ana sayfa, haberler, ilaç ve tedavi dosyaları, klinik araştırmalar, takvim, merkez rehberi, kaynaklar, topluluk, arama, editoryal panel ve sonradan eklenen tüm FA Türkiye sayfaları ve bileşenleri için geçerlidir.
+- Başlıklarda Bricolage Grotesque, gövde metninde Atkinson Hyperlegible Next kullan. Mevcut ortak stil ve renk değişkenlerini yeniden kullan. Açık sayfa zemini #D5DDE5, kartlar #F6F8FA, koyu alanlar laciverttir. Turkuaz bağlantılarda, pembe küçük vurgularda kullanılabilir. Mevcut kontrast modunu ve mobil okunabilirliği koru.
+- Metni sade, açık, kaynaklara dayalı ve temkinli Türkçeyle yaz. Başlık ve kısa özet bölümün amacına uygun olsun. Tarihi, durumu, kaynağı ve belirsizliği ilgili içerikte belirgin göster. Haberlerde “Ne oldu?” ve kaynakla desteklendiğinde “Sıradaki adım” düzenini sürdür.
+- Yeni şablonları, otomatik üretilen sayfaları ve elle düzenlenen içerikleri bu ortak görünüme bağla. Site genelindeki yazı tiplerini veya renk paletini yalnızca kullanıcı tasarım değişikliği istediğinde değiştir.
+
 ## İçerik ve kaynak
 
 - Sağlık ve klinik araştırma iddiaları için güncel birincil kaynağı aç. Tarihi, çalışmanın kimliğini, fazı, katılımcı grubunu ve bulguyu doğrudan karşılaştır. Kaynağın doğruladığı kadarını yaz.
