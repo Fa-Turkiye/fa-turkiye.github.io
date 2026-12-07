@@ -204,9 +204,9 @@ def build():
   <link rel="canonical" href="https://fa-turkiye.github.io/merkezler.html">
   <link rel="icon" href="fa-turkiye-logo.png" type="image/png">
   <link rel="stylesheet" href="style.css?v=palette-2">
-  <link rel="stylesheet" href="merkezler.css?v=sitewide-1">
+  <link rel="stylesheet" href="merkezler.css?v=directory-2">
   <script src="script.js?v=palette-2" defer></script>
-  <script src="merkezler.js?v=country-pages-1" defer></script>
+  <script src="merkezler.js?v=directory-2" defer></script>
 </head>
 <body class="directory-page">
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -217,12 +217,20 @@ def build():
       <p>Dünya genelinde Friedreich ataksisiyle ilgili klinik bakım, genetik tanı ve araştırma merkezleri. Birimlere, hekimlere ve kurumsal iletişim bilgilerine ulaşın.</p>
       <div class="directory-facts">
         <strong>{len(codes)} ülke, {count} merkez</strong>
-        <span>Kaynak kontrolü <time datetime="{checked_on}">{checked_label}</time></span>
+        <span>Rehberin kaynak kontrolü <time datetime="{checked_on}">{checked_label}</time></span>
         {turkey}
         <a href="ilaclar.html">Tedavi ve çalışma dosyaları</a>
       </div>
     </section>
     <form class="directory-filters" role="search" aria-label="Merkezleri filtrele" hidden>
+      <div class="directory-field">
+        <label for="center-city">Şehir</label>
+        <select id="center-city"><option value="">Tüm şehirler</option></select>
+      </div>
+      <div class="directory-field">
+        <label for="center-kind">Hizmet türü</label>
+        <select id="center-kind"><option value="">Tüm hizmetler</option>{kind_options}</select>
+      </div>
       <div class="directory-field">
         <label for="center-query">Merkezlerde ara</label>
         <input id="center-query" type="search" autocomplete="off" placeholder="Örn. İzmir, FXN, LX2006" aria-describedby="center-query-help">
@@ -231,14 +239,6 @@ def build():
       <div class="directory-field">
         <label for="center-country">Ülke</label>
         <select id="center-country"><option value="">Tüm ülkeler</option>{options}</select>
-      </div>
-      <div class="directory-field">
-        <label for="center-city">Şehir</label>
-        <select id="center-city"><option value="">Tüm şehirler</option></select>
-      </div>
-      <div class="directory-field">
-        <label for="center-kind">Merkez türü</label>
-        <select id="center-kind"><option value="">Tüm türler</option>{kind_options}</select>
       </div>
       <button class="directory-reset" type="reset">Filtreleri temizle</button>
     </form>

@@ -33,7 +33,7 @@
 
 .directory-filters {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr);
   align-items: start;
   gap: 16px;
   padding: 16px;
@@ -292,3 +292,6 @@
 @media (max-width: 540px) {
   .directory-filters { grid-template-columns: minmax(0, 1fr); }
 }
+
+.center-source-line { color: var(--muted); overflow-wrap: anywhere; }
+.center-source-line a { display: inline-flex; align-items: center; min-height: 44px; }

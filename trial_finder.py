@@ -50,13 +50,18 @@ def build(root: Path):
         place_labels = ', '.join(countries[code] for code in places) or 'Kayıtta merkez bulunamadı'
         dossier = item.get('dossier', 'nomlabofusp' if program == 'jive' else 'skyclarys' if program == 'brave' else program)
         dossier_link = f'<a href="ilac-{escape(dossier)}.html">Tedavi dosyası</a>' if dossier else ''
-        country_note = f'<p class="trial-meta">{escape(item["country_note"])}</p>' if item.get('country_note') else ''
+        country_note = item.get('country_note', 'Merkez bazında güncel alımı resmî kayıttan doğrulayın.')
+        turkey_notes = [place['note'] for place in trial['locations']
+                        if place['country'] == 'TR' and place.get('note')]
+        if turkey_notes:
+            country_note += ' Türkiye: ' + ' '.join(dict.fromkeys(turkey_notes))
         minimum = '' if low is None else str(low)
         maximum = '' if high is None else str(high)
         cards.append(f'''<article class="trial-card" data-program="{escape(program)}" data-status="{escape(item['status'])}" data-countries=" {' '.join(places)} " data-min-age="{minimum}" data-max-age="{maximum}">
 <div class="trial-card-top"><span class="trial-status trial-status-{escape(item['status'])}">{escape(item['status_label'])}</span><span>{escape(item['phase'])}</span></div>
 <h3>{escape(trial['title'])}</h3><p class="trial-meta"><strong>Yaş:</strong> {escape(item['age_label'])}</p>
-<p class="trial-meta"><strong>Kayıtta listelenen ülkeler:</strong> {escape(place_labels)}</p>{country_note}
+<p class="trial-meta"><strong>Kayıtta listelenen ülkeler:</strong> {escape(place_labels)}</p>
+<p class="trial-meta"><strong>Merkez bazında alım:</strong> {escape(country_note)}</p>
 <p class="trial-check">Durum kaynağı <time datetime="{escape(item['checked_on'])}">{checked}</time> tarihinde kontrol edildi.</p>
 <div class="trial-links"><a href="{escape(trial['url'])}">Resmî çalışma kaydı · {escape(identifier)}</a><a href="{escape(item['status_source'])}">Alım durumu kaynağı</a>{dossier_link}</div></article>''')
 
@@ -68,16 +73,16 @@ def build(root: Path):
     options = ''.join(f'<option value="{escape(key)}">{escape(value)}</option>'
                       for key, value in program_names.items())
     country_codes = sorted({loc['country'] for id in seen for loc in known[id]['locations']},
-                           key=lambda code: countries[code])
+                           key=lambda code: (code != 'TR', countries[code]))
     country_options = ''.join(f'<option value="{code}">{escape(countries[code])}</option>'
                               for code in country_codes)
     section = f'''<section class="wrap trial-finder" id="calisma-bul" aria-labelledby="trial-finder-title">
 <div class="trial-intro"><div><h2 id="trial-finder-title">Çalışmaları karşılaştırın</h2><p>İlaç, ülke, yaş ve katılımcı alım durumuna göre {len(entries)} kayıtlı çalışmayı tarayın.</p></div><a href="katilim-rehberi.html">Katılım rehberini oku</a></div>
 <form id="trial-filters" class="trial-filters" aria-label="Klinik araştırmaları filtrele" hidden>
 <label>İlaç veya program<select id="trial-program"><option value="">Tüm programlar</option>{options}</select></label>
-<label>Ülke<select id="trial-country"><option value="">Tüm ülkeler</option>{country_options}</select></label>
+<label>Kayıttaki ülke<select id="trial-country"><option value="">Tüm ülkeler</option>{country_options}</select></label>
 <label>Yaş<input id="trial-age" type="number" inputmode="numeric" min="0" max="100" placeholder="Örn. 24"></label>
-<label>Katılımcı alımı<select id="trial-status"><option value="">Tüm durumlar</option><option value="open">Alım açık</option><option value="planned">Henüz alım başlamadı</option><option value="closed">Alım kapalı</option><option value="check">Durumu doğrulayın</option></select></label>
+<label>Katılımcı alımı<select id="trial-status"><option value="">Tüm durumlar</option><option value="open">Katılımcı arıyor</option><option value="planned">Henüz alım başlamadı</option><option value="closed">Alım kapalı</option><option value="check">Durum doğrulanmalı</option></select></label>
 <button type="reset" class="trial-reset">Filtreleri temizle</button></form>
 <p id="trial-result" class="trial-result" role="status" aria-atomic="true" hidden></p>
 <div class="trial-grid">{''.join(cards)}</div>

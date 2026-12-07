@@ -76,7 +76,7 @@ def treatment_updates(key):
     expected = ''.join(f'<li><strong>{esc(event["window"])}</strong><p>{esc(event["title"])}</p>{source_anchor(event["source"])}</li>' for event in item.get('expected', []))
     planned = f'<div class="milestone-planned"><h3>Beklenen duyurular ve sunumlar</h3><p>Kaynakların açıkladığı planlar ve tahminler.</p><ul>{expected}</ul></div>' if expected else ''
     return f'''<section class="milestone-panel" id="son-gelismeler" aria-labelledby="milestone-title">
-<h2 id="milestone-title">Bu tedavide ne değişti?</h2><p class="milestone-label">Son açıklanan gelişme</p>
+<h2 id="milestone-title">Bu tedavide ne değişti?</h2><p class="dossier-status"><strong>Güncel durum:</strong> {esc(profiles[key]["status"])}</p><p class="milestone-label">Son açıklanan gelişme</p>
 {milestone_event(events[0], 'h3')}{timeline}{planned}</section>'''
 
 def article_body(title, status, sections, sources, category, back, sponsor=None, extra='', lead=None, studies='', checked_on='2026-11-01', checked_label='1 Kasım 2026', updates='', quick=''):
@@ -134,7 +134,7 @@ for key, item in profiles.items():
                     if source_list not in existing:
                         raise ValueError('ilac-vatiquinone.html: kaynak listesi bulunamadı')
                     existing = existing.replace(source_list, source_list + f'<li>{fda_source}</li>', 1)
-            path.write_text(existing, encoding='utf-8')
+        path.write_text(existing, encoding='utf-8')
         continue
     body = article_body(item['title'],item['status'],item['sections'],item['sources'],'İlaç kütüphanesi','ilaclar.html',sponsors[key],more,studies=study_centers.dossier(key), updates=treatment_updates(key), quick=quick, **review)
     path.write_text(page(item['title'],body,filename,item['sections'][0][1]), encoding='utf-8')
@@ -201,6 +201,23 @@ library = library.replace('</head>', '<link rel="stylesheet" href="portal.css?v=
 if not (ROOT / 'ilaclar.html').exists():
     (ROOT / 'ilaclar.html').write_text(library.replace('</body>',redirect+'</body>'))
 
+regulatory_stages = {
+    'nomlabofusp-bla-tamamlandi': 'FDA’ya başvuru dosyası sunuldu',
+    'nomlabofusp-bla': 'FDA’ya kademeli başvuru süreci',
+    'sgt212-avrupa': 'AB yetim ilaç statüsü',
+    'gv101-fast-track': 'FDA Fast Track statüsü',
+    'gv101': 'FDA klinik araştırma izni',
+}
+
+def news_brief(identifier, sections):
+    stage = regulatory_stages.get(identifier)
+    stage_line = f'<p class="article-meta"><strong>Düzenleyici aşama:</strong> {esc(stage)}</p>' if stage else ''
+    next_step = next(((index, title) for index, (title, _) in enumerate(sections, 1)
+                      if title.startswith(('Sıradaki doğrulanabilir', 'Türkiye’den okuyucu neyi takip'))), None)
+    next_line = (f'<p class="article-meta"><strong>Sıradaki adım:</strong> '
+                 f'<a href="#bolum-{next_step[0]}">{esc(next_step[1])}</a></p>') if next_step else ''
+    return f'<p class="article-meta"><strong>Ne oldu?</strong></p>{stage_line}', next_line
+
 curated_news_pages = {'nbib223-facet', 'nbib223-kasim',
                       'nrf2-fa-kalp-fare-2026', 'track-fa-icar-2026'}
 for n in news:
@@ -225,11 +242,23 @@ for n in news:
     fn = f'haber-{n["id"]}.html'
     path = ROOT / fn
     if not path.exists() or n['id'] not in curated_news_pages:
-        path.write_text(page(n['title'],body,fn,n['summary'],'haberler.html'))
+        markup = page(n['title'],body,fn,n['summary'],'haberler.html')
+    else:
+        markup = path.read_text(encoding='utf-8')
+    markup = re.sub(r'<!-- news-brief:(?:start|end) -->.*?<!-- /news-brief -->', '', markup, flags=re.S)
+    brief, next_step = news_brief(n['id'], sections)
+    lead_element = re.search(r'<p class="article-lead">.*?</p>', markup, flags=re.S)
+    if lead_element:
+        markup = (markup[:lead_element.start()] + f'<!-- news-brief:start -->{brief}<!-- /news-brief -->'
+                  + lead_element.group() + f'<!-- news-brief:end -->{next_step}<!-- /news-brief -->'
+                  + markup[lead_element.end():])
+        path.write_text(markup, encoding='utf-8')
 
 # Preserve the existing GV101 news URL and expand its contents.
 g = profiles['gv101']
 gvbody = article_body('GV101 için klinik araştırma izni: ne değişti, ne henüz bilinmiyor?','11 Ağustos 2026 · Geliştirme duyurusu',g['sections'],g['sources'],'Son haberler','haberler.html',extra='<p><a href="ilac-gv101.html">GV101 ana ilaç dosyası →</a></p>')
+gv_brief, _ = news_brief('gv101', g['sections'])
+gvbody = gvbody.replace('<p class="article-lead">', gv_brief + '<p class="article-lead">', 1)
 (ROOT / 'haber-gv101.html').write_text(page('GV101 için klinik araştırma izni',gvbody,'haber-gv101.html','GV101 IND izni, FA araştırmasının amacı ve kanıt sınırları.','haberler.html'))
 
 ordered_news = sorted(news, key=lambda item: item['iso'], reverse=True)

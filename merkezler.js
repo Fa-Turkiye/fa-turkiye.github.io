@@ -16,6 +16,20 @@
   const cards = new Map([...list.querySelectorAll(".center-record")].map(card => [card.id, card]));
   for (const card of cards.values()) card.dataset.loaded = "true";
   const requests = new Map();
+  const directoryCheck = main.querySelector(".directory-facts time");
+
+  function showSource(info) {
+    const official = info.querySelector(".center-sources a");
+    if (!official || !directoryCheck) return;
+    const line = document.createElement("div");
+    line.className = "center-source-line";
+    const source = official.cloneNode(true);
+    source.textContent = "Kayıt kaynağı";
+    line.append(source, document.createTextNode(" · Rehber kontrolü "), directoryCheck.cloneNode(true));
+    info.prepend(line);
+  }
+
+  for (const card of cards.values()) showSource(card.querySelector(".center-info"));
   let data;
   let page = Number(main.dataset.page) || 1;
 
@@ -57,6 +71,7 @@
       template.innerHTML = details[record.id];
       const content = template.content.querySelector(".center-info");
       if (!content) throw new Error("Merkez ayrıntıları eksik");
+      showSource(content);
       info.replaceWith(content);
       card.dataset.loaded = "true";
     } catch {

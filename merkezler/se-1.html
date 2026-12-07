@@ -9,9 +9,9 @@
   <link rel="canonical" href="https://fa-turkiye.github.io/merkezler/se-1.html">
   <link rel="icon" href="/fa-turkiye-logo.png" type="image/png">
   <link rel="stylesheet" href="/style.css?v=palette-2">
-  <link rel="stylesheet" href="/merkezler.css?v=sitewide-1">
+  <link rel="stylesheet" href="/merkezler.css?v=directory-2">
   <script src="/script.js?v=palette-2" defer></script>
-  <script src="/merkezler.js?v=country-pages-1" defer></script>
+  <script src="/merkezler.js?v=directory-2" defer></script>
 </head>
 <body class="directory-page">
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -22,12 +22,20 @@
       <p>Dünya genelinde Friedreich ataksisiyle ilgili klinik bakım, genetik tanı ve araştırma merkezleri. Birimlere, hekimlere ve kurumsal iletişim bilgilerine ulaşın.</p>
       <div class="directory-facts">
         <strong>26 ülke, 229 merkez</strong>
-        <span>Kaynak kontrolü <time datetime="2026-11-07">7 Kasım 2026</time></span>
+        <span>Rehberin kaynak kontrolü <time datetime="2026-11-07">7 Kasım 2026</time></span>
         <a href="/merkezler.html#ulke-tr">Türkiye’deki merkezler</a>
         <a href="/ilaclar.html">Tedavi ve çalışma dosyaları</a>
       </div>
     </section>
     <form class="directory-filters" role="search" aria-label="Merkezleri filtrele" hidden>
+      <div class="directory-field">
+        <label for="center-city">Şehir</label>
+        <select id="center-city"><option value="">Tüm şehirler</option></select>
+      </div>
+      <div class="directory-field">
+        <label for="center-kind">Hizmet türü</label>
+        <select id="center-kind"><option value="">Tüm hizmetler</option><option value="clinic">Klinik bakım</option><option value="genetics">Tanı ve genetik birimi</option><option value="fa-test">FA’ya özgü genetik test</option><option value="research">Araştırma</option></select>
+      </div>
       <div class="directory-field">
         <label for="center-query">Merkezlerde ara</label>
         <input id="center-query" type="search" autocomplete="off" placeholder="Örn. İzmir, FXN, LX2006" aria-describedby="center-query-help">
@@ -36,14 +44,6 @@
       <div class="directory-field">
         <label for="center-country">Ülke</label>
         <select id="center-country"><option value="">Tüm ülkeler</option><option value="TR">Türkiye</option><option value="DE">Almanya</option><option value="US">Amerika Birleşik Devletleri</option><option value="AR">Arjantin</option><option value="AU">Avustralya</option><option value="AT">Avusturya</option><option value="BE">Belçika</option><option value="GB">Birleşik Krallık</option><option value="BR">Brezilya</option><option value="CZ">Çekya</option><option value="DK">Danimarka</option><option value="FR">Fransa</option><option value="IN">Hindistan</option><option value="NL">Hollanda</option><option value="IR">İran</option><option value="IE">İrlanda</option><option value="ES">İspanya</option><option value="SE">İsveç</option><option value="CH">İsviçre</option><option value="IT">İtalya</option><option value="CA">Kanada</option><option value="MX">Meksika</option><option value="PL">Polonya</option><option value="CL">Şili</option><option value="NZ">Yeni Zelanda</option><option value="GR">Yunanistan</option></select>
-      </div>
-      <div class="directory-field">
-        <label for="center-city">Şehir</label>
-        <select id="center-city"><option value="">Tüm şehirler</option></select>
-      </div>
-      <div class="directory-field">
-        <label for="center-kind">Merkez türü</label>
-        <select id="center-kind"><option value="">Tüm türler</option><option value="clinic">Klinik bakım</option><option value="genetics">Tanı ve genetik birimi</option><option value="fa-test">FA’ya özgü genetik test</option><option value="research">Araştırma</option></select>
       </div>
       <button class="directory-reset" type="reset">Filtreleri temizle</button>
     </form>
