@@ -245,16 +245,11 @@ newscards = ''.join(
     for i, n in enumerate(ordered_news)
 )
 def home_news_card(item):
-    drug = item.get('drug')
-    label, url = item.get('primary_source') or profiles[drug]['sources'][0]
-    dossier = f'<a href="ilac-{drug}.html">{esc(names[drug])} dosyası</a>' if drug else '<a href="klinik-arastirmalar.html">Klinik araştırma rehberi</a>'
     revised_iso = item.get('homepage_updated_iso') or item.get('updated_iso')
     revised = f' <small>· {date_label(date.fromisoformat(revised_iso))} tarihinde güncellendi</small>' if revised_iso else ''
     return f'''<article class="news-card">
       <p class="news-card-meta"><time datetime="{esc(item['iso'])}">{esc(item['date'])}</time> · {esc(news_categories[item['category']])}{revised}</p>
       <h3><a href="haber-{item['id']}.html">{esc(item['title'])}</a></h3>
-      <p>{esc(item['summary'].split('. ')[0])}.</p>
-      <div class="dispatch-links">{dossier}<a href="{esc(url)}">{esc(label)}</a></div>
     </article>'''
 
 home_path = ROOT / 'index.html'
@@ -316,7 +311,7 @@ news_filters = f'''<form class="news-filters" id="news-filters" role="search" ar
 <button type="reset">Filtreleri temizle</button></form><p class="article-meta" id="news-result" role="status" aria-atomic="true" hidden></p>'''
 body = '<div class="editorial-intro"><h1>Friedreich ataksisi haberleri</h1><p>Ne açıklandı, hangi veriye dayanıyor, hastalar için ne ifade ediyor? Kısa kartlardan kaynaklı tam haberlere geçin.</p><p class="article-meta">Haber tarihleri gelişmenin tarihini gösterir. Her yazıda kaynak kontrol tarihini bulabilirsiniz.</p></div>'+news_filters+'<div class="dossier-grid news-archive">'+newscards+'</div><p id="news-empty" class="note" hidden>Eşleşen haber bulunamadı. Arama sözcüğünü kısaltın veya filtreleri temizleyin.</p>'
 archive = page('Son haberler',body,'haberler.html','FA araştırmalarını ayrıntılı ve kaynaklı Türkçe haberlerle takip edin.','haberler.html')
-archive = archive.replace('</head>', '<script src="haber-filtreleri.js?v=1" defer></script></head>')
+archive = archive.replace('</head>', '<script src="haber-filtreleri.js?v=2" defer></script></head>')
 (ROOT / 'haberler.html').write_text(archive)
 
 # Existing dedicated GV101 address remains useful and consistent.

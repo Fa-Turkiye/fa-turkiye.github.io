@@ -27,6 +27,11 @@
     empty.hidden = count !== 0;
   }
 
+  const requestedCategory = new URLSearchParams(location.search).get('konu');
+  if ([...category.options].some(option => option.value === requestedCategory)) {
+    category.value = requestedCategory;
+  }
+
   filters.addEventListener('input', update);
   filters.addEventListener('change', update);
   filters.addEventListener('reset', () => requestAnimationFrame(update));
