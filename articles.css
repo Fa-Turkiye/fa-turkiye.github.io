@@ -7,6 +7,7 @@
   max-width: 52rem;
   margin: 0 auto 20px;
   font-size: .9375rem;
+  font-weight: 650;
 }
 
 .long-article {
@@ -15,17 +16,19 @@
 }
 
 .article-heading {
-  padding-block-end: 24px;
+  padding-block: 18px 28px;
+  border-block-start: 2px solid var(--page-accent);
   border-block-end: 1px solid var(--line);
 }
 
 .article-heading h1, .editorial-intro h1 {
   margin: 0 0 16px;
   font-size: clamp(2rem, 4.2vw, 3.25rem);
-  line-height: 1.14;
+  line-height: 1.12;
+  font-weight: 680;
 }
 
-.article-heading h1 { max-width: 30ch; }
+.article-heading h1 { max-width: 29ch; text-wrap: balance; }
 .article-heading > .badge { margin-bottom: 12px; }
 
 .article-meta {
@@ -38,7 +41,7 @@
   margin: 12px 0 0;
   color: var(--muted);
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.62;
 }
 
 .article-toc, .article-related, .milestone-panel {
