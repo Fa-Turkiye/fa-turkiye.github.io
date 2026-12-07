@@ -42,6 +42,47 @@ if (mainNavigation && !mainNavigation.querySelector('a[href="arama.html"]')) {
   mainNavigation.append(searchLink);
 }
 
+if (/^ilac-[^/]+\.html$/.test(location.pathname.split('/').pop())) {
+  const article = document.querySelector('.long-article');
+  const contents = article?.querySelector(':scope > .article-toc');
+  if (contents && article.querySelector(':scope > .article-heading')) {
+    const grid = document.createElement('div');
+    grid.className = 'dossier-layout';
+    const reading = document.createElement('div');
+    reading.className = 'dossier-reading';
+    const heading = article.querySelector(':scope > .article-heading');
+    heading.after(grid);
+    while (grid.nextSibling) reading.append(grid.nextSibling);
+    grid.append(contents, reading);
+
+    const links = contents.querySelector('ol');
+    for (const [id, label] of [['son-gelismeler', 'Son gelişmeler'], ['kaynaklar', 'Kaynaklar']]) {
+      if (!article.querySelector('#' + id) || links.querySelector('a[href="#' + id + '"]')) continue;
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + id;
+      link.textContent = label;
+      item.append(link);
+      if (id === 'son-gelismeler') links.prepend(item);
+      else links.append(item);
+    }
+
+    const wide = matchMedia('(min-width: 1024px)');
+    for (const nav of article.querySelectorAll('.article-toc')) {
+      const title = nav.querySelector('h2');
+      if (!title) continue;
+      const disclosure = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = nav === contents ? 'Bu sayfada' : title.textContent;
+      title.replaceWith(summary);
+      disclosure.append(...nav.childNodes);
+      nav.append(disclosure);
+      disclosure.open = wide.matches;
+      wide.addEventListener('change', event => { disclosure.open = event.matches; });
+    }
+  }
+}
+
 const themeColor = document.querySelector('meta[name="theme-color"]');
 if (themeColor) themeColor.content = "#0b1730";
 

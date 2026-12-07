@@ -295,3 +295,14 @@
 
 .center-source-line { color: var(--muted); overflow-wrap: anywhere; }
 .center-source-line a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.center-city-group + .center-city-group { margin-block-start: 22px; }
+.center-city-group h3 { margin: 0 0 10px; }
+.center-city-group .center-city { display: none; }
+.center-city-group .center-name { font: 650 1.0625rem/1.35 var(--font-heading); }
+.center-details-label {
+  margin-block-start: 4px;
+  font-size: .875rem;
+  font-weight: 650;
+  color: var(--page-accent);
+}

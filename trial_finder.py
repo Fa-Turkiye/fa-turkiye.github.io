@@ -58,9 +58,13 @@ def build(root: Path):
         minimum = '' if low is None else str(low)
         maximum = '' if high is None else str(high)
         cards.append(f'''<article class="trial-card" data-program="{escape(program)}" data-status="{escape(item['status'])}" data-countries=" {' '.join(places)} " data-min-age="{minimum}" data-max-age="{maximum}">
-<div class="trial-card-top"><span class="trial-status trial-status-{escape(item['status'])}">{escape(item['status_label'])}</span><span>{escape(item['phase'])}</span></div>
-<h3>{escape(trial['title'])}</h3><p class="trial-meta"><strong>Yaş:</strong> {escape(item['age_label'])}</p>
-<p class="trial-meta"><strong>Kayıtta listelenen ülkeler:</strong> {escape(place_labels)}</p>
+<h3>{escape(trial['title'])}</h3>
+<dl class="trial-facts">
+<div><dt>Alım durumu</dt><dd><span class="trial-status trial-status-{escape(item['status'])}">{escape(item['status_label'])}</span></dd></div>
+<div><dt>Faz</dt><dd>{escape(item['phase'])}</dd></div>
+<div><dt>Kayıtta listelenen ülkeler</dt><dd>{escape(place_labels)}</dd></div>
+</dl>
+<p class="trial-meta"><strong>Yaş:</strong> {escape(item['age_label'])}</p>
 <p class="trial-meta"><strong>Merkez bazında alım:</strong> {escape(country_note)}</p>
 <p class="trial-check">Durum kaynağı <time datetime="{escape(item['checked_on'])}">{checked}</time> tarihinde kontrol edildi.</p>
 <div class="trial-links"><a href="{escape(trial['url'])}">Resmî çalışma kaydı · {escape(identifier)}</a><a href="{escape(item['status_source'])}">Alım durumu kaynağı</a>{dossier_link}</div></article>''')

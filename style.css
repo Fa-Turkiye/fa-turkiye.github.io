@@ -440,6 +440,28 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 
 .calendar .event p { margin: 8px 0; }
 
+.calendar-month {
+  margin-block: 20px 28px;
+  padding-inline-start: clamp(16px, 4vw, 28px);
+  border-inline-start: 2px solid var(--control-line);
+}
+.calendar-month > h3 { margin-block: 4px 10px; font-size: 1.375rem; }
+.calendar-month .event h4 {
+  margin: 4px 0 0;
+  font: 650 1.125rem/1.35 var(--font-heading);
+}
+.calendar .calendar-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-block: 0 4px;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.calendar-event-meta .badge { border: 1px solid var(--line); color: var(--ink); }
+
+
 .site-search-form {
   max-inline-size: 35rem;
   margin-top: 24px;

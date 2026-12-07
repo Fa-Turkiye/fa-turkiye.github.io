@@ -124,6 +124,15 @@
     return card;
   }
 
+  function labelDetails(card) {
+    const summary = card.querySelector("summary");
+    if (summary.querySelector(".center-details-label")) return;
+    const label = document.createElement("span");
+    label.className = "center-details-label";
+    label.textContent = "Merkez ayrıntıları";
+    summary.append(label);
+  }
+
   function matches() {
     const words = searchWords(query.value);
     return data.centers.filter(record => (!country.value || country.value === record.country) &&
@@ -159,10 +168,25 @@
       count.dataset.countryCount = "";
       count.textContent = records.filter(record => record.country === code).length + " merkez";
       heading.append(count);
-      const grid = document.createElement("div");
-      grid.className = "center-grid";
-      grid.append(...group.map(cardFor));
-      section.append(heading, grid);
+      section.append(heading);
+      const cities = new Map();
+      for (const record of group) {
+        if (!cities.has(record.city)) cities.set(record.city, []);
+        cities.get(record.city).push(record);
+      }
+      for (const [name, recordsInCity] of cities) {
+        const cityGroup = document.createElement("div");
+        cityGroup.className = "center-city-group";
+        const cityHeading = document.createElement("h3");
+        cityHeading.textContent = name;
+        const grid = document.createElement("div");
+        grid.className = "center-grid";
+        const cityCards = recordsInCity.map(cardFor);
+        cityCards.forEach(labelDetails);
+        grid.append(...cityCards);
+        cityGroup.append(cityHeading, grid);
+        section.append(cityGroup);
+      }
       fragment.append(section);
     }
     list.replaceChildren(fragment);

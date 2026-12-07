@@ -293,3 +293,35 @@
   .article-section p, .article-prose li { font-size: 1rem; }
   .article-toc a { min-height: 44px; }
 }
+
+.dossier-layout { min-width: 0; }
+.dossier-reading { min-width: 0; }
+.dossier-layout .article-toc summary {
+  min-height: 44px;
+  padding-block: 10px;
+  font: 650 1.125rem/1.35 var(--font-heading);
+  cursor: pointer;
+}
+.dossier-layout > .article-toc a { min-height: 44px; }
+.dossier-layout .article-toc details[open] summary { margin-block-end: 6px; }
+.dossier-layout .article-toc ol { padding-inline-start: 19px; }
+
+@media (min-width: 1024px) {
+  .long-article:has(> .dossier-layout) { max-width: 66rem; }
+  .editorial-main:has(.dossier-layout) > .breadcrumb { max-width: 66rem; }
+  .dossier-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 16rem);
+    gap: clamp(20px, 4vw, 44px);
+    align-items: start;
+  }
+  .dossier-layout > .article-toc {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 132px;
+    max-height: calc(100dvh - 150px);
+    overflow: auto;
+  }
+  .dossier-reading { grid-column: 1; grid-row: 1; }
+}

@@ -369,18 +369,6 @@ guide_body = guide_intro + guide_toc + '<div class="article-prose">' + steps + g
 
 build_trial_finder(ROOT)
 
-# Keep the manually authored research calendar aligned with material registry changes.
-calendar_path = ROOT / 'arastirma-takvimi.html'
-calendar = calendar_path.read_text(encoding='utf-8')
-facet_event = '<div class="event"><strong>12 Kasım 2026 · NBIB-223 FACET</strong><p>ClinicalTrials.gov, 8–40 yaşta 24 kişilik Faz I protokolünü ve beş ABD çalışma noktasını yayımladı. Çalışma henüz katılımcı almıyor.</p><a href="haber-nbib223-facet-kaydi.html">FACET kayıt haberi</a></div>'
-if 'haber-nbib223-facet-kaydi.html' not in calendar:
-    calendar = calendar.replace('<h2>Açıklanan gelişmeler</h2>', '<h2>Açıklanan gelişmeler</h2>' + facet_event, 1)
-ptc_event = '<div class="event"><strong>8 Aralık 2026 · PTC Therapeutics bilgilendirme webinarı</strong><p>FARA, PTC Therapeutics ile çevrim içi bir bilgilendirme etkinliği duyurdu. Etkinlik duyurusu klinik sonuç, çalışma durumu değişikliği veya düzenleyici karar anlamına gelmez.</p><a href="https://www.curefa.org/">FARA etkinlik duyurusu</a></div>'
-calendar = calendar.replace(ptc_event, '')
-planned_heading = '<h2>Planlanan sunumlar ve beklenen veriler</h2><p>Etkinlik ve veri tarihleri kaynakların açıkladığı planlardır ve güncellenebilir.</p>'
-calendar = calendar.replace(planned_heading, planned_heading + ptc_event, 1)
-calendar_path.write_text(calendar, encoding='utf-8')
-
 # Replace old query links throughout retained pages; old shared URLs still resolve.
 newslinks = {'lx2006':'lx2006-mds','dt216p2':'dt216p2-ilk-veri','brave':'brave-alim'}
 for path in ROOT.glob('*.html'):
