@@ -218,6 +218,31 @@ def news_brief(identifier, sections):
                  f'<a href="#bolum-{next_step[0]}">{esc(next_step[1])}</a></p>') if next_step else ''
     return f'<p class="article-meta"><strong>Ne oldu?</strong></p>{stage_line}', next_line
 
+reader_guidance = {
+    'clinical': 'Bir çalışmayı değerlendirirken kimlerin katıldığını, hangi sonucun ölçüldüğünü ve izlem süresini kontrol edin. Katılım düşünüyorsanız merkez ve alım durumunu resmî kayıttan doğrulayın.',
+    'publication': 'Bulguyu yorumlamak için araştırmanın kimleri kapsadığına, kullanılan karşılaştırmaya ve sınırlamalara bakın. Sonucun kendi durumunuzla ilgisini takip ekibinizle değerlendirebilirsiniz.',
+    'preclinical': 'Bu bulgunun hangi modelde elde edildiğine ve insanlarda hangi soruların araştırılması gerektiğine bakın. İnsanlarda güvenlilik ve etkiyi değerlendirmek için klinik veriler gerekir.',
+    'regulatory': 'Kararın hangi kurumda, hangi ülkede ve hangi aşamada olduğunu kontrol edin. Türkiye’de erişim ve tedavi koşulları ayrıca doğrulanır.',
+    'development': 'Duyuruda tamamlanan adımları ve açıklanan planları ayrı okuyun. Beklenen gelişmeleri program dosyasından ve birincil kaynaktan izleyebilirsiniz.',
+}
+
+def reader_impact(item, sections):
+    note = item.get('reader_impact') or reader_guidance[item['category']]
+    relevant = next(((i, title) for i, (title, _) in enumerate(sections, 1)
+                     if title.startswith(('Hastalar için', 'Hastalar ve araştırmalar için',
+                                          'Aileler açısından', 'Türkiye’den okuyucu'))), None)
+    if relevant:
+        href, label = f'#bolum-{relevant[0]}', relevant[1]
+    elif item.get('drug'):
+        href, label = f'ilac-{item["drug"]}.html', 'İlgili ilaç ve araştırma dosyası'
+    else:
+        href, label = '#kaynaklar', 'Haberin kaynaklarını incele'
+    return (
+        '<aside class="reader-impact" aria-labelledby="reader-impact-title">'
+        '<h2 id="reader-impact-title">Bu haber benim için ne ifade ediyor?</h2>'
+        f'<p>{esc(note)}</p><a href="{esc(href)}">{esc(label)}</a></aside>'
+    )
+
 curated_news_pages = {'nbib223-facet', 'nbib223-kasim',
                       'nrf2-fa-kalp-fare-2026', 'track-fa-icar-2026'}
 for n in news:
@@ -250,7 +275,7 @@ for n in news:
     lead_element = re.search(r'<p class="article-lead">.*?</p>', markup, flags=re.S)
     if lead_element:
         markup = (markup[:lead_element.start()] + f'<!-- news-brief:start -->{brief}<!-- /news-brief -->'
-                  + lead_element.group() + f'<!-- news-brief:end -->{next_step}<!-- /news-brief -->'
+                  + lead_element.group() + f'<!-- news-brief:end -->{reader_impact(n, sections)}{next_step}<!-- /news-brief -->'
                   + markup[lead_element.end():])
         path.write_text(markup, encoding='utf-8')
 
@@ -259,6 +284,8 @@ g = profiles['gv101']
 gvbody = article_body('GV101 için klinik araştırma izni: ne değişti, ne henüz bilinmiyor?','11 Ağustos 2026 · Geliştirme duyurusu',g['sections'],g['sources'],'Son haberler','haberler.html',extra='<p><a href="ilac-gv101.html">GV101 ana ilaç dosyası →</a></p>')
 gv_brief, _ = news_brief('gv101', g['sections'])
 gvbody = gvbody.replace('<p class="article-lead">', gv_brief + '<p class="article-lead">', 1)
+gv_impact = reader_impact({'category': 'regulatory', 'drug': 'gv101'}, g['sections'])
+gvbody = re.sub(r'(<p class="article-lead">.*?</p>)', lambda match: match[1] + gv_impact, gvbody, count=1, flags=re.S)
 (ROOT / 'haber-gv101.html').write_text(page('GV101 için klinik araştırma izni',gvbody,'haber-gv101.html','GV101 IND izni, FA araştırmasının amacı ve kanıt sınırları.','haberler.html'))
 
 ordered_news = sorted(news, key=lambda item: item['iso'], reverse=True)

@@ -325,3 +325,26 @@
   }
   .dossier-reading { grid-column: 1; grid-row: 1; }
 }
+
+.reader-impact {
+  margin-block: 20px 12px;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--page-accent);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.reader-impact h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+}
+
+.reader-impact p { margin: 0; max-width: 68ch; }
+.reader-impact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
