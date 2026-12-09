@@ -249,7 +249,11 @@ for n in news:
     primary = n.get('primary_source') if n.get('source_review') else None
     drug = n.get('drug')
     profile_sources = profiles[drug]['sources'] if drug else []
-    sources = ([primary] if primary else []) + [source for source in profile_sources if not primary or source[1] != primary[1]]
+    secondary_sources = n.get('secondary_sources', [])
+    sources = (([primary] if primary else []) + secondary_sources
+               + [source for source in profile_sources
+                  if (not primary or source[1] != primary[1])
+                  and all(source[1] != extra[1] for extra in secondary_sources)])
     if drug:
         extra = f'<aside class="article-related"><h2>Programın tamamını inceleyin</h2><p><a href="ilac-{drug}.html">{esc(names[drug])}: mekanizma, kanıt, güvenlilik ve katılım →</a></p></aside>'
     else:
