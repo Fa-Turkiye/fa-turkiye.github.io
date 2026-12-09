@@ -687,3 +687,12 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .calendar-month::before { display: none; }
 }
+
+/* A restrained framing system for the shared public pages. */
+header { box-shadow: 0 2px 0 #0b17301c; }
+main :is(.card,.panel) { border-radius: 9px; }
+main :is(.sectionhead,.editorial-intro,.directory-intro) > h1 {
+  text-wrap: balance;
+  letter-spacing: -.035em;
+}
+main :is(.sectionhead,.editorial-intro,.directory-intro) > p { max-inline-size: 68ch; }

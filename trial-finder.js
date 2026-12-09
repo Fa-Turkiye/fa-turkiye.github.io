@@ -11,7 +11,15 @@
   const empty = document.querySelector('#trial-empty');
   const cards = [...document.querySelectorAll('.trial-card')];
 
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let previous = "";
+  let animation;
+  motion.addEventListener("change", () => { if (motion.matches) animation?.cancel(); });
+
   function update() {
+    const current = JSON.stringify([program.value,country.value,age.value,status.value]);
+    const changed = previous && previous !== current;
+    previous = current;
     const years = age.value === '' ? null : Number(age.value);
     let visible = 0;
     for (const card of cards) {
@@ -26,6 +34,13 @@
     }
     result.textContent = `${visible} çalışma gösteriliyor${years !== null ? ' · Yaş filtresi yalnızca kayıtlı aralıkları gösterir' : ''}`;
     empty.hidden = visible !== 0;
+    if (changed) {
+      animation?.cancel();
+      if (!motion.matches && visible) animation = cards[0]?.parentElement.animate?.(
+        [{opacity:.68, transform:"translateY(5px)"},{opacity:1, transform:"none"}],
+        {duration:220,easing:"ease-out"}
+      );
+    }
   }
 
   filters.addEventListener('input', update);

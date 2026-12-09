@@ -118,3 +118,78 @@ if (calendarMonths.length) {
   addEventListener("resize", scheduleTimeline);
   scheduleTimeline();
 }
+
+const readerMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const milestones = document.querySelectorAll(".milestone-event");
+if (milestones.length) {
+  const timelineObserver = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      if (!readerMotion.matches) target.animate?.(
+        [{opacity:.65,transform:"translateY(6px)"},{opacity:1,transform:"none"}],
+        {duration:230,easing:"ease-out"}
+      );
+      timelineObserver.unobserve(target);
+    }
+  }, {threshold:.15});
+  for (const event of milestones) {
+    const date = event.querySelector("time");
+    const title = event.querySelector("h3,h4");
+    if (!date || !title) continue;
+    const disclosure = document.createElement("details");
+    disclosure.className = "milestone-disclosure";
+    disclosure.open = !event.closest(".milestone-history");
+    const summary = document.createElement("summary");
+    const label = document.createElement("span");
+    label.textContent = title.textContent;
+    summary.append(date,label);
+    const content = document.createElement("div");
+    content.append(...event.childNodes);
+    disclosure.append(summary,content);
+    event.append(disclosure);
+    timelineObserver.observe(event);
+  }
+}
+
+document.addEventListener("click", event => {
+  const link = event.target.closest('.reader-impact a[href^="#"]');
+  if (!link || readerMotion.matches) return;
+  document.getElementById(link.hash.slice(1))?.querySelector("h2,h3")?.animate?.(
+    [{backgroundColor:"var(--soft)"},{backgroundColor:"transparent"}],
+    {duration:950,easing:"ease-out"}
+  );
+});
+
+function playResearchOpening() {
+  const hero = document.querySelector(".research-hero");
+  const origin = hero?.querySelector(".helix-art");
+  const links = [...(hero?.querySelectorAll(".hero-destinations a") ?? [])];
+  if (!origin || !links.length || readerMotion.matches || !window.gsap) return;
+  try {
+    if (sessionStorage.getItem("fa-research-opening")) return;
+    sessionStorage.setItem("fa-research-opening","1");
+  } catch {}
+  const frame = hero.getBoundingClientRect();
+  const from = origin.getBoundingClientRect();
+  const dots = [];
+  const timeline = gsap.timeline({onComplete:() => dots.forEach(dot => dot.remove())});
+  links.forEach((link,index) => {
+    const to = link.getBoundingClientRect();
+    const dot = document.createElement("span");
+    dot.className = "research-opening-dot";
+    dot.setAttribute("aria-hidden","true");
+    dots.push(dot);
+    hero.append(dot);
+    gsap.set(dot,{x:from.left+from.width/2-frame.left,y:from.top+from.height/2-frame.top,opacity:0});
+    timeline.to(dot,{opacity:1,duration:.13},index*.1)
+      .to(dot,{x:to.left+to.width/2-frame.left,y:to.top+to.height/2-frame.top,
+               duration:.5,ease:"power2.inOut"},.11+index*.1)
+      .to(dot,{opacity:0,duration:.14},.58+index*.1)
+      .fromTo(link,{boxShadow:"inset 0 0 0 1px #65dbc6"},
+                   {boxShadow:"inset 0 0 0 1px transparent",duration:.3,clearProps:"boxShadow"},.56+index*.1);
+  });
+  readerMotion.addEventListener("change", () => {
+    if (readerMotion.matches) timeline.progress(1).kill();
+  });
+}
+if (document.querySelector(".research-hero")) requestAnimationFrame(playResearchOpening);

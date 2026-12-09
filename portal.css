@@ -559,3 +559,18 @@
 }
 @keyframes helix-rungs { from { opacity: 0; } }
 @keyframes headline-rule { from { transform: scaleX(0); } }
+
+.research-opening-dot {
+  position: absolute;
+  z-index: 4;
+  inset: 0 auto auto 0;
+  inline-size: 8px;
+  block-size: 8px;
+  background: #b3ffef;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #65dbc6;
+  pointer-events: none;
+}
+.modern-home .research-hero { border: 1px solid #396077; }
+.research-hero .hero-destinations a { border-color: #547587; }
+.home-dispatch .home-feature-card { border-radius: 8px; }
