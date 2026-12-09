@@ -602,3 +602,14 @@
     radial-gradient(ellipse at 80% 64%, #e7a5bd1c, transparent 65%);
   border-radius: 50%;
 }
+
+@media (max-width: 800px) {
+  .modern-home .research-hero .helix-art {
+    inline-size: min(82%, 18rem);
+    max-inline-size: none;
+    justify-self: end;
+    margin-block: -4px 0;
+    mask-image: linear-gradient(102deg, transparent, #000 17%, #000 74%, transparent 99%);
+  }
+  .research-hero .helix-strands { transform: rotate(-9deg); }
+}

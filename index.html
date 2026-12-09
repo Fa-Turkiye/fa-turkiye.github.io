@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1730"><title>FA Türkiye · Bilgiyle, birlikte.</title><meta name="description" content="Friedreich ataksisini anlamak, tedavi ve araştırma bilgilerine kaynaklarıyla ulaşmak için Türkçe bilgi merkezi."><link rel="canonical" href="https://fa-turkiye.github.io/"><link rel="icon" href="fa-turkiye-logo.png" type="image/png"><link rel="stylesheet" href="style.css?v=palette-2"><link rel="stylesheet" href="portal.css?v=home-5"><script src="script.js?v=palette-2" defer></script>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1730"><title>FA Türkiye · Bilgiyle, birlikte.</title><meta name="description" content="Friedreich ataksisini anlamak, tedavi ve araştırma bilgilerine kaynaklarıyla ulaşmak için Türkçe bilgi merkezi."><link rel="canonical" href="https://fa-turkiye.github.io/"><link rel="icon" href="fa-turkiye-logo.png" type="image/png"><link rel="stylesheet" href="style.css?v=palette-2"><link rel="stylesheet" href="portal.css?v=home-6"><script src="script.js?v=palette-2" defer></script>
 <style>
 .motion-spotlight { position:relative; isolation:isolate; }
 .motion-spotlight::before {
@@ -103,9 +103,80 @@ body.modern-home { --spot-color:#32baac29; }
   let frame = null;
   let paused = reducedMotion.matches;
 
+  const svgNS = helix.namespaceURI;
+  const shineGradient = document.createElementNS(svgNS, "linearGradient");
+  shineGradient.id = "dna-traveling-light";
+  shineGradient.setAttribute("gradientUnits", "userSpaceOnUse");
+  for (const [offset, opacity] of [[0, 0], [.5, .9], [1, 0]]) {
+    const stop = document.createElementNS(svgNS, "stop");
+    stop.setAttribute("offset", offset);
+    stop.setAttribute("stop-color", "#b5ffdf");
+    stop.setAttribute("stop-opacity", opacity);
+    shineGradient.append(stop);
+  }
+  helix.querySelector("defs").append(shineGradient);
+  const foreground = strands.map(strand => {
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute("stroke", strand.getAttribute("stroke"));
+    path.setAttribute("stroke-width", "3.2");
+    helix.append(path);
+    return path;
+  });
+  const shine = document.createElementNS(svgNS, "path");
+  shine.setAttribute("stroke", "url(#dna-traveling-light)");
+  shine.setAttribute("stroke-width", "4");
+  helix.append(shine);
+
   function position(x, phase, side) {
     const angle = (x - 74) * turn / 295 + phase;
-    return (133 + side * 56 * Math.cos(angle)).toFixed(1);
+    const depth = side * Math.sin(angle);
+    const scale = (.78 + (x / 540) * .38) * (1 + depth * .13);
+    return {
+      x: (x + depth * 5).toFixed(1),
+      y: (133 + side * 56 * scale * Math.cos(angle)).toFixed(1),
+      depth,
+    };
+  }
+
+  function render(phase, lightX) {
+    const lit = lightX !== null;
+    shine.hidden = !lit;
+    if (lit) {
+      shineGradient.setAttribute("x1", lightX - 62);
+      shineGradient.setAttribute("x2", lightX + 62);
+    }
+
+    strands.forEach((strand, index) => {
+      const points = sampleXs.map(x => position(x, phase, index === 0 ? 1 : -1));
+      const path = points.map(({ x, y }, point) => (point ? "L" : "M") + x + " " + y).join(" ");
+      strand.setAttribute("d", path);
+      strand.setAttribute("stroke-width", "1.65");
+      strand.setAttribute("opacity", ".57");
+
+      let front = "";
+      let drawing = false;
+      for (const { x, y, depth } of points) {
+        if (depth < 0) { drawing = false; continue; }
+        front += (drawing ? " L" : " M") + x + " " + y;
+        drawing = true;
+      }
+      foreground[index].setAttribute("d", front.trim());
+      if (index === 0) shine.setAttribute("d", lit ? path : "");
+    });
+
+    for (const { line, teal, pink, x } of rungs) {
+      const near = position(x, phase, 1);
+      const far = position(x, phase, -1);
+      line.setAttribute("d", "M" + near.x + " " + near.y + "L" + far.x + " " + far.y);
+      const glow = lit ? Math.max(0, 1 - Math.abs(x - lightX) / 62) : 0;
+      for (const [dot, point] of [[teal, near], [pink, far]]) {
+        const emphasis = dot === teal ? glow : 0;
+        dot.setAttribute("cx", point.x);
+        dot.setAttribute("cy", point.y);
+        dot.setAttribute("opacity", Math.min(1, .73 + .24 * point.depth + emphasis * .3).toFixed(2));
+        dot.setAttribute("r", (3.2 + .9 * point.depth + emphasis * 1.6).toFixed(2));
+      }
+    }
   }
 
   function animate(now) {
@@ -115,27 +186,8 @@ body.modern-home { --spot-color:#32baac29; }
     if (previous !== null) elapsed += now - previous;
     previous = now;
     const phase = turn * ((elapsed % duration) / duration);
-    strands.forEach((strand, index) => {
-      const side = index === 0 ? 1 : -1;
-      const path = sampleXs.map((x, point) =>
-        (point === 0 ? "M" : "L") + x + " " + position(x, phase, side)
-      ).join(" ");
-      strand.setAttribute("d", path);
-    });
-
-    for (const { line, teal, pink, x } of rungs) {
-      const tealY = position(x, phase, 1);
-      const pinkY = position(x, phase, -1);
-      line.setAttribute("d", "M" + x + " " + tealY + "V" + pinkY);
-      teal.setAttribute("cy", tealY);
-      pink.setAttribute("cy", pinkY);
-      const depth = Math.sin((x - 74) * turn / 295 + phase);
-      teal.setAttribute("opacity", (.78 + .22 * depth).toFixed(2));
-      pink.setAttribute("opacity", (.78 - .22 * depth).toFixed(2));
-      teal.setAttribute("r", (3.3 + .85 * depth).toFixed(2));
-      pink.setAttribute("r", (3.3 - .85 * depth).toFixed(2));
-    }
-
+    const lightX = -65 + 670 * ((elapsed % 10000) / 10000);
+    render(phase, lightX);
     frame = requestAnimationFrame(animate);
   }
 
@@ -143,7 +195,8 @@ body.modern-home { --spot-color:#32baac29; }
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
     previous = null;
-    if (!paused && !document.hidden) frame = requestAnimationFrame(animate);
+    if (paused) render(0, null);
+    else if (!document.hidden) frame = requestAnimationFrame(animate);
   }
 
   reducedMotion.addEventListener("change", event => { paused = event.matches; updatePlayback(); });
