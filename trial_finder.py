@@ -26,6 +26,7 @@ def build(root: Path):
     countries = {**directory['countries'], **trials.get('countries', {})}
     seen = set()
     cards = []
+    phase_codes = {"I": "1", "II": "2", "III": "3", "IV": "4"}
     for item in sorted(entries, key=lambda row: (STATUS_ORDER[row['status']], row['id'])):
         identifier = item['id']
         if identifier in seen or identifier not in known:
@@ -57,7 +58,9 @@ def build(root: Path):
             country_note += ' Türkiye: ' + ' '.join(dict.fromkeys(turkey_notes))
         minimum = '' if low is None else str(low)
         maximum = '' if high is None else str(high)
-        cards.append(f'''<article class="trial-card" data-program="{escape(program)}" data-status="{escape(item['status'])}" data-countries=" {' '.join(places)} " data-min-age="{minimum}" data-max-age="{maximum}">
+        phases = ' '.join(phase_codes.get(code, code) for code in
+                          re.findall(r'(?<![A-Za-z0-9])(IV|III|II|I|[1-4])[ab]?(?![A-Za-z0-9])', item['phase']))
+        cards.append(f'''<article class="trial-card" data-program="{escape(program)}" data-status="{escape(item['status'])}" data-phases=" {phases} " data-countries=" {' '.join(places)} " data-min-age="{minimum}" data-max-age="{maximum}">
 <h3>{escape(trial['title'])}</h3>
 <dl class="trial-facts">
 <div><dt>Alım durumu</dt><dd><span class="trial-status trial-status-{escape(item['status'])}">{escape(item['status_label'])}</span></dd></div>
@@ -81,16 +84,17 @@ def build(root: Path):
     country_options = ''.join(f'<option value="{code}">{escape(countries[code])}</option>'
                               for code in country_codes)
     section = f'''<section class="wrap trial-finder" id="calisma-bul" aria-labelledby="trial-finder-title">
-<div class="trial-intro"><div><h2 id="trial-finder-title">Çalışmaları karşılaştırın</h2><p>İlaç, ülke, yaş ve katılımcı alım durumuna göre {len(entries)} kayıtlı çalışmayı tarayın.</p></div><a href="katilim-rehberi.html">Katılım rehberini oku</a></div>
+<div class="trial-intro"><div><h2 id="trial-finder-title">Çalışmaları karşılaştırın</h2><p>İlaç, faz, ülke, yaş ve katılımcı alım durumuna göre {len(entries)} kayıtlı çalışmayı tarayın.</p></div><a href="katilim-rehberi.html">Katılım rehberini oku</a></div>
 <form id="trial-filters" class="trial-filters" aria-label="Klinik araştırmaları filtrele" hidden>
 <label>İlaç veya program<select id="trial-program"><option value="">Tüm programlar</option>{options}</select></label>
 <label>Kayıttaki ülke<select id="trial-country"><option value="">Tüm ülkeler</option>{country_options}</select></label>
 <label>Yaş<input id="trial-age" type="number" inputmode="numeric" min="0" max="100" placeholder="Örn. 24"></label>
+<label>Faz<select id="trial-phase"><option value="">Tüm fazlar</option><option value="1">Faz 1</option><option value="2">Faz 2</option><option value="3">Faz 3</option></select></label>
 <label>Katılımcı alımı<select id="trial-status"><option value="">Tüm durumlar</option><option value="open">Katılımcı arıyor</option><option value="planned">Henüz alım başlamadı</option><option value="closed">Alım kapalı</option><option value="check">Durum doğrulanmalı</option></select></label>
 <button type="reset" class="trial-reset">Filtreleri temizle</button></form>
 <p id="trial-result" class="trial-result" role="status" aria-atomic="true" hidden></p>
 <div class="trial-grid">{''.join(cards)}</div>
-<p id="trial-empty" class="note" hidden>Bu filtrelerle kayıt bulunamadı. Yaşı veya ülkeyi temizleyip yeniden arayın.</p>
+<p id="trial-empty" class="note" hidden>Bu filtrelerle kayıt bulunamadı. Filtreleri temizleyip yeniden arayın.</p>
 <p class="trial-caution">Yaş aralığı ve listelenen ülke tek başına katılım hakkı göstermez. Merkezlerin alımı değişebilir; başvurmadan önce resmî kaydı ve çalışma ekibini kontrol edin. Bu sayfa sağlık bilgisi toplamaz.</p>
 </section>'''
     page = root / 'klinik-arastirmalar.html'

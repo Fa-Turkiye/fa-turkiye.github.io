@@ -25,6 +25,10 @@ if (mainNavigation) {
   groupLinks('Tedaviler', treatments, library);
   groupLinks('Daha fazla', community, resources);
   mainNavigation.querySelector(':scope > a[href="index.html"]')?.remove();
+  const guide = mainNavigation.querySelector(':scope > a[href="fa-hakkinda.html"]');
+  const centers = mainNavigation.querySelector(':scope > a[href="merkezler.html"]');
+  if (guide) guide.textContent = 'FA Rehberi';
+  if (centers) centers.textContent = 'Merkezler';
 
   if (research) {
     const decisions = document.createElement('a');

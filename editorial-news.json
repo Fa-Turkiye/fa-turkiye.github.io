@@ -570,6 +570,7 @@
   },
   {
     "id": "nomlabofusp-bla-tamamlandi",
+    "regulatory_stage": "application",
     "drug": "nomlabofusp",
     "iso": "2026-11-09",
     "date": "9 Kasım 2026",
@@ -868,6 +869,7 @@
   },
   {
     "id": "sgt212-avrupa",
+    "regulatory_stage": "orphan",
     "date": "26 Ekim 2026",
     "iso": "2026-10-26",
     "drug": "sgt212",
@@ -1038,6 +1040,7 @@
   },
   {
     "id": "nomlabofusp-bla",
+    "regulatory_stage": "application",
     "date": "29 Haziran 2026",
     "iso": "2026-06-29",
     "drug": "nomlabofusp",
@@ -1203,6 +1206,7 @@
   },
   {
     "id": "gv101-fast-track",
+    "regulatory_stage": "fast_track",
     "drug": "gv101",
     "iso": "2026-11-03",
     "date": "3 Kasım 2026",

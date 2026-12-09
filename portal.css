@@ -574,3 +574,23 @@
 .modern-home .research-hero { border: 1px solid #396077; }
 .research-hero .hero-destinations a { border-color: #547587; }
 .home-dispatch .home-feature-card { border-radius: 8px; }
+
+.modern-home .research-hero {
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  margin-block-start: clamp(16px, 3vw, 30px);
+}
+.modern-home .research-hero h1 { text-wrap: balance; max-inline-size: 16ch; }
+.research-hero .hero-destinations { margin-block-start: 18px; }
+.research-hero .hero-destinations a { color: var(--ink); }
+.research-hero .hero-destinations svg { color: var(--page-accent); }
+.home-dispatch .section-intro { justify-content: space-between; }
+.home-dispatch .news-card-meta { font-variant-numeric: tabular-nums; }
+.home-feature-card .regulatory-stage { margin-block-end: 8px; }
+@media (max-width: 800px) {
+  .modern-home .research-hero { grid-template-columns: minmax(0, 1fr); }
+  .modern-home .research-hero .helix-art { inline-size: min(70%, 13rem); }
+}
+@media (max-width: 440px) {
+  .research-hero .hero-destinations { display: grid; }
+  .research-hero .hero-destinations a { min-height: 48px; }
+}

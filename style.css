@@ -696,3 +696,34 @@ main :is(.sectionhead,.editorial-intro,.directory-intro) > h1 {
   letter-spacing: -.035em;
 }
 main :is(.sectionhead,.editorial-intro,.directory-intro) > p { max-inline-size: 68ch; }
+
+/* Shared public portal surfaces. */
+body:not(.contrast) { --paper: #f4f5f2; }
+body:not(.contrast) header,
+body:not(.contrast) footer { --paper: var(--midnight-abyss); }
+.nav { justify-content: center; gap: clamp(10px, 2.2vw, 32px); }
+.nav > a, .nav summary { padding-inline: 6px; }
+main :is(.card,.panel,.trial-card,.center-record,.directory-filters,.trial-filters) {
+  border-radius: 14px;
+}
+main :is(.trial-filters,.directory-filters) {
+  padding: clamp(14px, 2.4vw, 24px);
+}
+.regulatory-stage {
+  display: inline-block;
+  margin-inline-end: .45em;
+  padding: .2em .55em;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  color: var(--blue);
+  font-size: .8125rem;
+  font-weight: 700;
+}
+.regulatory-stage[data-stage="application"] { color: var(--pink-ink); }
+.regulatory-stage[data-stage="review"] { color: var(--ink); }
+.regulatory-stage[data-stage="approval"],
+.contrast .regulatory-stage { color: var(--page-accent); }
+@media (max-width: 800px) {
+  .nav { gap: 0; }
+  .nav > a, .nav summary { padding-inline: 8px; }
+}

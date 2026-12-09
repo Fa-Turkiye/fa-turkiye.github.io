@@ -290,6 +290,20 @@ gvbody = re.sub(r'(<p class="article-lead">.*?</p>)', lambda match: match[1] + g
 
 ordered_news = sorted(news, key=lambda item: item['iso'], reverse=True)
 gvcard = '<article class="card dossier-card" data-news-category="clinical" data-news-drug="gv101"><span class="badge">Klinik araştırma</span> <time class="badge" datetime="2026-08-11">11 Ağustos 2026</time><h2><a href="haber-gv101.html">GV101 için FA klinik araştırma izni</a></h2><p>ROCK2 hedefi, planlanan araştırma ve henüz doğrulanmayan katılım bilgileri.</p><a class="textlink" href="haber-gv101.html">Haberin tamamını oku →</a></article>'
+REGULATORY_STAGES = {
+    'application': 'Başvuru',
+    'review': 'İnceleme',
+    'approval': 'Onay',
+    'fast_track': 'Fast Track statüsü',
+    'orphan': 'Yetim ilaç statüsü',
+}
+
+def news_stage(item):
+    stage = item.get('regulatory_stage')
+    if stage is None:
+        return ''
+    return f' <span class="regulatory-stage" data-stage="{esc(stage)}">{REGULATORY_STAGES[stage]}</span>'
+
 def archive_revised(item):
     if not item.get('updated_iso'):
         return ''
@@ -297,14 +311,14 @@ def archive_revised(item):
 
 newscards = ''.join(
     (gvcard if n['iso'] < '2026-08-11' and (i == 0 or ordered_news[i - 1]['iso'] >= '2026-08-11') else '')
-    + f'<article class="card dossier-card" data-news-category="{esc(n["category"])}" data-news-drug="{esc(n.get("drug", ""))}"><span class="badge">{esc(news_categories[n["category"]])}</span> <time class="badge" datetime="{n["iso"]}">{n["date"]}</time>{archive_revised(n)}<h2><a href="haber-{n["id"]}.html">{esc(n["title"])}</a></h2><p>{esc(n["summary"])}</p><a class="textlink" href="haber-{n["id"]}.html">Haberin tamamını oku →</a></article>'
+    + f'<article class="card dossier-card" data-news-category="{esc(n["category"])}" data-news-drug="{esc(n.get("drug", ""))}"><span class="badge">{esc(news_categories[n["category"]])}</span> <time class="badge" datetime="{n["iso"]}">{n["date"]}</time>{archive_revised(n)}{news_stage(n)}<h2><a href="haber-{n["id"]}.html">{esc(n["title"])}</a></h2><p>{esc(n["summary"])}</p><a class="textlink" href="haber-{n["id"]}.html">Haberin tamamını oku →</a></article>'
     for i, n in enumerate(ordered_news)
 )
 def home_news_card(item):
     revised_iso = item.get('homepage_updated_iso') or item.get('updated_iso')
     revised = f' <small>· {date_label(date.fromisoformat(revised_iso))} tarihinde güncellendi</small>' if revised_iso else ''
     return f'''<article class="news-card">
-      <p class="news-card-meta"><time datetime="{esc(item['iso'])}">{esc(item['date'])}</time> · {esc(news_categories[item['category']])}{revised}</p>
+      <p class="news-card-meta"><time datetime="{esc(item['iso'])}">{esc(item['date'])}</time> · {esc(news_categories[item['category']])}{revised}{news_stage(item)}</p>
       <h3><a href="haber-{item['id']}.html">{esc(item['title'])}</a></h3>
     </article>'''
 
@@ -315,7 +329,7 @@ if len(featured_news) != 1:
     raise ValueError('Ana sayfada bir doğrulanmış önemli gelişme seçilmeli')
 featured = featured_news[0]
 featured_dossier = f'<a href="ilac-{featured["drug"]}.html">İlaç dosyasını oku</a>' if featured.get('drug') else ''
-featured_html = f'''<article class="home-feature-card"><div><p class="home-feature-label">Öne çıkan gelişme · {esc(news_categories[featured['category']])}</p><time datetime="{esc(featured['iso'])}">{esc(featured['date'])}</time>
+featured_html = f'''<article class="home-feature-card"><div><p class="home-feature-label">Öne çıkan gelişme · {esc(news_categories[featured['category']])}</p>{news_stage(featured)} <time datetime="{esc(featured['iso'])}">{esc(featured['date'])}</time>
 <h3><a href="haber-{esc(featured['id'])}.html">{esc(featured['title'])}</a></h3><p>{esc(featured['summary'])}</p></div>
 <div class="home-feature-actions"><a href="haber-{esc(featured['id'])}.html">Gelişmenin ayrıntılarını oku</a>{featured_dossier}</div></article>'''
 if '<!-- home-feature:start -->' not in home:

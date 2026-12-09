@@ -6,6 +6,7 @@
   const program = document.querySelector('#trial-program');
   const country = document.querySelector('#trial-country');
   const age = document.querySelector('#trial-age');
+  const phase = document.querySelector('#trial-phase');
   const status = document.querySelector('#trial-status');
   const result = document.querySelector('#trial-result');
   const empty = document.querySelector('#trial-empty');
@@ -17,7 +18,7 @@
   motion.addEventListener("change", () => { if (motion.matches) animation?.cancel(); });
 
   function update() {
-    const current = JSON.stringify([program.value,country.value,age.value,status.value]);
+    const current = JSON.stringify([program.value,country.value,age.value,status.value,phase.value]);
     const changed = previous && previous !== current;
     previous = current;
     const years = age.value === '' ? null : Number(age.value);
@@ -27,6 +28,7 @@
       const maximum = card.dataset.maxAge === '' ? null : Number(card.dataset.maxAge);
       const matched = (!program.value || program.value === card.dataset.program)
         && (!country.value || card.dataset.countries.includes(` ${country.value} `))
+        && (!phase.value || card.dataset.phases.includes(` ${phase.value} `))
         && (!status.value || status.value === card.dataset.status)
         && (years === null || (minimum !== null && years >= minimum && (maximum === null || years <= maximum)));
       card.hidden = !matched;
