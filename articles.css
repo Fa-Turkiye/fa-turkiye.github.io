@@ -369,3 +369,15 @@
 @media (max-width: 520px) {
   .milestone-disclosure > summary { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Category styles keep archive metadata aligned across cards. */
+.news-archive .dossier-card[data-news-category] {
+  padding-inline: clamp(14px, 2vw, 22px);
+  border-inline-start: 3px solid var(--line);
+  background: var(--card);
+  margin-block: 5px;
+}
+.news-archive .dossier-card[data-news-category="publication"] { border-inline-start-color: var(--blue); }
+.news-archive .dossier-card[data-news-category="clinical"] { border-inline-start-color: var(--aqua-jade); }
+.news-archive .dossier-card[data-news-category="regulatory"] { border-inline-start-color: var(--pink-ink); }
+.news-archive .dossier-card[data-news-category="regulatory"] > .badge:first-child { color: var(--pink-ink); }

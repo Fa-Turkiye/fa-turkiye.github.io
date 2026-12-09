@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1730"><title>FA Türkiye · Bilgiyle, birlikte.</title><meta name="description" content="Friedreich ataksisini anlamak, tedavi ve araştırma bilgilerine kaynaklarıyla ulaşmak için Türkçe bilgi merkezi."><link rel="canonical" href="https://fa-turkiye.github.io/"><link rel="icon" href="fa-turkiye-logo.png" type="image/png"><link rel="stylesheet" href="style.css?v=palette-2"><link rel="stylesheet" href="portal.css?v=home-4"><script src="script.js?v=palette-2" defer></script>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1730"><title>FA Türkiye · Bilgiyle, birlikte.</title><meta name="description" content="Friedreich ataksisini anlamak, tedavi ve araştırma bilgilerine kaynaklarıyla ulaşmak için Türkçe bilgi merkezi."><link rel="canonical" href="https://fa-turkiye.github.io/"><link rel="icon" href="fa-turkiye-logo.png" type="image/png"><link rel="stylesheet" href="style.css?v=palette-2"><link rel="stylesheet" href="portal.css?v=home-5"><script src="script.js?v=palette-2" defer></script>
 <style>
 .motion-spotlight { position:relative; isolation:isolate; }
 .motion-spotlight::before {
@@ -129,6 +129,11 @@ body.modern-home { --spot-color:#32baac29; }
       line.setAttribute("d", "M" + x + " " + tealY + "V" + pinkY);
       teal.setAttribute("cy", tealY);
       pink.setAttribute("cy", pinkY);
+      const depth = Math.sin((x - 74) * turn / 295 + phase);
+      teal.setAttribute("opacity", (.78 + .22 * depth).toFixed(2));
+      pink.setAttribute("opacity", (.78 - .22 * depth).toFixed(2));
+      teal.setAttribute("r", (3.3 + .85 * depth).toFixed(2));
+      pink.setAttribute("r", (3.3 - .85 * depth).toFixed(2));
     }
 
     frame = requestAnimationFrame(animate);
@@ -161,7 +166,7 @@ body.modern-home { --spot-color:#32baac29; }
 (() => {
  const home = document.body.classList.contains("modern-home");
  if (home) for (const link of document.querySelectorAll('a[href="arama.html"]')) link.href = "https://fa-turkiye.github.io/arama.html";
- const choices = home ? ".home-feature-card,.pathway" : ".vision-principles article,.services details";
+ const choices = home ? ".home-feature-card,.pathway,.helix-art" : ".vision-principles article,.services details";
  const cards = document.querySelectorAll(choices);
  const media = gsap.matchMedia();
  media.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {

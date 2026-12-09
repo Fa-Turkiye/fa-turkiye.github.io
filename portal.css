@@ -594,3 +594,11 @@
   .research-hero .hero-destinations { display: grid; }
   .research-hero .hero-destinations a { min-height: 48px; }
 }
+
+.research-hero .helix-art {
+  --spot-color: #8adfcd40;
+  background:
+    radial-gradient(ellipse at 35% 48%, #65dbc626, transparent 67%),
+    radial-gradient(ellipse at 80% 64%, #e7a5bd1c, transparent 65%);
+  border-radius: 50%;
+}

@@ -13,18 +13,31 @@
     .replace(/\p{M}/gu, '').replace(/ı/g, 'i');
   const entries = cards.map(card => ({ card, text: normalize(card.textContent) }));
 
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const archive = document.querySelector('.news-archive');
+  let animation;
+  let previousResults;
+  motion.addEventListener('change', () => { if (motion.matches) animation?.cancel(); });
+
   function update() {
+    const visible = [];
     const words = normalize(query.value).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-    let count = 0;
     for (const { card, text } of entries) {
       const matched = (!category.value || card.dataset.newsCategory === category.value)
         && (!drug.value || card.dataset.newsDrug === drug.value)
         && words.every(word => text.includes(word));
       card.hidden = !matched;
-      if (matched) count += 1;
+      if (matched) visible.push(card);
     }
-    result.textContent = `${count} haber gösteriliyor`;
-    empty.hidden = count !== 0;
+    result.textContent = `${visible.length} haber gösteriliyor`;
+    empty.hidden = visible.length !== 0;
+    const changed = previousResults && (previousResults.length !== visible.length
+      || visible.some((card, index) => previousResults[index] !== card));
+    previousResults = visible;
+    if (changed) animation?.cancel();
+    if (changed && visible.length && !motion.matches) {
+      animation = archive.animate?.([{opacity: .78}, {opacity: 1}], {duration: 180, easing: 'ease-out'});
+    }
   }
 
   const requestedCategory = new URLSearchParams(location.search).get('konu');

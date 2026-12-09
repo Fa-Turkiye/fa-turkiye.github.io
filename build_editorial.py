@@ -385,7 +385,7 @@ news_filters = f'''<form class="news-filters" id="news-filters" role="search" ar
 <button type="reset">Filtreleri temizle</button></form><p class="article-meta" id="news-result" role="status" aria-atomic="true" hidden></p>'''
 body = '<div class="editorial-intro"><h1>Friedreich ataksisi haberleri</h1><p>Ne açıklandı, hangi veriye dayanıyor, hastalar için ne ifade ediyor? Kısa kartlardan kaynaklı tam haberlere geçin.</p><p class="article-meta">Haber tarihleri gelişmenin tarihini gösterir. Her yazıda kaynak kontrol tarihini bulabilirsiniz.</p></div>'+news_filters+'<div class="dossier-grid news-archive">'+newscards+'</div><p id="news-empty" class="note" hidden>Eşleşen haber bulunamadı. Arama sözcüğünü kısaltın veya filtreleri temizleyin.</p>'
 archive = page('Son haberler',body,'haberler.html','FA araştırmalarını ayrıntılı ve kaynaklı Türkçe haberlerle takip edin.','haberler.html')
-archive = archive.replace('</head>', '<script src="haber-filtreleri.js?v=2" defer></script></head>')
+archive = archive.replace("articles.css?v=palette-2", "articles.css?v=news-3").replace('</head>', '<script src="haber-filtreleri.js?v=3" defer></script></head>')
 (ROOT / 'haberler.html').write_text(archive)
 
 # Existing dedicated GV101 address remains useful and consistent.
