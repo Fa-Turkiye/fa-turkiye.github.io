@@ -90,3 +90,31 @@ if (themeColor) themeColor.content = "#0b1730";
 window.addEventListener("load", () => {
   import("./page-layout.js?v=full-editor-1").then(module => module.showPublishedLayout()).catch(() => {});
 }, { once: true });
+
+// Keep the calendar's current group aligned with the reading position.
+const calendarMonths = [...document.querySelectorAll("#takvim .calendar-month")];
+if (calendarMonths.length) {
+  let currentMonth;
+  let timelineFrame = 0;
+  function refreshTimeline() {
+    timelineFrame = 0;
+    const readingLine = window.innerHeight * .35;
+    let active;
+    for (const month of calendarMonths) {
+      const bounds = month.getBoundingClientRect();
+      if (bounds.top <= readingLine && bounds.bottom > readingLine) active = month;
+      const progress = Math.max(0, Math.min(1, (readingLine - bounds.top) / Math.max(1, bounds.height)));
+      month.style.setProperty("--reading-progress", progress);
+    }
+    if (active === currentMonth) return;
+    currentMonth?.removeAttribute("aria-current");
+    active?.setAttribute("aria-current", "true");
+    currentMonth = active;
+  }
+  function scheduleTimeline() {
+    if (!timelineFrame) timelineFrame = requestAnimationFrame(refreshTimeline);
+  }
+  addEventListener("scroll", scheduleTimeline, { passive: true });
+  addEventListener("resize", scheduleTimeline);
+  scheduleTimeline();
+}

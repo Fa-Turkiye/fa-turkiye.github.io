@@ -534,3 +534,28 @@
 #compare-content th {
   background: var(--soft);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .helix-strands > path[pathLength="1"] {
+    animation: helix-trace .88s ease-out both;
+  }
+  .helix-strands > g { animation: helix-rungs .5s .35s ease-out both; }
+  .home-feature-card h3 { position: relative; padding-block-end: 12px; }
+  .home-feature-card h3::after {
+    position: absolute;
+    inset: auto auto 0 0;
+    inline-size: 3.5rem;
+    block-size: 2px;
+    background: var(--page-accent);
+    content: "";
+    transform-origin: left;
+    animation: headline-rule .5s .45s ease-out both;
+  }
+}
+
+@keyframes helix-trace {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes helix-rungs { from { opacity: 0; } }
+@keyframes headline-rule { from { transform: scaleX(0); } }

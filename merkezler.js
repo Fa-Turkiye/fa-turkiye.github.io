@@ -213,10 +213,22 @@
     }
   }
 
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let filterAnimation;
   function filter() {
     page = 1;
     render();
+    filterAnimation?.cancel();
+    if (!reduceMotion.matches && list.animate) {
+      filterAnimation = list.animate(
+        [{ opacity: .5, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }],
+        { duration: 210, easing: "ease-out" }
+      );
+    }
   }
+  reduceMotion.addEventListener("change", event => {
+    if (event.matches) filterAnimation?.cancel();
+  });
 
   function openLinkedCenter() {
     let identifier;

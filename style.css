@@ -657,3 +657,19 @@ footer {
   animation: none !important;
   transition: none !important;
 }
+
+.calendar-month { position: relative; }
+.calendar-month::before {
+  position: absolute;
+  inset: 0 auto 0 -2px;
+  inline-size: 2px;
+  background: var(--page-accent);
+  content: "";
+  pointer-events: none;
+  transform-origin: top;
+  transform: scaleY(var(--reading-progress, 0));
+}
+.calendar-month[aria-current="true"] > h3 { color: var(--page-accent); }
+@media (prefers-reduced-motion: reduce) {
+  .calendar-month::before { display: none; }
+}
