@@ -1,5 +1,66 @@
 [
   {
+    "id": "icer-fa-kanit-deger-raporu-2026",
+    "drug": "skyclarys",
+    "related_drugs": [
+      "nomlabofusp"
+    ],
+    "topic_label": "ICER · Kanıt ve değer değerlendirmesi",
+    "iso": "2026-12-10",
+    "date": "10 Aralık 2026",
+    "title": "ICER, omaveloxolone için net sağlık yararını olası buldu; bu bir ruhsat kararı değil",
+    "summary": "ABD merkezli ICER, omaveloxolone ve nomlabofuspa ilişkin klinik kanıtı ve ekonomik modelleri bir araya getiren Kanıt Raporu’nu yayımladı. Kurum omaveloxolone için net sağlık yararını olası bulurken, nomlabofusp için açık etiketli küçük örneklem ve anafilaksi belirsizliği nedeniyle kanıtı yetersiz derecelendirdi. Bu rapor FDA, EMA veya TİTCK ruhsat kararı değildir; ABD sağlık sistemi için hazırlanmış bağımsız bir sağlık teknolojisi değerlendirmesidir.",
+    "primary_source": [
+      "ICER · Friedreich ataksisi Kanıt Raporu · 10 Aralık 2026",
+      "https://icer.org/wp-content/uploads/2026/12/ICER_Friedreichs-Ataxia_Evidence-Report_For-Publication_121026-1.pdf"
+    ],
+    "secondary_sources": [
+      [
+        "ICER · FA değerlendirme sayfası ve çalışma takvimi",
+        "https://icer.org/assessment/friedreichs-ataxia-2027/"
+      ],
+      [
+        "ICER · Kamu yorumlarına yanıt belgesi",
+        "https://icer.org/wp-content/uploads/2026/12/ICER_FA_Public-Comment-Grid_For-Publication_121026.pdf"
+      ]
+    ],
+    "source_review": {
+      "checked_on": "2026-12-10",
+      "checked_label": "10 Aralık 2026"
+    },
+    "sections": [
+      [
+        "Ne oldu?",
+        "Institute for Clinical and Economic Review (ICER), 10 Aralık 2026’da omaveloxolone ve nomlabofusp için klinik etkililik ile ekonomik değeri değerlendiren 156 sayfalık Kanıt Raporu’nu yayımladı. Baş yazar, University of California San Francisco’da tıp doçenti olan Dr. Anil N. Makam; rapor ICER araştırmacıları Woojung Lee, Avery McKenna, Marie Phillips, Sophia Cassim, Daniel A. Ollendorf ve David M. Rind tarafından hazırlandı. Bu metin ICER ekibinin raporundaki bulguların özgün Türkçe özetidir. Rapor yeni bir klinik çalışmanın sonucu değil; mevcut çalışmaların ve şirketçe açıklanan verilerin sistematik değerlendirmesi ile ABD sağlık sistemi için ekonomik modellemedir."
+      ],
+      [
+        "Omaveloxolone için klinik kanıt nasıl değerlendirildi?",
+        "ICER, 16–40 yaşındaki 103 kişiyi içeren 48 haftalık randomize MOXIe çalışmasında omaveloxolone grubunun birincil analizde plaseboya göre mFARS ilerlemesini 1,93 puan daha yavaş gösterdiğini aktardı. Kurum, hasta ve klinisyenlerin yararı açık biçimde algılamaması, günlük yaşam ölçeğindeki daha küçük ve istatistiksel olarak anlamlı olmayan değişim ile eksik takip ölçümleri nedeniyle bu farkın günlük yaşamdaki büyüklüğünün belirsiz kaldığını belirtti. Açık etiketli uzatmanın doğal seyir grubuyla eşleştirilmiş üç ve beş yıllık analizleri daha yavaş ilerlemeyle ilişkiliydi; ancak bunlar randomize karşılaştırmalar değildir. ICER bu kanıtı, en az karşılaştırılabilir net yarar konusunda yüksek; küçük ya da önemli net yarar olasılığı konusunda orta kesinliği ifade eden C++ düzeyinde sınıflandırdı."
+      ],
+      [
+        "Nomlabofusp için neden ‘kanıt yetersiz’ denildi?",
+        "Nomlabofusp değerlendirmesi devam eden, açık etiketli ve kontrolsüz JIVE çalışmasına dayanıyor. Raporda Mart 2026 veri kesiminde 12 aylık sonucu bulunan 13 kişide mFARS puanının başlangıca göre ortalama 1,0 puan, 18 aylık sonucu bulunan 7 kişide 2,3 puan azaldığı ve deri frataxin düzeyinin ölçümü bulunan 26 kişide ilk ayda arttığı aktarıldı. Eşzamanlı plasebo grubu olmaması, örneklemin küçük olması ve etkililik verisinin hakemli tam yayın yerine şirket duyuruları ile sunumlardan gelmesi, klinik yararı doğal değişkenlikten ayırmayı güçleştiriyor. ICER ayrıca 43 kişinin 21’inin tedaviyi bıraktığını; 10 bırakmanın tedaviyle düzelen anafilaksiyle ilişkili olduğunu belirtti. Bu nedenle nomlabofusp için net zararı dışlayamadığını ve kanıtı ‘yetersiz’ olarak derecelendirdi. Bu sonuç tedavinin etkisiz olduğunun kanıtı değildir; mevcut verinin güvenli bir yarar–zarar sonucu için yeterli olmadığını ifade eder."
+      ],
+      [
+        "Ekonomik model ne söylüyor?",
+        "ICER, omaveloxolone için ABD’de yıllık 15.000–27.000 dolar aralığında bir sağlık yararı fiyat ölçütü hesapladı. Raporda kullanılan yaklaşık 319.000 dolarlık yıllık net fiyat varsayımıyla bu aralığa ulaşmak için yüzde 92–95 fiyat indirimi gerektiği tahmin edildi. Bu, ilacın klinik olarak işe yaramadığı ya da fiyatının Türkiye’de bu düzeyde olduğu anlamına gelmez. Sonuçlar ABD maliyetleri, yaşam kalitesi girdileri, uzun dönem ilerleme varsayımları ve ICER’ın ödeme eşiğine bağlı bir modeldir; SGK, TİTCK veya başka bir ülkenin geri ödeme kararı değildir. Nomlabofusp için klinik veri sınırlı olduğundan ekonomik analiz keşifsel senaryolarla yapıldı."
+      ],
+      [
+        "Hastalar için ne anlama geliyor?",
+        "Rapor, omaveloxolone için randomize kanıtın küçük ile önemli arasında değişebilecek bir net yararla uyumlu olduğunu, fakat günlük yaşamdaki etki büyüklüğü ve uzun dönem dayanıklılık konusunda belirsizlik bulunduğunu söylüyor. Nomlabofusp için frataxin artışı bir biyobelirteç değişimidir; az sayıdaki açık etiketli mFARS gözlemi doğrulanmış klinik iyileşme değildir. Anafilaksi sinyali, yarar ihtimaliyle birlikte kontrollü çalışmalarda değerlendirilmelidir. ICER’ın derecelendirmeleri bireysel tedavi başlatma veya bırakma önerisi vermez; mevcut tedavi kararları FA konusunda deneyimli hekimle değerlendirilmelidir."
+      ],
+      [
+        "Bu rapor hangi kararları vermedi?",
+        "ICER bir ilaç düzenleyicisi değildir. Rapor omaveloxolone’un mevcut FDA ve Avrupa ruhsatını değiştirmez; nomlabofusp için FDA’ya BLA dosyasının sunulmuş olmasıyla da aynı şey değildir. BLA sunulması, FDA’nın dosyayı incelemeye kabul etmesi, hızlandırılmış onay değerlendirmesi ve olası ruhsat kararı ayrı aşamalardır. Rapordaki fiyat ölçütü de erişim, reçete, sigorta kapsamı veya Türkiye’de geri ödeme hakkı oluşturmaz."
+      ],
+      [
+        "Sıradaki adım",
+        "ICER’ın takvimine göre New England CEPAC kanıt sunumu ve kamu toplantısı 21 Ocak 2027’de yapılacak. Bağımsız kurul bu toplantıda kanıt ve değer soruları üzerinde görüşecek; nihai Kanıt Raporu ve toplantı özeti 18 Şubat 2027 için planlanıyor. Bu tarihler ICER değerlendirmesine aittir ve FDA’nın nomlabofusp BLA takvimi değildir. Klinik açıdan belirleyici yeni bilgi için FORWARD-FA gibi kontrollü nomlabofusp araştırmalarının ve omaveloxolone’un daha uzun süreli gerçek yaşam izlemlerinin sonuçları gerekecektir."
+      ]
+    ],
+    "category": "assessment"
+  },
+  {
     "id": "asp2016-klinik-oncesi-terapotik-pencere-2026",
     "topic_label": "ASP2016 · Hakemli klinik öncesi yayın",
     "iso": "2026-12-07",

@@ -24,7 +24,7 @@
     const words = normalize(query.value).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
     for (const { card, text } of entries) {
       const matched = (!category.value || card.dataset.newsCategory === category.value)
-        && (!drug.value || card.dataset.newsDrug === drug.value)
+        && (!drug.value || card.dataset.newsDrug.split(' ').includes(drug.value))
         && words.every(word => text.includes(word));
       card.hidden = !matched;
       if (matched) visible.push(card);

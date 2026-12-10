@@ -28,9 +28,12 @@ header = re.search(r'<header>.*?</header>', base, re.S).group()
 header = header.replace(' aria-current="page"', '')
 names = {'skyclarys':'Omaveloxolone · Skyclarys','vatiquinone':'Vatiquinone · PROVE-FA','nomlabofusp':'Nomlabofusp · FORWARD-FA','dt216p2':'DT-216P2 · RESTORE-FA','lx2006':'LX2006 · SUNRISE-FA 2','sgt212':'SGT-212 · FALCON','gv101':'GV101 · ROCK2 inhibitörü','ppl001':'PPL-001 · gen düzenlenmiş hücre tedavisi','nbib223':'NBIB-223 · FACET','brave':'Omaveloxolone · BRAVE','jive':'Nomlabofusp · JIVE/OLE','ati105':'ATI-105'}
 sponsors = {'skyclarys':'Biogen','vatiquinone':'PTC Therapeutics','nomlabofusp':'Larimar Therapeutics','dt216p2':'Design Therapeutics','lx2006':'Lexeo Therapeutics','sgt212':'Solid Biosciences','gv101':'Graviton BioScience','ppl001':'Papillon Therapeutics','nbib223':'Neurocrine Biosciences / Voyager Therapeutics','brave':'Biogen','jive':'Larimar Therapeutics','ati105':'Adjuvia Therapeutics'}
-news_categories = {'regulatory': 'Ruhsat ve düzenleyici süreç', 'clinical': 'Klinik araştırma', 'preclinical': 'Laboratuvar ve hayvan çalışması', 'publication': 'Bilimsel yayın', 'development': 'Geliştirme haberi'}
+news_categories = {'regulatory': 'Ruhsat ve düzenleyici süreç', 'clinical': 'Klinik araştırma', 'preclinical': 'Laboratuvar ve hayvan çalışması', 'publication': 'Bilimsel yayın', 'development': 'Geliştirme haberi', 'assessment': 'Kanıt ve erişim değerlendirmesi'}
 if any(n.get('category') not in news_categories for n in news):
     raise ValueError('Her haberin doğrulanmış bir konu kategorisi olmalı')
+
+def story_drugs(item):
+    return ([item['drug']] if item.get('drug') else []) + item.get('related_drugs', [])
 
 def page(title, body, filename, description, active='ilaclar.html'):
     nav = header.replace(f'href="{active}"', f'href="{active}" aria-current="page"')
@@ -65,7 +68,7 @@ def treatment_updates(key):
     events = list(item['events'])
     linked = {event.get('article') for event in events}
     for story in news:
-        if story.get('drug') != key or not story.get('primary_source') or story['id'] in linked:
+        if key not in story_drugs(story) or not story.get('primary_source') or story['id'] in linked:
             continue
         events.append({'date': story['iso'], 'kind': news_categories[story['category']],
                        'title': story['title'], 'summary': story['summary'],
@@ -224,6 +227,7 @@ reader_guidance = {
     'preclinical': 'Bu bulgunun hangi modelde elde edildiğine ve insanlarda hangi soruların araştırılması gerektiğine bakın. İnsanlarda güvenlilik ve etkiyi değerlendirmek için klinik veriler gerekir.',
     'regulatory': 'Kararın hangi kurumda, hangi ülkede ve hangi aşamada olduğunu kontrol edin. Türkiye’de erişim ve tedavi koşulları ayrıca doğrulanır.',
     'development': 'Duyuruda tamamlanan adımları ve açıklanan planları ayrı okuyun. Beklenen gelişmeleri program dosyasından ve birincil kaynaktan izleyebilirsiniz.',
+    'assessment': 'Bu tür raporlar mevcut klinik ve ekonomik kanıtı belirli bir sağlık sistemi bağlamında değerlendirir. Ruhsat kararı, Türkiye için geri ödeme kararı veya kişisel tedavi önerisi değildir.',
 }
 
 def reader_impact(item, sections):
@@ -248,6 +252,7 @@ curated_news_pages = {'nbib223-facet', 'nbib223-kasim',
 for n in news:
     primary = n.get('primary_source') if n.get('source_review') else None
     drug = n.get('drug')
+    related_drugs = n.get('related_drugs', [])
     profile_sources = profiles[drug]['sources'] if drug else []
     secondary_sources = n.get('secondary_sources', [])
     sources = (([primary] if primary else []) + secondary_sources
@@ -255,7 +260,12 @@ for n in news:
                   if (not primary or source[1] != primary[1])
                   and all(source[1] != extra[1] for extra in secondary_sources)])
     if drug:
-        extra = f'<aside class="article-related"><h2>Programın tamamını inceleyin</h2><p><a href="ilac-{drug}.html">{esc(names[drug])}: mekanizma, kanıt, güvenlilik ve katılım →</a></p></aside>'
+        if related_drugs:
+            dossier_links = ''.join(f'<li><a href="ilac-{key}.html">{esc(names[key])}: mekanizma, kanıt, güvenlilik ve katılım →</a></li>'
+                                    for key in [drug, *related_drugs])
+            extra = f'<aside class="article-related"><h2>İlgili program dosyaları</h2><ul>{dossier_links}</ul></aside>'
+        else:
+            extra = f'<aside class="article-related"><h2>Programın tamamını inceleyin</h2><p><a href="ilac-{drug}.html">{esc(names[drug])}: mekanizma, kanıt, güvenlilik ve katılım →</a></p></aside>'
     else:
         extra = '<aside class="article-related"><h2>İlgili rehber</h2><p><a href="klinik-arastirmalar.html">Klinik araştırma aşamalarını ve sonuç ölçümlerini inceleyin →</a></p></aside>'
     review = n.get('source_review', {})
@@ -315,7 +325,7 @@ def archive_revised(item):
 
 newscards = ''.join(
     (gvcard if n['iso'] < '2026-08-11' and (i == 0 or ordered_news[i - 1]['iso'] >= '2026-08-11') else '')
-    + f'<article class="card dossier-card" data-news-category="{esc(n["category"])}" data-news-drug="{esc(n.get("drug", ""))}"><span class="badge">{esc(news_categories[n["category"]])}</span> <time class="badge" datetime="{n["iso"]}">{n["date"]}</time>{archive_revised(n)}{news_stage(n)}<h2><a href="haber-{n["id"]}.html">{esc(n["title"])}</a></h2><p>{esc(n["summary"])}</p><a class="textlink" href="haber-{n["id"]}.html">Haberin tamamını oku →</a></article>'
+    + f'<article class="card dossier-card" data-news-category="{esc(n["category"])}" data-news-drug="{esc(" ".join(story_drugs(n)))}"><span class="badge">{esc(news_categories[n["category"]])}</span> <time class="badge" datetime="{n["iso"]}">{n["date"]}</time>{archive_revised(n)}{news_stage(n)}<h2><a href="haber-{n["id"]}.html">{esc(n["title"])}</a></h2><p>{esc(n["summary"])}</p><a class="textlink" href="haber-{n["id"]}.html">Haberin tamamını oku →</a></article>'
     for i, n in enumerate(ordered_news)
 )
 def home_news_card(item):
@@ -361,7 +371,7 @@ search_data = {
     'Tedavi dosyaları': [[names[key], f'ilac-{key}.html', sponsors[key], milestones[key]['target'] + ' ' + card_details[key][1]]
                          for key in profiles],
     'FA Merkezleri': search_centers,
-    'Haberler': [[item['title'], f'haber-{item["id"]}.html', item['date'], names[item['drug']] if item.get('drug') else item['topic_label']]
+    'Haberler': [[item['title'], f'haber-{item["id"]}.html', item['date'], ' · '.join(names[key] for key in story_drugs(item)) if story_drugs(item) else item['topic_label']]
                  for item in ordered_news] + [
                      ['GV101 için FA klinik araştırma izni', 'haber-gv101.html', '11 Ağustos 2026', 'Graviton BioScience']
                  ],
@@ -377,7 +387,7 @@ search_data = {
 (ROOT / 'arama-verileri.json').write_text(json.dumps(search_data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 
 category_options = ''.join(f'<option value="{key}">{esc(value)}</option>' for key,value in news_categories.items())
-drug_options = ''.join(f'<option value="{key}">{esc(names[key])}</option>' for key in names if any(n.get('drug') == key for n in news))
+drug_options = ''.join(f'<option value="{key}">{esc(names[key])}</option>' for key in names if any(key in story_drugs(n) for n in news))
 news_filters = f'''<form class="news-filters" id="news-filters" role="search" aria-label="Haberleri filtrele" hidden>
 <label>Haberde ara<input type="search" id="news-query" placeholder="Örn. GV101, kalp"></label>
 <label>Konu<select id="news-category"><option value="">Tüm konular</option>{category_options}</select></label>
