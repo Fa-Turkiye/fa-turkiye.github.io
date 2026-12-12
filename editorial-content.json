@@ -45,7 +45,7 @@
   },
   "vatiquinone": {
     "title": "Vatiquinone: MOVE-FA sonuçlarından PROVE-FA programına",
-    "status": "Deneysel · Faz III PROVE-FA; merkezlerin alım durumu ayrıca teyit edilmeli",
+    "status": "Deneysel · Faz III PROVE-FA; CHOP’ta alım açık, diğer merkezler bekliyor",
     "sections": [
       [
         "Amaç ve mekanizma",
@@ -69,7 +69,7 @@
       ],
       [
         "Avrupa ve Türkiye’den başvuru",
-        "FARA sayfası Brüksel Hôpital Érasme, Paris Institut du Cerveau ve Barselona Hospital Sant Joan de Déu merkezlerini listeliyor; aynı sayfa hâlâ ‘henüz alım yok’ durumunu gösteriyor. Şirketin ‘çalışma başlatıldı’ açıklaması, her merkezin başvuru aldığı anlamına gelmeyebilir. PTC iletişimi medinfo@ptcbio.com ve +1 866-562-4620. Türkiye’de ikamet edenlerin kabulü ayrıca sorulmalıdır. Mevcut omaveloxolone kullanımı dışlama ölçütleri arasındadır; katılım için kendi başınıza tedavi kesmeyin."
+        "FARA’nın 12 Aralık 2026’da kontrol edilen sayfası PROVE-FA’yı genel olarak alıma açık gösteriyor; ancak merkez tablosunda yalnızca Philadelphia’daki CHOP merkezi aktif alımda. Brüksel Hôpital Érasme, Paris Institut du Cerveau ve Barselona Hospital Sant Joan de Déu dâhil diğer sekiz merkez henüz alım başlatmadı. Health Canada kaydı Kanada çalışmasının 15 Ekim 2026’da yetkilendirildiğini, fakat Montreal merkezinin 5 Aralık itibarıyla henüz alımda olmadığını gösteriyor. Yetkilendirme, merkezin açıldığı veya vatiquinone’un ruhsat aldığı anlamına gelmez. PTC iletişimi medinfo@ptcbio.com ve +1 866-562-4620. Türkiye’de ikamet edenlerin kabulü ayrıca sorulmalıdır. Mevcut omaveloxolone kullanımı dışlama ölçütleri arasındadır; katılım için kendi başınıza tedavi kesmeyin."
       ]
     ],
     "sources": [
@@ -88,11 +88,15 @@
       [
         "FARA: PROVE-FA ölçütleri, merkezler ve iletişim",
         "https://www.curefa.org/clinical-studies/long-term-efficacy-study-of-vatiquinone-for-the-treatment-of-friedreichs-ataxia-prove-fa/"
+      ],
+      [
+        "Health Canada: PTC743-FA-304 kayıt ve yetkilendirme durumu",
+        "https://clinical-trials-search.canada.ca/en/clinical-trial/506002-friedreich-ataxia"
       ]
     ],
     "source_review": {
-      "checked_on": "2026-12-02",
-      "checked_label": "2 Aralık 2026"
+      "checked_on": "2026-12-12",
+      "checked_label": "12 Aralık 2026"
     }
   },
   "nomlabofusp": {

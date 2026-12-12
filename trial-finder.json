@@ -82,13 +82,14 @@
   {
     "id": "NCT07681713",
     "phase": "Faz III",
-    "status": "planned",
-    "status_label": "FARA’da henüz alım yok; merkezden teyit edin",
+    "status": "open",
+    "status_label": "CHOP’ta alım açık; diğer merkezler henüz alım başlatmadı",
     "age_min": 7,
     "age_max": 21,
     "age_label": "7–21 yaş",
-    "status_source": "https://www.curefa.org/clinical-studies/",
-    "checked_on": "2026-11-24"
+    "country_note": "FARA, Philadelphia’daki CHOP merkezini aktif alımda; UCLA, Tampa, Iowa City, Brüksel, Campinas, Montreal, Paris ve Barselona merkezlerini henüz alım başlamadı olarak gösteriyor. Health Canada kaydı da Montreal merkezini 5 Aralık 2026 itibarıyla henüz alımda değil olarak listeliyor. Bir ülkenin veya merkezin listede bulunması, o merkezde alımın açık olduğu anlamına gelmez.",
+    "status_source": "https://www.curefa.org/clinical-studies/long-term-efficacy-study-of-vatiquinone-for-the-treatment-of-friedreichs-ataxia-prove-fa/",
+    "checked_on": "2026-12-12"
   },
   {
     "id": "NCT04577352",

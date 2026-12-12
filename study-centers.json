@@ -363,6 +363,14 @@
         {
           "label": "EMA / CTIS — 2026-526947-37-00",
           "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?EUCT=2026-526947-37-00&lang=en"
+        },
+        {
+          "label": "FARA — merkezlere göre güncel alım durumu",
+          "url": "https://www.curefa.org/clinical-studies/long-term-efficacy-study-of-vatiquinone-for-the-treatment-of-friedreichs-ataxia-prove-fa/"
+        },
+        {
+          "label": "Health Canada — PTC743-FA-304 Kanada kaydı",
+          "url": "https://clinical-trials-search.canada.ca/en/clinical-trial/506002-friedreich-ataxia"
         }
       ],
       "locations": [
@@ -430,7 +438,7 @@
           "center": "merkez-es-barselona-esplugues-de-llobregat-hospital-sant-joan-de-deu-barcelona-noroloji"
         }
       ],
-      "note": "Klinik kayıt altı ülkede adı açıklanan dokuz merkez listeliyor. 14 Ağustos 2026 tarihli çalışma durumu henüz katılımcı alımı başlamadı olarak yayımlandı."
+      "note": "FARA’nın 12 Aralık 2026’da kontrol edilen sayfası çalışmayı genel olarak alıma açık gösteriyor; dokuz merkez içinde yalnızca Philadelphia’daki CHOP merkezi aktif alımda. UCLA, Tampa, Iowa City, Brüksel, Campinas, Montreal, Paris ve Barselona merkezleri henüz alım başlatmadı. Health Canada kaydı çalışmanın Kanada’da 15 Ekim 2026’da yetkilendirildiğini, fakat 5 Aralık güncellemesinde Montreal merkezinin hâlâ alımda olmadığını gösteriyor. Düzenleyici yetkilendirme, merkezin açıldığı veya ilacın ruhsat aldığı anlamına gelmez."
     },
     {
       "id": "NCT04577352",

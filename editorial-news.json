@@ -953,13 +953,13 @@
     "id": "vatiquinone-prove",
     "date": "29 Ekim 2026",
     "iso": "2026-10-29",
-    "updated_iso": "2026-12-02",
+    "updated_iso": "2026-12-12",
     "drug": "vatiquinone",
     "title": "PROVE-FA için şirket ve merkez durumları neden farklı görünüyor?",
-    "summary": "PTC çalışmanın üçüncü çeyrekte başlatıldığını bildirirken FARA henüz alım yok durumunu gösteriyor. Merkeze başvuru öncesi teyit gerekiyor.",
+    "summary": "FARA çalışmayı genel olarak alıma açık gösteriyor; dokuz merkezden yalnızca Philadelphia’daki CHOP aktif alımda. Kanada yetkilendirmesi ise Montreal’de alımın açıldığı anlamına gelmiyor.",
     "sections": [
       [
-        "Yeni rapor ne söylüyor?",
+        "Ne oldu?",
         "PTC’nin 2026 üçüncü çeyrek şirket raporu PROVE-FA çalışmasının üçüncü çeyrekte başlatıldığını bildiriyor. Yaklaşık 120 kişinin, 7–21 yaş aralığında değerlendirilmesi planlanıyor. Ana sonuç 24 ayda mFARS değişimi olacak. Açık etiketli araştırmada sonuçlar eşleştirilmiş doğal seyir grubuyla karşılaştırılacak. Bu açıklama, ilacın onaylandığı anlamına gelmiyor."
       ],
       [
@@ -968,20 +968,38 @@
       ],
       [
         "Kayıtlardaki fark nasıl yorumlanmalı?",
-        "FARA’nın erişilen çalışma sayfası henüz katılımcı alımı yok durumunu gösteriyor. Bir şirketin çalışmayı başlatması ile bütün merkezlerin taramaya açılması aynı şey değildir; sayfaların güncellenme zamanları da farklı olabilir. Bu nedenle burada bütün merkezler açık diye bir kabul yapılmıyor. Kesin durum, ilgili merkez ve sponsorun güncel yanıtıyla belirlenmelidir."
+        "FARA’nın 12 Aralık 2026’da kontrol edilen sayfası çalışmayı genel olarak alıma açık gösteriyor; merkez tablosunda yalnızca Philadelphia’daki Children’s Hospital of Philadelphia (CHOP) aktif alımda. UCLA, Tampa, Iowa City, Brüksel, Campinas, Montreal, Paris ve Barselona henüz alım başlatmadı. Health Canada kaydı PTC743-FA-304 çalışmasının Kanada’da 15 Ekim 2026’da yetkilendirildiğini, fakat 5 Aralık güncellemesinde Montreal merkezinin hâlâ ‘henüz alım yok’ durumunda olduğunu gösteriyor. Kanada’daki düzenleyici yetkilendirme, merkezin açıldığı veya vatiquinone’un tedavi ruhsatı aldığı anlamına gelmez."
       ],
       [
         "Türkiye’den katılım açısından ne yapılabilir?",
-        "FARA Brüksel, Paris ve Barselona merkezlerini listeliyor. Türkiye’den ikamet kabulü ayrıca sorulmalıdır; medinfo@ptcbio.com resmî iletişimidir. Genetik koşullar ve mevcut omaveloxolone kullanımı gibi ölçütler uygunluğu etkileyebilir. Katılmak için kendi başına tedavi kesmek yerine, çalışma ekibiyle ve izleyen hekimle birlikte değerlendirme yapılmalıdır. Ayrıntılı ilaç dosyası geçmiş, mekanizma ve belirsizlikleri birlikte anlatır."
+        "Türkiye’de bir PROVE-FA merkezi listelenmiyor. Brüksel, Paris ve Barselona merkezlerinin listede bulunması, bu merkezlerde alımın açık veya Türkiye’de yaşayanların katılıma uygun olduğu anlamına gelmez. İkamet ve seyahat koşulları ayrıca sorulmalıdır; medinfo@ptcbio.com resmî iletişimidir. Genetik koşullar ve mevcut omaveloxolone kullanımı uygunluğu etkileyebilir. Katılmak için kendi başına tedavi kesmek yerine, çalışma ekibiyle ve izleyen hekimle birlikte değerlendirme yapılmalıdır."
+      ],
+      [
+        "Kanıt düzeyi ve sınırlar",
+        "Bu güncelleme bir klinik sonuç haberi değil, Faz III araştırmanın merkez bazındaki katılım durumuna ilişkin resmî kayıt düzeltmesidir. Planlanan yaklaşık 120 kişi henüz tamamlanmış örneklem değildir. PROVE-FA açık etiketlidir ve eşleştirilmiş doğal seyir verisiyle karşılaştırma yapacaktır; randomize eşzamanlı plasebo kolu yoktur. Bu nedenle alımın başlaması, vatiquinone’un etkinliğinin kanıtlandığı veya ruhsat aldığı anlamına gelmez."
+      ],
+      [
+        "Sıradaki adım",
+        "FARA ve resmî çalışma kayıtlarında diğer sekiz merkezin alıma geçip geçmediği izlenecek. Katılmayı düşünen kişiler, uygunluk ve merkezin güncel durumu için doğrudan çalışma ekibiyle görüşmelidir."
       ]
     ],
     "primary_source": [
-      "PTC Therapeutics",
-      "https://clinicaltrials.ptcbio.com/trials/PTC743-FA-304"
+      "FARA — PROVE-FA çalışma ve merkez durumu",
+      "https://www.curefa.org/clinical-studies/long-term-efficacy-study-of-vatiquinone-for-the-treatment-of-friedreichs-ataxia-prove-fa/"
+    ],
+    "secondary_sources": [
+      [
+        "Health Canada — PTC743-FA-304 kayıt ve yetkilendirme durumu",
+        "https://clinical-trials-search.canada.ca/en/clinical-trial/506002-friedreich-ataxia"
+      ],
+      [
+        "PTC Therapeutics — PROVE-FA çalışma sayfası",
+        "https://clinicaltrials.ptcbio.com/trials/PTC743-FA-304"
+      ]
     ],
     "source_review": {
-      "checked_on": "2026-12-02",
-      "checked_label": "2 Aralık 2026"
+      "checked_on": "2026-12-12",
+      "checked_label": "12 Aralık 2026"
     },
     "category": "clinical"
   },
