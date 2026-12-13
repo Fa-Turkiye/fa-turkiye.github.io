@@ -1036,6 +1036,67 @@
     "category": "regulatory"
   },
   {
+    "id": "glia-mitokondri-redoks-fare-2026",
+    "topic_label": "Hakemli yayın · Klinik öncesi glia ve sinir hücresi çalışması",
+    "iso": "2026-10-13",
+    "date": "13 Ekim 2026",
+    "title": "FA fare modelinde glia hücrelerindeki bozulma bazı nöron değişimlerinden önce görüldü",
+    "summary": "Sanz-Alcázar ve çalışma arkadaşları, FXN-I151F fare modelinde beyin, beyincik ve arka kök ganglionlarından ayrıştırılmış nöron ve glia hücrelerini karşılaştırdı. Bazı bölgelerde glia hücrelerinde mitokondri işlev bozukluğu, demir ve oksidatif stres değişimleri nöronal değişimlerden daha erken görüldü. Bulgular insanlarda tedavi etkisi veya doğrulanmış klinik hedef değildir.",
+    "primary_source": [
+      "Redox Biology · Sanz-Alcázar ve ark. · hakemli klinik öncesi yayın",
+      "https://doi.org/10.1016/j.redox.2026.104437"
+    ],
+    "secondary_sources": [
+      [
+        "PubMed · PMID 42887212",
+        "https://pubmed.ncbi.nlm.nih.gov/42887212/"
+      ],
+      [
+        "PubMed Central · açık erişimli tam metin",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13696766/"
+      ],
+      [
+        "IRBLleida · kurum yayın kaydı",
+        "https://www.irblleida.org/es/investigacion/publications/12/biochemistry-of-oxidative-stress"
+      ]
+    ],
+    "source_review": {
+      "checked_on": "2026-12-13",
+      "checked_label": "13 Aralık 2026"
+    },
+    "sections": [
+      [
+        "Ne oldu?",
+        "Redox Biology dergisinde 13 Ekim 2026’da çevrim içi yayımlanan makalede Arabela Sanz-Alcázar, Elisa Cabiscol ve çalışma arkadaşları, Friedreich ataksisinde yalnızca nöronları değil onları destekleyen glia hücrelerini de bölge ve hücre tipine göre inceledi. Ekip Universitat de Lleida, IRBLleida, Universidad de Salamanca, CSIC ve IBSAL bağlantılı araştırmacılardan oluşuyor. Bu metin araştırmacıların bulgularının özgün Türkçe özetidir. Yayın bir insan araştırması, ilaç denemesi veya klinik iyileşme sonucu değildir."
+      ],
+      [
+        "Hangi model ve ölçümler kullanıldı?",
+        "Araştırmacılar FXN-I151F fare modelinin beyin, beyincik ve arka kök ganglionlarından nöron ve glia bakımından zenginleştirilmiş hücre grupları ayırdı. Mitokondri solunumu, solunum zinciri düzeni, reaktif oksijen türleri, mitokondri içi demir, lipid peroksidasyonu ve GPX4 ile NRF2 gibi savunma proteinleri ölçüldü. Beyin ve beyincik analizlerinin çoğu 21 ve 39 haftalık hayvanlarda, bazı arka kök ganglionu ölçümleri 10 haftadan başlayarak yapıldı. Deneye göre grup başına hayvan sayısı çoğunlukla 2–8 arasında değişti; her ölçümde aynı örneklem kullanılmadı."
+      ],
+      [
+        "Araştırmacılar hangi örüntüyü bildirdi?",
+        "Arka kök ganglionu en ağır etkilenen bölgeydi: nöron ve nöron dışı hücrelerde ilerleyici mitokondri solunumu bozukluğu, artmış oksidatif stres, mitokondriyal demir birikimi ve lipid peroksidasyonu; ayrıca GPX4 ve NRF2 düzeylerinde azalma ile nöron kaybı bildirildi. Beyin ve beyincikte ise astrositlerdeki solunum zinciri verimsizliği, kompleks I–III üst kompleks düzenindeki bozulma ve oksidatif stres işaretleri bazı nöronal değişimlerden önce ortaya çıktı. Bu zamanlama, glia bozukluğunun bölgesel nöron hasarına katkıda bulunabileceği hipoteziyle uyumludur; nedenselliği tek başına kanıtlamaz."
+      ],
+      [
+        "Ferroptoz ve biyobelirteç ifadeleri nasıl okunmalı?",
+        "Çalışmada demir birikimi, lipid peroksidasyonu ve GPX4 azalması gibi ferroptozla uyumlu moleküler işaretler birlikte değerlendirildi. Bunlar hayvan dokusu ve ayrıştırılmış hücre ölçümleridir; FA’lı kişilerde doğrulanmış bir kan testi, klinik biyobelirteç veya ferroptozu hedefleyen tedavinin işe yaradığını göstermez. Mitokondri ya da oksidatif stres ölçümündeki değişim, yürüme, denge, duyu veya günlük yaşamda klinik iyileşmeyle aynı sonuç türü değildir."
+      ],
+      [
+        "Kanıt düzeyi ve başlıca sınırlamalar",
+        "Kanıt düzeyi klinik öncesi hayvan ve hücre çalışmasıdır. Tek bir genetik fare modeli kullanıldı; faredeki hastalık zaman çizelgesi ve hücre yanıtları insan Friedreich ataksisine bütünüyle aktarılamaz. Örneklem ölçüme göre küçük ve değişkendi; bazı astrosit deneylerinde grup başına yalnızca 2–3 hayvan bulunuyordu. Çalışma bir tedaviyi sınamadı, insan dokusunda bağımsız doğrulama sunmadı ve glia hücrelerindeki değişimin nöron kaybının nedeni mi yoksa eşlik eden bir süreç mi olduğunu kesinleştirmedi."
+      ],
+      [
+        "Hastalar için ne anlama geliyor?",
+        "Bulgular, FA araştırmalarında destek hücrelerinin de nöron ve kalp hücreleri kadar dikkatle incelenmesi gerektiğine ilişkin mekanistik bir gerekçe sağlıyor. Bugün için tedavi başlatma, bırakma veya takviye kullanma kararı oluşturmaz. Glia, demir düzeni, oksidatif stres ve ferroptozla ilişkili yolların tedavi hedefi sayılabilmesi için sonuçların başka modellerde ve insan örneklerinde tekrarlanması; hedefe müdahalenin işlevsel yarar ve güvenlilik sağlaması gerekir."
+      ],
+      [
+        "Sıradaki adım",
+        "Araştırmacıların önerdiği sonraki bilimsel eşik, glia hücrelerindeki koruyucu mekanizmaların bozulmasını bağımsız modellerde doğrulamak ve bu yolları değiştirmenin duyu nöronlarını, hareket işlevini veya başka klinik açıdan ilgili sonuçları koruyup korumadığını sınamaktır. İnsanlarda klinik sonuç çıkarılabilmesi için ayrıca uygun doz, dokuya ulaşım, güvenlilik ve kontrollü araştırma verisi gerekir."
+      ]
+    ],
+    "category": "preclinical"
+  },
+  {
     "id": "lx2006-mds",
     "date": "7 Ekim 2026",
     "iso": "2026-10-07",
