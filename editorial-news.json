@@ -1,5 +1,74 @@
 [
   {
+    "id": "fxn-protomutasyon-koken-2026",
+    "topic_label": "FXN genetiği · Hakemli popülasyon çalışması",
+    "iso": "2026-12-15",
+    "date": "15 Aralık 2026",
+    "title": "FXN ‘protomutasyonları’ FA’ya yol açan GAA genişlemelerinin genetik kökenini açıklayabilir",
+    "summary": "University of Oklahoma, 15 Aralık’ta Haziran 2026’da hakemli yayımlanan bir popülasyon genetiği çalışmasını duyurdu. Devore, Bidichandani ve çalışma arkadaşları, hastalık oluşturan geniş FXN GAA alellerinin belirli uzun-normal alellerden türeyen ‘protomutasyon’ ara biçimleriyle ilişkili olduğunu bildirdi. Bulgular FA’nın bazı atasal popülasyonlarda neden daha sık görüldüğüne ilişkin evrimsel bir model sunuyor; tanı testi, bireysel hastalık öngörüsü veya tedavi sonucu değildir.",
+    "primary_source": [
+      "Human Molecular Genetics · Devore ve ark. · hakemli yayın",
+      "https://doi.org/10.1093/hmg/ddag046"
+    ],
+    "secondary_sources": [
+      [
+        "University of Oklahoma College of Medicine · kurum duyurusu · 15 Aralık 2026",
+        "https://medicine.ouhsc.edu/news/article/researchers-uncover-genetic-clues-to-origins-of-friedreich-ataxia"
+      ],
+      [
+        "PubMed · PMID 42262226",
+        "https://pubmed.ncbi.nlm.nih.gov/42262226/"
+      ],
+      [
+        "PubMed Central · açık erişimli tam metin",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13248553/"
+      ]
+    ],
+    "source_review": {
+      "checked_on": "2026-12-16",
+      "checked_label": "16 Aralık 2026"
+    },
+    "sections": [
+      [
+        "Ne oldu?",
+        "University of Oklahoma College of Medicine, 15 Aralık 2026’da FXN genindeki GAA tekrarlarının evrimsel kökenini inceleyen çalışmayı kurum duyurusuyla öne çıkardı. Morgan C. Devore’un ilk yazar, pediatri profesörü Dr. Sanjay Bidichandani’nin kıdemli araştırmacı olduğu makale 9 Haziran 2026’da Human Molecular Genetics dergisinde hakemli yayımlanmıştı; yani yeni olan tarih kurum duyurusudur, bilimsel yayının tarihi değildir. Bidichandani araştırmayı ayrıca Uluslararası Ataksi Araştırmaları Kongresi’nde sundu. Bu metin araştırmacıların bulgularının özgün Türkçe özetidir."
+      ],
+      [
+        "Araştırmacılar neyi sınadı?",
+        "FA çoğunlukla FXN geninin ilk intronundaki GAA tekrarlarının iki alelde genişlemesiyle oluşur. Ekip, hastalık oluşturan geniş alellerin uzun-normal alellerden doğrudan değil, ‘protomutasyon’ adını verdikleri ara genetik biçimler üzerinden geliştiği hipotezini sınadı. Protomutasyonlar hastalık aralığının altında kalan 14–37 saf GAA tekrarı taşıyor; ancak geniş FA alelleriyle aynı belirli genetik imzayı paylaşıyor."
+      ],
+      [
+        "Hangi örnekler ve veri kümeleri kullanıldı?",
+        "Araştırmacılar önce 15 FA hastası, üç geniş alel taşıyıcısı ve üç FA olmayan kontrolde bütün FXN bölgesini diziledi; bu başlangıç grubunda 33 geniş alel değerlendirildi. Daha sonra hasta örneklerindeki toplam 234 geniş alelin haplotiplerini, 1000 Genomes Project’ten altı Avrasya popülasyonunu temsil eden 604 kişinin FXN verisini ve 192 Avrasya ebeveyn–çocuk üçlüsündeki kalıtımı incelediler. Antik DNA veri kümeleri de protomutasyonların coğrafi ve tarihsel dağılımını değerlendirmek için kullanıldı. Bu, tedavi verilen bir insan araştırması değil; genetik dizileme, aile aktarımı ve popülasyon verilerini birleştiren gözlemsel çalışmadır."
+      ],
+      [
+        "Başlıca genetik bulgular",
+        "Dizileme, geniş FA alellerinin iki ana haplotip sınıfına ayrıldığını ve bunların belirli uzun-normal alellerden türeyen protomutasyonlarla genetik kimlik paylaştığını gösterdi. İncelenen 17 protomutasyon ebeveyn–çocuk aktarımının birinde GAA sayısı 22’den 23’e çıktı; bu tek gözlem, hastalık aralığının altındaki bazı alellerin nesiller boyunca küçük uzunluk değişimleri gösterebileceği modelini destekledi. Araştırmacılar protomutasyonların zamanla premutasyon ve daha büyük geniş aleller için bir kaynak olabileceğini öne sürdü."
+      ],
+      [
+        "Popülasyon dağılımı nasıl yorumlandı?",
+        "Çalışmada protomutasyonlar incelenen Avrupa ve Güney Asya kökenli veri kümelerinde görülürken incelenen Sahra-altı Afrika örneklerinde saptanmadı. Antik DNA analizi, bu alellerin Avrupa ve Batı Asya’da binlerce yıldır bulunduğu ve erken Neolitik göçlerle Avrupa’ya yayılmış olabileceği modeliyle uyumluydu. Afrika kökenli Amerikalılarda Avrasya genetik karışımıyla ilişkili küçük bir geniş alel sıklığı da bildirildi. Bunlar grup düzeyinde genetik tarih çıkarımlarıdır; kişinin kimliği, ülkesi veya kendini tanımladığı etnik gruba bakılarak bireysel taşıyıcılık ya da FA riski belirlenemez."
+      ],
+      [
+        "Kanıt düzeyi ve sınırlamalar",
+        "Kanıt düzeyi gözlemsel insan genetiği ve popülasyon genomu araştırmasıdır. Örneklem, dünyadaki bütün popülasyonları eşit biçimde temsil etmiyor; antik DNA kayıtları coğrafya ve zaman bakımından eksiktir. Protomutasyon aktarımında yalnızca bir küçük uzunluk değişimi doğrudan gözlendi. Haplotip benzerliği ve uzunluk sürekliliği önerilen evrimsel modeli desteklese de her geniş alelin hangi nesilde ve hangi mekanizmayla oluştuğunu doğrudan göstermiyor. Bulgular bireysel hastalık başlangıcını, ilerleme hızını veya klinik şiddeti öngörmek için doğrulanmış değildir."
+      ],
+      [
+        "Hastalar ve aileler için ne anlama geliyor?",
+        "Çalışma, FA’nın genetik kökeni ve taşıyıcı alellerin toplum düzeyindeki dağılımı konusunda yeni bir açıklama sunuyor. Yeni bir tedavi, klinik iyileşme, biyobelirteç veya rutin tanı standardı bildirmiyor. Mevcut FXN tanısı ve aile planlaması kararları bu çalışmaya bakılarak tek başına değiştirilmemelidir; bireysel sonuçlar klinik genetik uzmanı tarafından doğrulanmış testlerle değerlendirilmelidir."
+      ],
+      [
+        "Araştırmacı ve destek bağlamı",
+        "Çalışma University of Oklahoma Health Sciences Center, Oklahoma Medical Research Foundation ve Children’s Hospital of Philadelphia bağlantılı araştırmacıları içeriyor. University of Oklahoma duyurusuna göre araştırma Friedreich’s Ataxia Research Alliance ve ABD Savunma Bakanlığı tarafından desteklendi. Kurum duyurusundaki açıklamalar araştırma lideri Dr. Sanjay Bidichandani’ye aittir; makalenin verilerinden ayrı bir klinik öneri oluşturmaz."
+      ],
+      [
+        "Sıradaki adım",
+        "Önerilen protomutasyon modelinin farklı ve daha geniş popülasyonlarda, daha fazla aile aktarımında ve uzun okumalı dizilemeyle doğrulanması gerekiyor. Klinik açıdan sonraki soru, bu ayrıntılı haplotip ve tekrar yapısının taşıyıcı taramasını, genetik danışmanlığı veya bireysel hastalık özelliklerini gerçekten iyileştirip iyileştirmediğidir; mevcut çalışma bunları sınamadı."
+      ]
+    ],
+    "category": "publication"
+  },
+  {
     "id": "icer-fa-kanit-deger-raporu-2026",
     "drug": "skyclarys",
     "related_drugs": [
