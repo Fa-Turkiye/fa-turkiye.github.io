@@ -1,5 +1,78 @@
 [
   {
+    "id": "genetik-ataksiler-grade-fa-2026",
+    "drug": "skyclarys",
+    "related_drugs": [
+      "vatiquinone"
+    ],
+    "topic_label": "FA tedavileri · GRADE sistematik derlemesi",
+    "iso": "2026-12-16",
+    "date": "16 Aralık 2026",
+    "title": "GRADE derlemesi, FA’da omaveloxolone ve kısa süreli tDCS kanıtını orta kesinlikte değerlendirdi",
+    "summary": "Guimarães ve çalışma arkadaşlarının sistematik derlemesi, genetik ataksilerde ataksiyle ilişkili sonuçları GRADE yöntemiyle değerlendirdi. FA için omaveloxolone ve bir haftalık serebellar tDCS kanıtı orta kesinlikte; vatiquinone kanıtı düşük kesinlikte sınıflandırıldı. Bu, yeni bir klinik çalışma veya ruhsat kararı değil; mevcut araştırmaların kanıt kesinliği değerlendirmesidir.",
+    "primary_source": [
+      "The Cerebellum · Guimarães ve ark. · hakemli sistematik derleme",
+      "https://doi.org/10.1007/s12311-026-02138-4"
+    ],
+    "secondary_sources": [
+      [
+        "MOXIe Part 2 · omaveloxolone randomize klinik çalışması",
+        "https://doi.org/10.1002/ana.25934"
+      ],
+      [
+        "Movement Disorders · serebellar tDCS randomize, yalancı uyarımlı çalışma",
+        "https://doi.org/10.1002/mds.29453"
+      ],
+      [
+        "Neurodegenerative Disease Management · vatiquinone randomize kontrollü çalışma",
+        "https://doi.org/10.2217/nmt-2018-0013"
+      ]
+    ],
+    "source_review": {
+      "checked_on": "2026-12-17",
+      "checked_label": "17 Aralık 2026"
+    },
+    "sections": [
+      [
+        "Ne oldu?",
+        "Thiago Gonçalves Guimarães ve çalışma arkadaşlarının sistematik derlemesi 16 Aralık 2026'da The Cerebellum dergisinde hakemli ve açık erişimli yayımlandı. São Paulo Üniversitesi Hospital das Clínicas Nöroloji Bölümü ile Universidade Federal do Ceará'dan ekip, genetik ataksilerde ataksiyle ilişkili tedavi sonuçlarını GRADE yöntemiyle sınıflandırdı. Bu metin ilgili makaledeki araştırmacı bulgularının özgün Türkçe özetidir. Kanıt düzeyi sistematik derlemedir; yeni katılımcı alınan bir klinik çalışma, düzenleyici işlem veya yeni tedavi ruhsatı değildir."
+      ],
+      [
+        "Derleme nasıl yapıldı?",
+        "Araştırmacılar PubMed, Embase ve Scopus'ta iki aşamalı tarama yaptı. İlk aşamada 776 kayıt arasından tam metni incelenen 168 yayınla 58 potansiyel olarak tedavi edilebilir genetik ataksi belirlendi. İkinci aşamada 3.073 kayıt tarandı; 353 tam metin değerlendirildi ve 166 yayın veri çıkarımına alındı. İlk arama Ağustos 2024'e kadardı; güncelleme Mayıs 2026'ya kadar sürdü. GRADE değerlendirmesi risk yanlılığı, tutarsızlık, dolaylılık, kesinlik eksikliği ve yayın yanlılığını dikkate aldı; yalnızca moleküler tanısı doğrulanmış gruplardaki ataksiyle ilişkili sonuçlara odaklandı."
+      ],
+      [
+        "Omaveloxolone için hangi kanıt değerlendirildi?",
+        "Derleme, MOXIe Part 2'de 103 kişinin randomize edildiğini; birincil etkililik analizinin 82 kişiyi kapsadığını aktardı. Kırk sekizinci haftada mFARS değişimi omaveloxolone grubunda -1,55, plasebo grubunda +0,85 puandı; düzeltilmiş gruplar arası fark -2,40 puan ve p değeri 0,014'tü. Yazarlar açık etiketli gecikmeli başlangıç uzatmasını ve doğal seyir verisiyle eşleştirilmiş üç yıllık analizi de bağlam olarak ele aldı. GRADE sonucu, ataksiyle ilişkili sonuç için orta kesinlikte kanıttır; uzun dönem karşılaştırmalar randomize değildir ve bu derece bireysel yanıtın büyüklüğünü garanti etmez."
+      ],
+      [
+        "Serebellar tDCS bulgusu ne kadar güçlü?",
+        "Anodal serebellar transkraniyal doğru akım uyarımı, 24 kişilik tek kör, randomize, yalancı uyarımlı çapraz çalışmada beş gün boyunca günde 20 dakika uygulandı. Aktif dönemde SARA ortalama değişimi -1,5 ± 1,3 puan, yalancı uyarım döneminde -0,2 ± 1,2 puandı. Derleme bu kısa dönem sonucu orta kesinlikte değerlendirdi; ancak yalnızca tek, küçük çalışma ve bir haftalık uygulama bulunuyor. Sonucun ne kadar sürdüğü, günlük işlevde anlamlı ve tekrarlanabilir yarar sağlayıp sağlamadığı ve daha geniş gruplarda güvenliliği belirsizdir. tDCS, omaveloxolone ile aynı müdahale değildir ve bu değerlendirme rutin kullanım ya da ruhsat anlamına gelmez."
+      ],
+      [
+        "Vatiquinone neden ayrı sınıflandırıldı?",
+        "Derleme, vatiquinone için 2018'de yayımlanan küçük randomize kontrollü çalışmadaki ataksi sonuçlarını düşük kesinlikte kanıt olarak sınıflandırdı. Bu değerlendirme omaveloxolone ve kısa süreli tDCS için verilen orta kesinlik derecesinden ayrıdır. Düşük kesinlik, olası etkinin yeni ve daha güçlü verilerle önemli ölçüde değişebileceğini ifade eder; vatiquinone için ruhsat, klinik etkililik doğrulaması veya PROVE-FA sonucu anlamına gelmez."
+      ],
+      [
+        "GRADE derecesi neyi söylüyor, neyi söylemiyor?",
+        "GRADE derecesi, derlemeye alınan belirli ataksi sonlanım noktalarına ilişkin kanıta duyulan güveni özetler. Orta kesinlik 'kesin tedavi bulundu' demek değildir; gerçek etki tahminden farklı olabilir. Yazarlar bu sınıflandırmanın düzenleyici onay, müdahalenin bütün klinik değeri veya hastalığın bütünüyle tedavi edilebilirliği hakkında hüküm vermediğini açıkça belirtiyor. Farklı sürelerde ölçülen omaveloxolone ve tDCS sonuçlarının aynı kategoriye girmesi, müdahalelerin eşdeğer olduğu anlamına gelmez."
+      ],
+      [
+        "Başlıca sınırlamalar",
+        "Derleme İngilizce yayınlarla sınırlıydı ve ataksi dışındaki kalp, görme, işitme ya da yaşam kalitesi sonuçlarını kapsamlı biçimde derecelendirmedi. Bir tek randomize çalışma da GRADE'de orta kesinliğe ulaşabildiği için çalışmalar arası tutarlılık her müdahalede sınanamadı. Omaveloxolone için birincil çalışma 48 haftalıktı; tDCS sonucu 24 kişi ve bir haftalık uygulamaya dayanıyordu. Derleme Mayıs 2026'ya kadar tarama yaptığı için daha sonra yayımlanan gerçek yaşam ve uzun dönem analizlerini bütün ayrıntılarıyla içermez."
+      ],
+      [
+        "Hastalar için ne anlama geliyor?",
+        "Derleme, FA'da en güçlü randomize ataksi kanıtının omaveloxolone ve çok kısa süreli serebellar tDCS çalışmalarından geldiğini gösteriyor; fakat iki yaklaşımın kanıt süresi, ruhsat durumu ve klinik kullanımı farklıdır. Omaveloxolone mevcut ruhsat koşulları ve hekim izlemiyle değerlendirilir. Küçük tDCS çalışması evde kendi kendine elektriksel uyarım uygulanmasını desteklemez. Vatiquinone için düşük kesinlik derecesi, devam eden araştırmaların sonucunu öngörmez. Tedavi veya araştırmaya katılım kararı bu derlemeye dayanarak tek başına değiştirilmemelidir."
+      ],
+      [
+        "Sıradaki adım",
+        "Serebellar tDCS için daha büyük, bağımsız ve uzun izlemli randomize çalışmalar; omaveloxolone için uzun dönem klinik işlev ve gerçek yaşam sonuçları; vatiquinone için ise yeni kontrollü veri gerekiyor. Araştırmacılar ayrıca genetik ataksilerde doğrulanmış ataksi ölçeklerinin ve müdahaleye özgü sonuçların daha düzenli raporlanmasını öneriyor."
+      ]
+    ],
+    "category": "publication"
+  },
+  {
     "id": "fxn-protomutasyon-koken-2026",
     "topic_label": "FXN genetiği · Hakemli popülasyon çalışması",
     "iso": "2026-12-15",
