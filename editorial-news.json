@@ -1,5 +1,59 @@
 [
   {
+    "id": "lx2006-sunrise-fa2-merkez-genisleme-2026",
+    "drug": "lx2006",
+    "topic_label": "LX2006 · SUNRISE-FA 2 merkez güncellemesi",
+    "iso": "2026-12-14",
+    "date": "14 Aralık 2026",
+    "title": "SUNRISE-FA 2 kaydı 22 merkeze genişledi; yalnızca iki merkez alımda",
+    "summary": "LX2006'nın FA kardiyomiyopatisindeki Faz II SUNRISE-FA 2 kaydı, 14 Aralık güncellemesinde dokuz ülkede 22 merkez listeliyor. FARA'nın merkez tablosunda yalnızca Tampa ve La Jolla merkezleri aktif alımda; diğer 20 merkez henüz katılımcı almıyor. Bu, çalışma altyapısı ve katılım bilgisi güncellemesidir; yeni güvenlilik veya etkililik sonucu değildir.",
+    "primary_source": [
+      "ClinicalTrials.gov · SUNRISE-FA 2 · NCT07721025 · 14 Aralık 2026 kayıt güncellemesi",
+      "https://clinicaltrials.gov/study/NCT07721025"
+    ],
+    "secondary_sources": [
+      [
+        "FARA · SUNRISE-FA 2 merkez ve alım durumu tablosu",
+        "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/"
+      ],
+      [
+        "Lexeo Therapeutics · SUNRISE-FA 2 çalışma sayfası",
+        "https://trials.lexeotx.com/clinical-trials/sunrise-fa2/"
+      ]
+    ],
+    "source_review": {
+      "checked_on": "2026-12-18",
+      "checked_label": "18 Aralık 2026"
+    },
+    "sections": [
+      [
+        "Ne oldu?",
+        "ClinicalTrials.gov'daki NCT07721025 kaydı 14 Aralık 2026'da güncellendi. Faz II SUNRISE-FA 2 çalışması artık ABD, Brezilya, Kanada, Çekya, Fransa, Almanya, İtalya, İspanya ve Birleşik Krallık'ta toplam 22 merkez listeliyor. FARA'nın 18 Aralık'ta kontrol edilen merkez tablosunda Tampa'daki University of South Florida ile La Jolla'daki University of California San Diego 'aktif, alım açık'; diğer 20 merkez 'henüz alım başlamadı' olarak gösteriliyor. Kanıt düzeyi klinik araştırma kayıt ve katılım güncellemesidir; yeni hasta sonucu, biyobelirteç değişimi veya klinik iyileşme verisi değildir."
+      ],
+      [
+        "Çalışmanın tasarımı değişti mi?",
+        "Kayıt, 26 katılımcılı açık etiketli, randomize ve olağan bakım karşılaştırmalı Faz II tasarımı koruyor. İlk kohort 16 yaş ve üzerindeki kişilerden oluşuyor; katılımcılar hemen LX2006 almak veya 26 hafta olağan bakım sonrası LX2006 almak üzere atanıyor. Altı ile 15 yaş arasındaki çocuk kohortunun açılması, ilk kohorttaki güvenlilik değerlendirmesine bağlı. Ana sonuç, 26. haftada kalp MR'ıyla ölçülen sol ventrikül kütle indeksindeki yüzde değişimdir; çalışma kalp ve nörolojik ölçümleri beş yıl boyunca izleyecek."
+      ],
+      [
+        "Merkezler hangi ülkelerde?",
+        "Kayıtta dokuz ABD, beş Brezilya, bir Kanada, bir Çekya, bir Fransa, bir Almanya, bir İtalya, bir İspanya ve iki Birleşik Krallık merkezi bulunuyor. ABD dışındaki merkezlerin tamamı FARA tablosunda henüz alım başlamadı olarak işaretli. Bir ülkenin kayıt listesine eklenmesi, o ülkedeki merkezin tarama yaptığı, kişinin katılmaya uygun olduğu veya seyahat desteğinin kesinleştiği anlamına gelmez. Merkez durumu ve iletişim bilgileri değişebileceği için başvuru öncesinde resmî kayıt ile çalışma ekibi birlikte doğrulanmalıdır."
+      ],
+      [
+        "Hastalar için ne anlama geliyor?",
+        "Merkez sayısının sekiz ABD kurumundan 22 uluslararası konuma genişlemesi, çalışmanın gelecekte daha fazla ülkede yürütülmesi için altyapının büyüdüğünü gösteriyor. Buna karşın 18 Aralık kontrolünde yalnızca iki merkez aktif alım bildiriyor. Bu güncelleme LX2006'nın güvenli, etkili veya ruhsatlı olduğunu göstermez; yalnızca nerelerde çalışma planlandığını ve hangi merkezlerin o gün itibarıyla alım durumunu açıklar. Türkiye kayıtlı ülkeler arasında değildir."
+      ],
+      [
+        "Bulguların sınırı",
+        "Klinik araştırma kayıtları sponsor tarafından güncellenir ve merkez durumları kısa sürede değişebilir. 'Recruiting' genel çalışma durumu, listedeki her merkezin alım yaptığı anlamına gelmez. Çocuk kohortu için kayıt yaşı altı olarak görünse de bu grubun açılması önceden belirlenmiş güvenlilik değerlendirmesine bağlıdır. Çalışmanın 26 kişilik planı nadir bir hastalık için önemli olmakla birlikte, henüz sonuç açıklanmadığından klinik yarar veya risk büyüklüğü hesaplanamaz."
+      ],
+      [
+        "Sıradaki adım",
+        "Takip edilmesi gereken doğrulanabilir gelişmeler, diğer merkezlerin 'aktif, alım açık' durumuna geçmesi, çocuk kohortunun güvenlilik değerlendirmesi sonrasında açılması ve Lexeo'nun 2027'nin ikinci yarısı için hedeflediği ana sonuç açıklamasıdır. Bu tarihler sponsorun planıdır; veri yayımlandığı, BLA başvurusu yapıldığı veya ruhsat verildiği anlamına gelmez."
+      ]
+    ],
+    "category": "clinical"
+  },
+  {
     "id": "genetik-ataksiler-grade-fa-2026",
     "drug": "skyclarys",
     "related_drugs": [

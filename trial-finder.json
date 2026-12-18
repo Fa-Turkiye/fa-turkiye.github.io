@@ -3,12 +3,13 @@
     "id": "NCT07721025",
     "phase": "Faz II",
     "status": "open",
-    "status_label": "Alım açık",
-    "age_min": 16,
+    "status_label": "Tampa ve La Jolla'da alım açık; 20 merkez henüz başlamadı",
+    "age_min": 6,
     "age_max": null,
-    "age_label": "İlk kohort 16+; 6–15 yaş kohortu güvenlilik değerlendirmesine bağlı",
+    "age_label": "İlk kohort 16+; 6–15 yaş kohortu önceki güvenlilik değerlendirmesine bağlı",
+    "country_note": "Kayıtta dokuz ülkede 22 merkez var. FARA, 18 Aralık 2026'da yalnızca Tampa ve La Jolla merkezlerini aktif alımda; diğer 20 merkezi henüz alım başlamadı olarak gösteriyor. Ülkenin listelenmesi o ülkede alımın açık olduğu veya kişinin katılabileceği anlamına gelmez.",
     "status_source": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
-    "checked_on": "2026-11-24"
+    "checked_on": "2026-12-18"
   },
   {
     "id": "NCT05445323",

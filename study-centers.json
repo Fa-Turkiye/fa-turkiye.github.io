@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-14",
+  "checked_on": "2026-12-18",
   "programs": {
     "lx2006": "LX2006",
     "sgt212": "SGT-212",
@@ -39,6 +39,7 @@
           "city": "Little Rock",
           "country": "US",
           "sourceUrl": "https://trials.lexeotx.com/clinical-trials/sunrise-fa2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026).",
           "center": "merkez-us-little-rock-arkansas-arkansas-children-s-hospital"
         },
         {
@@ -46,6 +47,7 @@
           "city": "Boston",
           "country": "US",
           "sourceUrl": "https://trials.lexeotx.com/clinical-trials/sunrise-fa2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026).",
           "center": "merkez-us-boston-massachusetts-boston-children-s-hospital"
         },
         {
@@ -53,6 +55,7 @@
           "city": "Cincinnati",
           "country": "US",
           "sourceUrl": "https://trials.lexeotx.com/clinical-trials/sunrise-fa2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026).",
           "center": "merkez-us-cincinnati-ohio-cincinnati-children-s-hospital-medical-center"
         },
         {
@@ -60,6 +63,7 @@
           "city": "Indianapolis",
           "country": "US",
           "sourceUrl": "https://trials.lexeotx.com/clinical-trials/sunrise-fa2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026).",
           "center": "merkez-us-indianapolis-indiana-indiana-university-riley-hospital-for-children"
         },
         {
@@ -67,6 +71,7 @@
           "city": "Rochester",
           "country": "US",
           "sourceUrl": "https://trials.lexeotx.com/clinical-trials/sunrise-fa2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026).",
           "center": "merkez-us-rochester-minnesota-mayo-clinic-friedreich-s-ataxia-clinic"
         },
         {
@@ -74,6 +79,7 @@
           "city": "La Jolla",
           "country": "US",
           "sourceUrl": "https://trials.lexeotx.com/clinical-trials/sunrise-fa2/",
+          "note": "Aktif, alım açık (FARA; 18 Aralık 2026).",
           "center": "merkez-us-la-jolla-california-university-of-california-san-diego-la-jolla"
         },
         {
@@ -81,6 +87,7 @@
           "city": "Tampa",
           "country": "US",
           "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Aktif, alım açık (FARA; 18 Aralık 2026).",
           "center": "merkez-us-tampa-florida-usf-health-ataxia-research-center"
         },
         {
@@ -88,10 +95,110 @@
           "city": "St. Louis",
           "country": "US",
           "sourceUrl": "https://trials.lexeotx.com/clinical-trials/sunrise-fa2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026).",
           "center": "merkez-us-st-louis-missouri-washington-university-school-of-medicine"
+        },
+        {
+          "name": "Ataxia Center and HD Center of Excellence (UCLA)",
+          "city": "Los Angeles",
+          "country": "US",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026).",
+          "center": "merkez-us-los-angeles-california-ucla-health-ataxia-center-ve-neurogenetics-clinic"
+        },
+        {
+          "name": "Hospital Universitário Walter Cantídio – Universidade Federal do Ceará",
+          "city": "Fortaleza",
+          "country": "BR",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026)."
+        },
+        {
+          "name": "Instituto D’Or de Pesquisa e Ensino – Hospital São Rafael",
+          "city": "Salvador",
+          "country": "BR",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026)."
+        },
+        {
+          "name": "Hospital das Clínicas da Universidade Federal de Minas Gerais (UFMG)",
+          "city": "Belo Horizonte",
+          "country": "BR",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026)."
+        },
+        {
+          "name": "Campinas State University (UNICAMP)",
+          "city": "Campinas",
+          "country": "BR",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026)."
+        },
+        {
+          "name": "Hospital das Clínicas da Faculdade de Medicina de Ribeirão Preto",
+          "city": "Ribeirão Preto",
+          "country": "BR",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026)."
+        },
+        {
+          "name": "Centre hospitalier de l’Université de Montréal (CHUM)",
+          "city": "Montréal",
+          "country": "CA",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026)."
+        },
+        {
+          "name": "Motol University Hospital and the Second Faculty of Medicine",
+          "city": "Prag",
+          "country": "CZ",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026)."
+        },
+        {
+          "name": "Institut de Cardiologie, Hôpital Pitié-Salpêtrière",
+          "city": "Paris",
+          "country": "FR",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026)."
+        },
+        {
+          "name": "University Hospital Tübingen, Department of Neurology",
+          "city": "Tübingen",
+          "country": "DE",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026)."
+        },
+        {
+          "name": "Federico II University",
+          "city": "Napoli",
+          "country": "IT",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026)."
+        },
+        {
+          "name": "Hospital Universitario Puerta de Hierro Majadahonda",
+          "city": "Madrid",
+          "country": "ES",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026)."
+        },
+        {
+          "name": "St. Bartholomew’s Hospital",
+          "city": "Londra",
+          "country": "GB",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026)."
+        },
+        {
+          "name": "Imperial College Healthcare NHS Trust",
+          "city": "Londra",
+          "country": "GB",
+          "sourceUrl": "https://www.curefa.org/clinical-studies/study-of-lx2006-gene-therapy-in-friedreich-ataxia-cardiomyopathy-sunrise-fa-2/",
+          "note": "Henüz alım başlamadı (FARA; 18 Aralık 2026)."
         }
       ],
-      "note": "Lexeo’nun adıyla yayımladığı sekiz ABD kurumu. Güncel tarama durumunu çalışma ekibinden öğrenebilirsiniz."
+      "note": "14 Aralık kayıt güncellemesinde dokuz ülkede 22 merkez listeleniyor. FARA'nın 18 Aralık 2026 tablosunda yalnızca Tampa ve La Jolla aktif alımda; diğer 20 merkez henüz alım başlatmadı. Ülke veya merkez listesi katılım uygunluğu anlamına gelmez."
     },
     {
       "id": "NCT05445323",
