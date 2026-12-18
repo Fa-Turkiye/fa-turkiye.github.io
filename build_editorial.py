@@ -124,6 +124,11 @@ for key, item in profiles.items():
             if len(re.findall(pattern, existing, flags=re.S)) != 1:
                 raise ValueError(f'{filename}: gelişme çizelgesi bulunamadı')
             existing = re.sub(pattern, lambda _: treatment_updates(key), existing, count=1, flags=re.S)
+            if key == 'lx2006':
+                centers_pattern = r'<section id="arastirma-merkezleri" class="article-section study-centers".*?</section>'
+                if len(re.findall(centers_pattern, existing, flags=re.S)) != 1:
+                    raise ValueError('ilac-lx2006.html: araştırma merkezleri bölümü bulunamadı')
+                existing = re.sub(centers_pattern, lambda _: study_centers.dossier(key), existing, count=1, flags=re.S)
             if key == 'vatiquinone':
                 old_review = '<time datetime="2026-11-01">1 Kasım 2026</time>'
                 existing = existing.replace(old_review, '<time datetime="2026-12-02">2 Aralık 2026</time>', 1)
