@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1730"><title>FA Türkiye · Bilgiyle, birlikte.</title><meta name="description" content="Friedreich ataksisini anlamak, tedavi ve araştırma bilgilerine kaynaklarıyla ulaşmak için Türkçe bilgi merkezi."><link rel="canonical" href="https://fa-turkiye.github.io/"><link rel="icon" href="fa-turkiye-logo.png" type="image/png"><link rel="stylesheet" href="style.css?v=palette-2"><link rel="stylesheet" href="portal.css?v=home-6"><script src="script.js?v=palette-2" defer></script>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1730"><title>FA Türkiye · Bilgiyle, birlikte.</title><meta name="description" content="Friedreich ataksisini anlamak, tedavi ve araştırma bilgilerine kaynaklarıyla ulaşmak için Türkçe bilgi merkezi."><link rel="canonical" href="https://fa-turkiye.github.io/"><link rel="icon" href="fa-turkiye-logo.png" type="image/png"><link rel="stylesheet" href="style.css?v=editorial-1"><link rel="stylesheet" href="portal.css?v=home-6"><script src="script.js?v=palette-2" defer></script>
 <style>
 .motion-spotlight { position:relative; isolation:isolate; }
 .motion-spotlight::before {
@@ -12,24 +12,26 @@
 body.modern-home { --spot-color:#32baac29; }
 .modern-home .research-hero {
  position:relative; isolation:isolate; overflow:hidden;
- padding:clamp(24px,5vw,68px); border-radius:clamp(16px,3vw,32px);
- background:radial-gradient(ellipse at 78% 40%,#1b4352 0%,transparent 59%),#0b1730;
+ padding:clamp(24px,5vw,68px); border-radius:8px;
+ background:var(--paper);
 }
-.research-hero::before {content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
- background:linear-gradient(90deg,#a1dbd110 1px,transparent 1px),linear-gradient(#a1dbd110 1px,transparent 1px);
- background-size:34px 34px;mask-image:linear-gradient(90deg,transparent 35%,black);}
-.research-hero h1 { max-width:18ch; font-size:clamp(2rem,5.9vw,4.5rem); line-height:.99; letter-spacing:-.056em; }
+.research-hero::before { content:none; }
+.research-hero h1 { max-width:18ch; font-size:clamp(2rem,5.9vw,4.5rem); line-height:.99; letter-spacing:-.03em; }
 .research-hero :is(.hero-lead,.site-search-form) { max-width:48ch; }
 .hero-destinations a { background:#183147; }
 .helix-art { min-width:0; }
 .home-dispatch .section-intro { border-block-start:1px solid var(--control-line); border-block-end:1px solid var(--line); margin-bottom:16px; padding-block:10px; }
-.home-feature-card { background:linear-gradient(145deg,#f3e3ea,#F6F8FA 65%); border-inline-start-width:4px; }
+.home-feature-card { background:var(--card); border:1px solid var(--control-line); }
 .home-feature-card .home-feature-label { display:inline-block; padding-block-end:4px; border-block-end:1px solid var(--baby-pink); }
-.home-dispatch .news-grid { background:var(--card); padding-inline:16px; border-radius:12px; }
+.home-dispatch .news-grid { background:transparent; padding-inline:0; border-radius:0; }
 .home-dispatch .news-card:first-child { border-block-start:0; }
 .portal-discover .pathway { padding-block:18px; }
 .community-band { border-block-start:3px solid #087a6b; }
 @media(max-width:760px) { .modern-home .research-hero { gap:18px; } .helix-art { max-width:220px; } }
+.modern-home .research-hero .helix-art { background:none; }
+.motion-spotlight::before { display:none; }
+.home-feature-card h3::after { display:none; }
+.home-feature-card h3 { padding-block-end:0; }
 </style></head><body class="modern-home"><a class="skip-link" href="#main-content">İçeriğe geç</a><header><div class="wrap headrow"><a class="brand" href="index.html" aria-current="page" aria-label="FA Türkiye ana sayfa"><img class="brand-symbol" src="fa-turkiye-logo.png" width="48" height="48" alt="FA Türkiye logosu"><span>FA Türkiye<small>Bilgiyle, birlikte.</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menü <span aria-hidden="true">☰</span></button></div><div class="navrail"><nav class="wrap nav" id="site-navigation" aria-label="Ana menü"><a href="index.html" aria-current="page">Ana sayfa</a><a href="fa-hakkinda.html">FA’yı tanı</a><a href="tedaviler.html">Tedaviler</a><a href="ilaclar.html">İlaç kütüphanesi</a><details class="nav-group"><summary>Araştırmalar</summary><div class="nav-dropdown"><a href="klinik-arastirmalar.html">Klinik araştırmalar</a><a href="katilim-rehberi.html">Katılım rehberi</a><a href="arastirma-takvimi.html">Araştırma takvimi</a><a href="avrupa-merkezleri.html">Avrupa merkezleri</a></div></details><a href="merkezler.html">FA Merkezleri</a><a href="topluluk.html">Topluluk</a><a href="kaynaklar.html">Kaynaklar</a><a href="haberler.html">Haberler</a></nav></div></header><main class="wrap" id="main-content" tabindex="-1"><section class="research-hero" aria-labelledby="home-title">
   <div class="hero-copy">
     <h1 id="home-title">Friedreich ataksisi bilgi merkezi</h1>
