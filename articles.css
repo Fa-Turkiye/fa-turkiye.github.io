@@ -381,3 +381,9 @@
 .news-archive .dossier-card[data-news-category="clinical"] { border-inline-start-color: var(--aqua-jade); }
 .news-archive .dossier-card[data-news-category="regulatory"] { border-inline-start-color: var(--pink-ink); }
 .news-archive .dossier-card[data-news-category="regulatory"] > .badge:first-child { color: var(--pink-ink); }
+
+/* Publication-style reading and archive surfaces. */
+.news-archive .dossier-card[data-news-category] { background: transparent; border-inline-start: 0; padding-inline: 0; margin-block: 0; border-block-start: 1px solid var(--control-line); }
+.article-toc,.article-related,.milestone-panel,.reader-impact { border: 1px solid var(--control-line); border-radius: 6px; box-shadow: none; }
+.article-heading h1,.editorial-intro h1 { letter-spacing: -.025em; }
+.article-section { padding-block: 28px; }
