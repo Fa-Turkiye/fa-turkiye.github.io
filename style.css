@@ -727,3 +727,11 @@ main :is(.trial-filters,.directory-filters) {
   .nav { gap: 0; }
   .nav > a, .nav summary { padding-inline: 8px; }
 }
+
+/* Editorial refinement: quiet surfaces, readable hierarchy, existing identity. */
+body:not(.contrast) { --paper: #D5DDE5; }
+header { box-shadow: none; }
+main :is(.card,.panel,.trial-card,.center-record,.directory-filters,.trial-filters) { border-radius: 6px; box-shadow: none; }
+main :is(.note,.notice,.callout) { border: 1px solid var(--control-line); border-radius: 6px; }
+main :is(.sectionhead,.editorial-intro,.directory-intro) > h1 { letter-spacing: -.025em; }
+main :is(.section-intro,.sectionhead) { row-gap: 12px; }
