@@ -39,13 +39,14 @@
   {
     "id": "NCT07934303",
     "phase": "Faz I",
-    "status": "planned",
-    "status_label": "Henüz alım başlamadı",
+    "status": "open",
+    "status_label": "Tampa merkezinde alım açık; diğer üç merkez henüz başlamadı",
     "age_min": 8,
     "age_max": 40,
     "age_label": "8–40 yaş",
+    "country_note": "FARA, 21 Aralık 2026'da Tampa'daki University of South Florida merkezini aktif alımda; Gainesville, Iowa City ve Philadelphia merkezlerini henüz alım başlamadı olarak gösteriyor. Çalışma ABD'de ikamet ölçütü yayımlıyor. Ülkenin listelenmesi veya bir merkezin açık olması kişisel uygunluk ve kabul garantisi değildir.",
     "status_source": "https://www.curefa.org/clinical-studies/study-of-nbib-223-gene-therapy-in-friedreichs-ataxia-facet/",
-    "checked_on": "2026-11-24"
+    "checked_on": "2026-12-21"
   },
   {
     "id": "NCT07180355",

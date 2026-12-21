@@ -276,32 +276,28 @@
       "sourceLabel": "ClinicalTrials.gov",
       "locations": [
         {
-          "name": "Neurocrine Clinical Site",
-          "city": "Los Angeles, California",
-          "country": "US"
-        },
-        {
-          "name": "Neurocrine Clinical Site",
+          "name": "University of Florida",
           "city": "Gainesville, Florida",
           "country": "US"
         },
         {
-          "name": "Neurocrine Clinical Site",
+          "name": "University of South Florida",
           "city": "Tampa, Florida",
-          "country": "US"
+          "country": "US",
+          "note": "FARA 21 Aralık 2026 kontrolünde aktif alımda gösteriyor."
         },
         {
-          "name": "Neurocrine Clinical Site",
+          "name": "University of Iowa",
           "city": "Iowa City, Iowa",
           "country": "US"
         },
         {
-          "name": "Neurocrine Clinical Site",
+          "name": "CHOP/UPenn",
           "city": "Philadelphia, Pennsylvania",
           "country": "US"
         }
       ],
-      "note": "Kayıt 8–40 yaşta tahmini 24 katılımcı planlıyor ve henüz katılımcı almıyor. Kurum adları resmî kayıtta açıklanmadığı için şehirlerden kurum tahmini yapılmadı."
+      "note": "Kayıt 8–40 yaşta tahmini 24 katılımcı planlıyor. FARA'nın 21 Aralık 2026 merkez tablosunda Tampa aktif alımda; Gainesville, Iowa City ve Philadelphia henüz alım başlamadı durumunda."
     },
     {
       "id": "NCT07180355",

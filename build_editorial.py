@@ -110,7 +110,7 @@ for key, item in profiles.items():
         quick = '''<section class="article-section" id="kisa-ozet" aria-labelledby="kisa-ozet-baslik">
 <h2 id="kisa-ozet-baslik">Kısaca</h2><ul>
 <li><strong>Neyi hedefliyor?</strong> Beyin ve kalp gibi dokulara işlevsel bir FXN gen kopyası ulaştırmayı hedefler.</li>
-<li><strong>Hangi aşamada?</strong> FACET Faz I kaydı yayımlandı; çalışma henüz katılımcı almıyor.</li>
+<li><strong>Hangi aşamada?</strong> FACET Faz I/II çalışması başlatıldı; FARA 21 Aralık 2026'da Tampa merkezini aktif alımda gösteriyor.</li>
 <li><strong>Bugüne kadar ne biliyoruz?</strong> Protokol 24 kişilik planı açıklıyor; insanlarda güvenlilik veya etkinlik sonucu henüz yayımlanmadı.</li>
 </ul><p><a href="#kaynaklar">Kaynakları incele ↓</a></p></section>'''
     review = item.get('source_review', {})
@@ -128,6 +128,24 @@ for key, item in profiles.items():
                 centers_pattern = r'<section id="arastirma-merkezleri" class="article-section study-centers".*?</section>'
                 if len(re.findall(centers_pattern, existing, flags=re.S)) != 1:
                     raise ValueError('ilac-lx2006.html: araştırma merkezleri bölümü bulunamadı')
+                existing = re.sub(centers_pattern, lambda _: study_centers.dossier(key), existing, count=1, flags=re.S)
+            if key == 'nbib223':
+                badge_pattern = r'(<div class="article-heading"><span class="badge">).*?(</span><h1>)'
+                existing = re.sub(badge_pattern, lambda match: match.group(1) + esc(item['status']) + match.group(2), existing, count=1, flags=re.S)
+                review_pattern = r'(Son kaynak kontrolü: <time datetime=").*?(</time>)'
+                existing = re.sub(review_pattern, lambda match: match.group(1) + esc(review.get('checked_on', '')) + '">' + esc(review.get('checked_label', '')) + match.group(2), existing, count=1, flags=re.S)
+                quick_pattern = r'<section class="article-section" id="kisa-ozet".*?</section>'
+                if len(re.findall(quick_pattern, existing, flags=re.S)) != 1:
+                    raise ValueError('ilac-nbib223.html: kısa özet bölümü bulunamadı')
+                existing = re.sub(quick_pattern, lambda _: quick, existing, count=1, flags=re.S)
+                for index, (_, paragraph) in enumerate(item['sections'][:6], 1):
+                    section_pattern = rf'(<section id="bolum-{index}" class="article-section"><h2>.*?</h2><p>).*?(</p></section>)'
+                    if len(re.findall(section_pattern, existing, flags=re.S)) != 1:
+                        raise ValueError(f'ilac-nbib223.html: bolum-{index} bulunamadı')
+                    existing = re.sub(section_pattern, lambda match, text=paragraph: match.group(1) + esc(text) + match.group(2), existing, count=1, flags=re.S)
+                centers_pattern = r'<section id="arastirma-merkezleri" class="article-section study-centers".*?</section>'
+                if len(re.findall(centers_pattern, existing, flags=re.S)) != 1:
+                    raise ValueError('ilac-nbib223.html: araştırma merkezleri bölümü bulunamadı')
                 existing = re.sub(centers_pattern, lambda _: study_centers.dossier(key), existing, count=1, flags=re.S)
             if key == 'vatiquinone':
                 old_review = '<time datetime="2026-11-01">1 Kasım 2026</time>'
@@ -161,7 +179,7 @@ card_details = {
     'sgt212': ('gene', 'Faz 1b · FALCON'),
     'gv101': ('other', 'Faz IIa'),
     'ppl001': ('gene', 'Klinik öncesi'),
-    'nbib223': ('gene', 'Faz I · FACET kayıtlı; alım açık değil'),
+    'nbib223': ('gene', 'Faz I/II · FACET; Tampa’da alım açık'),
     'brave': ('other', 'Faz III · BRAVE'),
     'jive': ('frataxin', 'Faz II · Açık etiketli takip'),
     'ati105': ('other', 'Faz I · Sağlıklı gönüllüler'),
