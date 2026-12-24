@@ -1,5 +1,42 @@
 [
   {
+    "id": "fa-hucreleri-syngr-fxn-2026",
+    "topic_label": "FXN gen ifadesi · Hücre araştırması",
+    "iso": "2026-12-22",
+    "date": "22 Aralık 2026",
+    "category": "preclinical",
+    "title": "FA hücre modellerinde bir araştırma molekülü FXN gen ifadesini artırdı",
+    "summary": "St. Jude ve Dana-Farber araştırmacıları, Friedreich ataksisinden türetilen hücrelerde FXN geninden üretilen haberci RNA’nın arttığını bildirdi. Bu laboratuvar bulgusu, hastalarda klinik iyileşme veya güvenlilik kanıtı değil.",
+    "primary_source": [
+      "Nature Communications · Danda ve ark. · hakemli makale",
+      "https://www.nature.com/articles/s41467-026-81224-x"
+    ],
+    "secondary_sources": [
+      [
+        "St. Jude Children’s Research Hospital · kurum duyurusu · 22 Aralık 2026",
+        "https://www.stjude.org/media-resources/news-releases/2026-medicine-science-news/rewired-proteins-use-their-multiple-functions-to-help-friedreichs-ataxia.html"
+      ]
+    ],
+    "source_review": {
+      "checked_on": "2026-12-24",
+      "checked_label": "24 Aralık 2026"
+    },
+    "sections": [
+      [
+        "Ne oldu?",
+        "Bu haber, Adithi Danda ve çalışma arkadaşlarının 22 Aralık 2026’da Nature Communications’ta yayımlanan makalesinin Türkçe özetidir. Ekip, frataxin proteinini kodlayan FXN geninin hücrelerde daha fazla okunmasını sağlayabilecek bir araştırma yaklaşımını inceledi. Kanıt düzeyi: klinik öncesi hücre çalışması. Klinik fazı veya hasta katılımcısı yok."
+      ],
+      [
+        "Hücrelerde ne gözlendi?",
+        "Başlıca deneyler, Friedreich ataksisi olan kişilerden elde edilmiş iki hücre hattında (bir lenfoblastoid hücre hattı ve bir fibroblast hattı) yürütüldü. Araştırma molekülü, gen düzenlenmesinde görev alan CBP ve EP300 proteinlerini FXN bölgesine çekti. Bu proteinlerin enzim işlevi baskılandığında FXN ifadesindeki artış tamamen kaybolmadı. İki farklı yaklaşım birlikte denendiğinde FXN haberci RNA düzeyi, tek başlarına kullanıldıklarından daha fazla arttı. St. Jude Kimyasal Biyoloji ve Tedaviler Bölümü Başkanı ve makalenin sorumlu yazarlarından Aseem Ansari, kurum duyurusunda proteinlerin başka düzenleyicileri bir araya getirme işlevinin de bu yanıta katkı verdiğini vurguladı."
+      ],
+      [
+        "Bu bulgu hastalar için ne anlama geliyor?",
+        "Hücrede FXN haberci RNA’sının artması moleküler bir ölçümdür. Bunun hastalarda yeterli ve kalıcı frataxin artışına, yürüme ya da kalp işlevinde iyileşmeye veya hastalık ilerlemesinin yavaşlamasına dönüşüp dönüşmeyeceği bilinmiyor. Sınırlı sayıdaki hücre modelinde elde edilen bu bulgular, gelecekte araştırılabilecek bir mekanizma gösteriyor; yeni bir tedavi seçeneği ya da katılıma açık klinik çalışma duyurmuyor."
+      ]
+    ]
+  },
+  {
     "id": "nbib223-facet-basladi-2026",
     "drug": "nbib223",
     "topic_label": "NBIB-223 · FACET ilk insan çalışması",
