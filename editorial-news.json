@@ -1,5 +1,46 @@
 [
   {
+    "id": "fa-kalp-hucresi-mm11-2026",
+    "topic_label": "FA kardiyomiyopatisi · Kalp hücresi modeli",
+    "iso": "2026-12-22",
+    "date": "22 Aralık 2026",
+    "category": "preclinical",
+    "title": "FA’da kalp hücrelerinin enerji üretimindeki bozukluk olgunlaştırılmış modelde daha belirgin görüldü",
+    "summary": "Circulation’ın 22 Aralık sayısına giren çalışma, metabolik olarak olgunlaştırılan FA kaynaklı kalp kası hücrelerinde bazı enerji üretimi kusurlarını daha görünür kıldı. Makale ilk kez 10 Kasım’da çevrimiçi yayımlandı. Bu bir tedavi denemesi değil.",
+    "primary_source": [
+      "Circulation · Tu ve ark. · hakemli makale (PubMed Central tam metin)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13758950/"
+    ],
+    "secondary_sources": [
+      [
+        "PubMed · yayın kaydı · PMID 43006183",
+        "https://pubmed.ncbi.nlm.nih.gov/43006183/"
+      ],
+      [
+        "UT Southwestern · Napierala Laboratuvarı · yayın listesi",
+        "https://labs.utsouthwestern.edu/napierala-lab/publications"
+      ]
+    ],
+    "source_review": {
+      "checked_on": "2026-12-25",
+      "checked_label": "25 Aralık 2026"
+    },
+    "sections": [
+      [
+        "Ne oldu?",
+        "Bu haber, Chengyi Tu ve çalışma arkadaşlarının hakemli makalesindeki FA bulgularının Türkçe özetidir. Makale 10 Kasım 2026’da ilk kez çevrimiçi yayımlandı ve Circulation’ın 22 Aralık 2026 sayısında yer aldı. Araştırmacılar, laboratuvarda üretilen kalp kası hücrelerinin enerji kullanımını yetişkin hücrelerinkine daha çok benzetmek için MM11 adlı bir kültür ortamı kullandı. Kanıt düzeyi: klinik öncesi hücre araştırması; klinik fazı yok."
+      ],
+      [
+        "Hangi hücreler karşılaştırıldı, ne görüldü?",
+        "FA bölümünde, iki FA’lı vericiden ve sağlıklı vericilerden elde edilen kök hücrelerden kalp kası hücreleri üretildi. Olgunlaşma sonrasında sağlıklı vericilerden türetilen hücrelerin yağ asitlerinden enerji üretme kapasitesi artarken FA hücrelerinde benzer bir artış görülmedi. Olgunlaştırılmış FA hücrelerinde hücresel stresle ilgili bazı işaretler de daha belirginleşti. Ekip, ek bir deneyde bir FA hücre hattını aynı genetik kökenden gelen, laboratuvarda düzeltilmiş eş hattıyla karşılaştırdı."
+      ],
+      [
+        "Bu sonuç hastalar için ne anlama geliyor?",
+        "Model, FA’ya bağlı kalp kası hastalığında enerji üretimiyle ilgili sorunları laboratuvarda incelemek için bir araç sunuyor. Ancak az sayıda vericiden elde edilen hücreler, bir insan kalbinin tamamını temsil etmez. MM11 hastalara verilmedi; hastalarda güvenlilik, kalp işlevi veya belirtilerde iyileşme ölçülmedi. Bulgular mevcut tedavi veya takip kararlarını değiştirmez."
+      ]
+    ]
+  },
+  {
     "id": "fa-hucreleri-syngr-fxn-2026",
     "topic_label": "FXN gen ifadesi · Hücre araştırması",
     "iso": "2026-12-22",
