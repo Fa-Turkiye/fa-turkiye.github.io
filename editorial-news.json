@@ -1,5 +1,40 @@
 [
   {
+    "id": "profa-2-gozlemsel-arastirma-2026",
+    "topic_label": "PROFA 2.0 · Yaşam kalitesi ve bakım",
+    "iso": "2026-10-26",
+    "date": "26 Ekim 2026",
+    "category": "clinical",
+    "title": "PROFA 2.0, Friedreich ataksisinin günlük yaşama etkisini izliyor",
+    "summary": "Alman araştırma siciline 26 Ekim’de eklenen gözlemsel çalışmada 12 yaş ve üzeri 210 FA’lı kişinin izlenmesi hedefleniyor. 26 Aralık kontrolünde sicilde genel alım sürüyor; Aachen merkezi de alımın açık olduğunu belirtiyor. Bu bir ilaç denemesi değil.",
+    "primary_source": [
+      "Alman Klinik Araştırmalar Sicili (DRKS) · DRKS00041247",
+      "https://drks.de/search/en/trial/DRKS00041247"
+    ],
+    "secondary_sources": [
+      ["Uniklinik RWTH Aachen · merkez ve alım bilgisi", "https://www.ukaachen.de/en/kliniken-institute/klinik-fuer-neurologie/forschung-1/klinische-studien/friedreich-ataxie-spinocerebellaere-ataxien/"],
+      ["DZNE · PROFA proje sayfası", "https://www.dzne.de/forschung/studien/klinische-studien/profa/"]
+    ],
+    "source_review": {
+      "checked_on": "2026-12-26",
+      "checked_label": "26 Aralık 2026"
+    },
+    "sections": [
+      [
+        "Ne oldu?",
+        "PROFA 2.0, 26 Ekim 2026’da Alman Klinik Araştırmalar Sicili’ne (DRKS) kaydedildi. Sicilde çalışmanın başlangıcı 15 Aralık 2024 olarak bildiriliyor; Ekim tarihi yeni bir çalışma başlangıcı değil, kamuya açık kayıt tarihi. Kanıt düzeyi: ileriye dönük, müdahalesiz gözlemsel çalışma. İlaç fazı yok ve doğrulanan kaynaklar PROFA 2.0 için bir sonuç açıklamıyor."
+      ],
+      [
+        "Ne ölçülecek?",
+        "Araştırma, 210 kişiye ulaşmayı hedefliyor. Merkezdeki ilk görüşmenin ardından katılımcılar 18 ay boyunca mobil uygulama üzerinden yaşam kalitesi, ruhsal iyilik hâli, konuşma, hareket ve bakım gereksinimleriyle ilgili veriler paylaşacak. Araştırmacılar omaveloxolone kullanan katılımcıları ayrıca incelemeyi planlıyor; çalışma kapsamında ilaç verilmiyor veya katılımcılar rastgele tedavi gruplarına ayrılmıyor. Gruplar arasında bulunabilecek farklar tek başına ilacın etkisini kanıtlamaz."
+      ],
+      [
+        "Kimler katılımı araştırabilir?",
+        "Kayıt 12 yaş ve üzerini, genetik olarak doğrulanmış FA tanısını, SARA puanının en fazla 30 olmasını ve uygun bir dijital cihazı kullanabilmeyi ölçüt olarak listeliyor. Almanya, Avusturya ve Fransa’da merkezler kayıtlı. 26 Aralık kontrolünde Aachen’in resmî sayfası kendi merkezinde alımı açık gösteriyordu; diğer merkezlerin ayrı ayrı alım durumu teyit edilmedi. Türkiye’de merkez listelenmiyor. Türkiye’den başvurunun uygunluğu, ilk görüşme ve diğer koşullar ilgili merkezden doğrulanmalı."
+      ]
+    ]
+  },
+  {
     "id": "fa-kalp-hucresi-mm11-2026",
     "topic_label": "FA kardiyomiyopatisi · Kalp hücresi modeli",
     "iso": "2026-12-22",

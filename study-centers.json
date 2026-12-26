@@ -11,12 +11,28 @@
     "nomlabofusp": "Nomlabofusp",
     "jive": "Nomlabofusp JIVE",
     "brave": "BRAVE omaveloxolone omaveloksolon",
-    "ati105": "ATI-105"
+    "ati105": "ATI-105",
+    "profa2": "PROFA 2.0"
   },
   "countries": {
     "SA": "Suudi Arabistan"
   },
   "trials": [
+    {
+      "id": "DRKS00041247",
+      "program": "profa2",
+      "title": "PROFA 2.0 – Yaşam kalitesi ve bakım gereksinimi izlemi",
+      "url": "https://drks.de/search/en/trial/DRKS00041247",
+      "sourceLabel": "Alman Klinik Araştırmalar Sicili (DRKS)",
+      "locations": [
+        {"name": "Uniklinik RWTH Aachen", "city": "Aachen", "country": "DE"},
+        {"name": "DZNE Bonn", "city": "Bonn", "country": "DE"},
+        {"name": "Friedrich-Baur-Institut", "city": "Münih", "country": "DE"},
+        {"name": "Universitätsklinikum Tübingen", "city": "Tübingen", "country": "DE"},
+        {"name": "Medizinische Universität Innsbruck", "city": "Innsbruck", "country": "AT"},
+        {"name": "Paris Brain Institute", "city": "Paris", "country": "FR"}
+      ]
+    },
     {
       "id": "NCT07721025",
       "program": "lx2006",

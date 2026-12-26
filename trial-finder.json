@@ -1,5 +1,18 @@
 [
   {
+    "id": "DRKS00041247",
+    "phase": "Gözlemsel · faz yok",
+    "dossier": null,
+    "status": "open",
+    "status_label": "Genel alım sürüyor; Aachen merkezi açık",
+    "age_min": 12,
+    "age_max": null,
+    "age_label": "12 yaş ve üzeri; genetik FA tanısı, SARA ≤30 ve uygun dijital cihazı kullanabilme ölçütleri var",
+    "country_note": "DRKS, Almanya, Avusturya ve Fransa’da merkez listeliyor. 26 Aralık 2026 kontrolünde Aachen’in resmî sayfası alımı açık gösterdi. Diğer merkezlerin durumu ve Türkiye’den başvuru uygunluğu ayrı doğrulanmalı; Türkiye’de kayıtlı merkez yok.",
+    "status_source": "https://www.ukaachen.de/en/kliniken-institute/klinik-fuer-neurologie/forschung-1/klinische-studien/friedreich-ataxie-spinocerebellaere-ataxien/",
+    "checked_on": "2026-12-26"
+  },
+  {
     "id": "NCT07721025",
     "phase": "Faz II",
     "status": "open",
