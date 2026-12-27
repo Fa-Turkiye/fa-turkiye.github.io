@@ -1,5 +1,47 @@
 [
   {
+    "id": "skyclarys-fransa-erken-erisim-2026",
+    "drug": "skyclarys",
+    "topic_label": "Skyclarys · Fransa’da erken erişim",
+    "iso": "2026-12-20",
+    "date": "20 Aralık 2026",
+    "category": "assessment",
+    "title": "Biogen, Fransa’da Skyclarys için erken erişimi yenileme başvurusu yapmayacak",
+    "summary": "Fransız Friedreich Ataksisi Derneği, Biogen France’ın 14 Aralık tarihli mektubunu 20 Aralık’ta yayımladı. Şirket, geçici erken erişimin 5 Şubat 2027’de sona ereceğini bildirdi. Bu açıklama AB ruhsatını değiştirmiyor; Fransa’da kalıcı geri ödeme anlaşması doğrulanmadı.",
+    "primary_source": [
+      "Biogen France · Fransız Friedreich Ataksisi Derneği’ne 14 Aralık 2026 tarihli mektup",
+      "https://www.afaf.asso.fr/wp-content/uploads/2026/12/2026-Dec-14-Biogen-Courrier-AFAF_Vasiliou.docx.pdf"
+    ],
+    "secondary_sources": [
+      ["AFAF · mektubun kamuya açıklandığı 20 Aralık duyurusu", "https://www.afaf.asso.fr/2026/12/20/skyclarys-omaveloxolone-une-mobilisation-essentielle-a-poursuivre-et-a-amplifier/"],
+      ["HAS · Şubat 2026 erken erişim yenileme kararı", "https://www.has-sante.fr/jcms/p_3859207/fr/skyclarys-omaveloxolone-traitement-de-l-ataxie-de-friedreich-af"],
+      ["HAS · Temmuz 2026 geri ödeme görüşü", "https://www.has-sante.fr/jcms/p_4186857"],
+      ["Fransa Sağlık Bakanlığı · kamuya açık ilaç veri tabanı", "https://base-donnees-publique.medicaments.gouv.fr/medicament/63167621/extrait"]
+    ],
+    "source_review": {
+      "checked_on": "2026-12-27",
+      "checked_label": "27 Aralık 2026"
+    },
+    "sections": [
+      [
+        "Ne oldu?",
+        "Biogen France Genel Müdürü Marina Vasiliou, Fransız Friedreich Ataksisi Derneği’ne (AFAF) gönderdiği 14 Aralık 2026 tarihli mektupta Skyclarys (omaveloxolone) için üçüncü kez erken erişim yenilemesi istemeyeceklerini bildirdi. AFAF mektubu 20 Aralık’ta yayımladı. Bu, Fransa’daki bir erişim programı hakkında şirket bildirimi; yeni bir klinik sonuç veya ruhsat kararı değil."
+      ],
+      [
+        "Fransa’da hastalar için ne değişebilir?",
+        "Şirketin bildirdiği takvime göre 5 Şubat 2027’den sonra yeni hastalar bu geçici program üzerinden tedaviye başlayamayacak. Şirket, o tarihte tedavisi süren hastalara geçiş kapsamında en çok bir yıl, yani en geç 5 Şubat 2028’e kadar ilaç sağlamayı öngörüyor. Bu, kalıcı geri ödeme taahhüdü değil. Fransa’da tedavi alan veya tedaviye başlamayı bekleyen kişiler kendi durumlarını reçeteyi düzenleyen uzman merkezle görüşmeli."
+      ],
+      [
+        "Ruhsat ve geri ödeme aynı şey değil",
+        "Skyclarys’in AB ruhsatı, Friedreich ataksisi olan 16 yaş ve üzeri kişiler için geçerli. Fransız sağlık otoritesinin (HAS) komisyonu Temmuz 2026’da geri ödeme lehine görüş verdi; bu görüş tek başına bir geri ödeme kararı veya fiyat anlaşması değil. 27 Aralık’ta kontrol edilen Fransa kamu ilaç kaydı ürünü olağan geri ödeme kapsamında göstermiyordu. Şirket mektubu, kalıcı erişim için görüşmelerin sürdüğünü belirtiyor. Bu gelişme Türkiye’de ruhsat, temin veya geri ödeme statüsünü değiştirmez."
+      ],
+      [
+        "Sıradaki doğrulanabilir adım",
+        "İzlenecek gelişme, Fransa’da geçici erişimden sonra uygulanacak koşulların yetkili makamlarca açıklanması veya kalıcı fiyat ve geri ödeme anlaşmasının resmen yayımlanması. Şirketin bildirdiği geçiş süresi bu anlaşmanın ne zaman ya da hangi koşullarla sonuçlanacağını göstermiyor."
+      ]
+    ]
+  },
+  {
     "id": "profa-2-gozlemsel-arastirma-2026",
     "topic_label": "PROFA 2.0 · Yaşam kalitesi ve bakım",
     "iso": "2026-10-26",
