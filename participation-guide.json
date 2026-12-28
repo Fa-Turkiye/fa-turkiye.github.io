@@ -42,11 +42,11 @@
     "source": "https://www.curefa.org/clinical-studies/a-study-of-sgt-212-gene-therapy-in-friedreichs-ataxia-falcon/"
   },
   "gv101": {
-    "label": "FA Faz II programı · aktif alım bu dosyada teyit edilmedi",
+    "label": "FA Faz IIa · merkez ön başvurusu var, genel kayıt farklı",
     "criteria": "Şirketin açıkladığı plan, yaklaşık 48 kişiye kadar 12 haftalık doz araştırmasını içeriyor. Planlanan kişi sayısı fiilen kaydedilmiş katılımcı sayısı değildir.",
-    "action": "NCT07870590 resmî kaydının son güncellemesini ve merkez durumunu kontrol edin. Bu dosya güncel yaş koşulu, açık merkez veya Türkiye’den kabul bilgisi vermiyor. IND izni, açık alım veya tedavi ruhsatı anlamına gelmez.",
-    "contact": "FA çalışmasına özgü katılımcı iletişimi bu kontrolde doğrulanmadı; adres tahmin edilmiyor.",
-    "source": "https://clinicaltrials.gov/study/NCT07870590"
+    "action": "28 Aralık 2026 kontrolünde Clinilabs 16–40 yaş için ön başvuru sunuyor. ClinicalTrials.gov NCT07870590 genel kaydı henüz alım başlamadı diyor. Güncel protokolü ve Türkiye’den başvuru koşullarını merkezle doğrulayın.",
+    "contact": "Clinilabs Eatontown: merkezin çalışma sayfasındaki ön değerlendirme formu.",
+    "source": "https://clinilabs.com/volunteer-study/friedreichs-ataxia-study/"
   },
   "ppl001": {
     "label": "Klinik öncesi · açık insan araştırması doğrulanmadı",

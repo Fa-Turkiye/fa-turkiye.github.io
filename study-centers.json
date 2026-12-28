@@ -449,8 +449,12 @@
           "url": "https://www.prnewswire.com/news-releases/graviton-bioscience-announces-fda-fast-track-designation-for-gv101-for-the-treatment-of-friedreichs-ataxia-302926880.html"
         },
         {
-          "label": "Clinilabs — araştırma merkezi ve iletişim",
-          "url": "https://clinilabs.com/contact/"
+          "label": "Clinilabs — çalışma ve ön başvuru",
+          "url": "https://clinilabs.com/volunteer-study/friedreichs-ataxia-study/"
+        },
+        {
+          "label": "FARA — çalışma ve merkez alım bilgisi",
+          "url": "https://www.curefa.org/clinical-studies/gv101-for-friedreichs-ataxia-fa-treatment/"
         }
       ],
       "locations": [
@@ -458,11 +462,12 @@
           "name": "CLINiLABS",
           "city": "Eatontown",
           "country": "US",
-          "sourceUrl": "https://clinicaltrials.gov/study/NCT07870590#contacts-and-locations",
+          "sourceUrl": "https://clinilabs.com/volunteer-study/friedreichs-ataxia-study/",
+          "note": "28 Aralık 2026: Clinilabs ön başvuru alıyor; FARA merkezi açık gösteriyor, ClinicalTrials.gov genel statüsü farklı.",
           "center": "merkez-us-eatontown-new-jersey-clinilabs-eatontown"
         }
       ],
-      "note": "Klinik kayıt Eatontown’da bir merkez gösteriyor. 15 Ekim 2026 tarihli çalışma durumu henüz katılımcı alımı başlamadı olarak yayımlandı."
+      "note": "28 Aralık 2026 kontrolü: Eatontown merkezi ön başvuru alıyor; ClinicalTrials.gov’daki 15 Ekim tarihli genel durum henüz alım başlamadı. Güncel uygunluk koşullarını merkezle doğrulayın."
     },
     {
       "id": "NCT07681713",
