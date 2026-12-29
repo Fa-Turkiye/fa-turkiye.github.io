@@ -4,20 +4,21 @@
     "drug": "gv101",
     "iso": "2026-12-14",
     "date": "14 Aralık 2026",
+    "updated_iso": "2026-12-29",
     "category": "clinical",
-    "title": "GV101 Faz IIa: Clinilabs ön başvuru alıyor, genel kayıt henüz güncellenmedi",
-    "summary": "Clinilabs, ABD’nin Eatontown merkezinde 16–40 yaş grubuna yönelik GV101 çalışma sayfasını 14 Aralık’ta yayımladı. FARA merkezi alıma açık gösteriyor; ClinicalTrials.gov genel durumu hâlâ “henüz alım başlamadı” olarak listeliyor. Bu, ilk doz veya klinik sonuç duyurusu değil.",
+    "title": "GV101 Faz IIa: katılım ölçütleri güncellendi, genel alım statüsü değişmedi",
+    "summary": "ClinicalTrials.gov’un 28 Aralık güncellemesi, belirli koşulları karşılayan yürüyemeyen kişileri de katılım ölçütlerinde listeliyor. Genel kayıt hâlâ “henüz alım başlamadı” diyor. Clinilabs’ın 14 Aralık’ta yayımladığı ön başvuru sayfası açık; ilk doz veya klinik sonuç duyurulmadı.",
     "primary_source": ["Clinilabs · Eatontown çalışma ve ön başvuru sayfası", "https://clinilabs.com/volunteer-study/friedreichs-ataxia-study/"],
     "secondary_sources": [
       ["FARA · GV101 çalışması ve merkez durumu", "https://www.curefa.org/clinical-studies/gv101-for-friedreichs-ataxia-fa-treatment/"],
-      ["ClinicalTrials.gov · NCT07870590", "https://clinicaltrials.gov/study/NCT07870590"]
+      ["ClinicalTrials.gov · NCT07870590 · 28 Aralık kayıt güncellemesi", "https://clinicaltrials.gov/study/NCT07870590"]
     ],
-    "source_review": {"checked_on": "2026-12-28", "checked_label": "28 Aralık 2026"},
+    "source_review": {"checked_on": "2026-12-29", "checked_label": "29 Aralık 2026"},
     "sections": [
-      ["Ne oldu?", "Clinilabs’ın sayfa üstverisinde yayımlanma tarihi 14 Aralık 2026 olarak yer alıyor; bu, merkezin alıma başladığı kesin tarih değil. 28 Aralık kontrolünde merkez ön değerlendirme formu sunuyordu ve FARA, Clinilabs’ı aktif alımda gösteriyordu. ClinicalTrials.gov’daki 15 Ekim tarihli genel durum ise “henüz alım başlamadı” olarak kalmıştı. Kanıt düzeyi: merkez başvuru ilanı ve klinik çalışma kaydı; sonuç verisi değil."],
+      ["Ne oldu?", "Clinilabs, Eatontown’daki çalışma için ön başvuru sayfasını 14 Aralık 2026’da yayımladı. ClinicalTrials.gov, çalışma kaydının güncellenmiş sürümünü 28 Aralık’ta yayımladı. 29 Aralık kontrolünde merkez ön değerlendirme formu sunuyordu; FARA merkezi alıma açık gösteriyor, genel ClinicalTrials.gov statüsü ise hâlâ “henüz alım başlamadı” diyordu. Bu tarihler alımın başladığı günü göstermez. Kanıt düzeyi: merkez duyurusu ve klinik çalışma kaydı; sonuç verisi değil."],
       ["Faz IIa çalışması neyi ölçüyor?", "Kayıt 16–40 yaş aralığında yaklaşık 48 katılımcı hedefliyor; bu, kayıt olmuş kişinin sayısı değil. İlk 12 hafta için rastgele atamalı, çift kör, plasebo kontrollü bir doz araştırması planlanıyor. Kandaki olgun frataxin proteini başlıca etkinlik ölçümü; kalple ilişkili troponin ve nörolojik muayeneye dayalı mFARS puanı ayrı ölçümler. Frataxin düzeyindeki bir değişim, hastanın işlevinde iyileşme kanıtı olmaz. Bu kaynaklarda ilk doz veya insanlarda FA etkinlik sonucu açıklanmıyor."],
-      ["Katılım koşulları neden merkezle doğrulanmalı?", "Clinilabs, yürüyebilen veya yürüyemeyen ancak dik oturabilen kişilere ön başvuru imkânı tarif ediyor; FARA ise yürüyebilme koşulu yazıyor. Omaveloxolone kullanımına ilişkin bekleme süresinin referans noktası ve süresi de kaynaklarda farklı veriliyor. Bu ifadelerden tek başına uygunluk sonucu çıkarılmamalı. Çalışma ekibine güncel protokolü sorun; mevcut ilacınızı başvuru amacıyla kendi başınıza kesmeyin."],
-      ["Sıradaki doğrulanabilir adım", "Merkezden güncel uygunluk koşullarının ve ön değerlendirmenin hangi aşamada olduğunun teyidi, ardından resmî kaydın güncellenmesi izlenebilir. ABD’de merkez listelenmesi Türkiye’den başvuru, seyahat desteği veya kabul garantisi değildir; Türkiye’de açık merkez doğrulanmadı."]
+      ["Güncel kayıt kimleri kapsıyor?", "Yaş aralığı 16–40 olarak kaldı. Kayıt, yürüyebilenlerin yanı sıra tekerlekli sandalyesini kullanabilen ve ayakta durmayı ya da yürümeyi gerektirmeyen bazı günlük işleri yapabilen kişileri de listeliyor. Başlangıç ve tarama muayenelerinde mFARS puanının 20–80 aralığında olması gibi ek koşullar var. Omaveloxolone için kayıt, taramadan önce en az 4 hafta, ilk araştırma dozundan önce toplam 8 hafta bekleme koşulu belirtiyor. FARA sayfası yürüyebilme koşulu yazdığı için sayfalar farklı okunabiliyor. Bu ölçütler kişisel uygunluk kararı değildir; başvuru amacıyla ilacınızı kendi başınıza kesmeyin."],
+      ["Sıradaki doğrulanabilir adım", "Ön değerlendirmenin hangi aşamada olduğunu ve size uygulanacak güncel protokolü çalışma ekibinden doğrulayın. ABD’de merkez listelenmesi Türkiye’den başvuru, seyahat desteği veya kabul garantisi değildir; Türkiye’de açık merkez doğrulanmadı."]
     ]
   },
   {
