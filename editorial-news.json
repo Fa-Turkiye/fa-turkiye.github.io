@@ -1,5 +1,27 @@
 [
   {
+    "id": "fa-gen-rna-tasiyicilari-derleme-2026",
+    "topic_label": "Gen ve RNA araştırmaları · Taşıyıcılar",
+    "iso": "2026-12-28",
+    "date": "28 Aralık 2026",
+    "category": "publication",
+    "title": "FA’da gen ve RNA temelli yaklaşımlar: Yeni derleme, hedef dokulara ulaşmanın güçlüklerini ele alıyor",
+    "summary": "Journal of Controlled Release’te yayımlanan derleme, Friedreich ataksisi için araştırılan gen ve RNA temelli yaklaşımları hedef hücreye ulaştırmada kullanılan viral taşıyıcıları ve nanopartikülleri inceliyor. Yeni hasta verisi veya klinik etkinlik sonucu sunmuyor.",
+    "primary_source": [
+      "Journal of Controlled Release · Fan ve ark. · hakemli derleme, kabul edilmiş çevrimiçi sürüm",
+      "https://www.sciencedirect.com/science/article/abs/pii/S0168365926010734"
+    ],
+    "secondary_sources": [
+      ["PubMed · yayın kaydı · PMID 43250908", "https://pubmed.ncbi.nlm.nih.gov/43250908/"]
+    ],
+    "source_review": {"checked_on": "2026-12-30", "checked_label": "30 Aralık 2026"},
+    "sections": [
+      ["Ne oldu?", "Qingqing Fan ve çalışma arkadaşlarının derlemesi 28 Aralık 2026’da Journal of Controlled Release’te çevrimiçi yayımlandı (DOI: 10.1016/j.jconrel.2026.115669). Bu haber, makaledeki yazar değerlendirmelerinin özetidir. Kanıt düzeyi: mevcut araştırmaları tartışan hakemli derleme. Yeni bir hasta örneklemi, klinik çalışma fazı veya çalışma sonucu yok. Kaynak kontrolünde makale, dergi sayısına henüz atanmamış kabul edilmiş sürüm olarak görünüyordu."],
+      ["Yazarlar neyi karşılaştırıyor?", "Derleme, frataxin üretimini artırmayı hedefleyen gen ekleme, haberci RNA (mRNA), gen düzenleme ve genin baskılanmasını azaltma yaklaşımlarını ele alıyor. Bu yöntemlerin her biri genetik materyalin doğru hücreye ulaşmasını gerektiriyor. Yazarlar, adeno-ilişkili virüs (AAV) temelli taşıyıcılarla lipid nanopartiküller gibi virüs kullanılmayan taşıyıcıları tartışıyor. Kalp, beyincik ve duyu sinirlerine ait hücre kümeleri farklı hedefler; bir dokuda elde edilen sonuç başka bir dokuya genellenemez."],
+      ["Hastalar için ne anlama geliyor?", "Derleme hangi taşıyıcının hastalarda daha iyi sonuç verdiğini göstermiyor. Hedef dokuya ulaşmak ve o dokuda frataxin düzeyini artırmak, hastanın hareket veya kalp işlevinde yarar göstermekten farklı. Yazarlar ayrıca etkinin ne kadar sürdüğünü, güvenliliği ve bağışıklık yanıtını açık araştırma konuları olarak ele alıyor. Yayın yeni bir tedavi seçeneği, katılımcı alımı veya ruhsat duyurusu değil."]
+    ]
+  },
+  {
     "id": "gv101-clinilabs-on-basvuru-2026",
     "drug": "gv101",
     "iso": "2026-12-14",
