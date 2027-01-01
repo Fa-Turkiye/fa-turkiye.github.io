@@ -1,5 +1,24 @@
 [
   {
+    "id": "fa-kalpte-frataxin-olcum-yontemi-2026",
+    "topic_label": "FA kardiyomiyopatisi · Biyobelirteç ölçümü",
+    "iso": "2026-12-31",
+    "date": "31 Aralık 2026",
+    "category": "publication",
+    "title": "FA’da kalp dokusundaki olgun frataxini ölçmek için bir laboratuvar yöntemi doğrulandı",
+    "summary": "Analytical Chemistry’de yayımlanan çalışmada, beş FA ve on kontrol otopsi kalp örneği incelendi. Yöntem, FA örneklerinde çok düşük olgun frataxin düzeylerini ölçebildi. Bu, bir tedavi denemesi veya klinik iyileşme bulgusu değil.",
+    "primary_source": ["Analytical Chemistry · Rojsajjakul ve ark. · hakemli makalenin PubMed özeti", "https://pubmed.ncbi.nlm.nih.gov/43261824/"],
+    "secondary_sources": [
+      ["ACS Publications · makalenin DOI bağlantısı", "https://doi.org/10.1021/acs.analchem.6c06475"]
+    ],
+    "source_review": {"checked_on": "2027-01-01", "checked_label": "1 Ocak 2027"},
+    "sections": [
+      ["Ne oldu?", "Rojsajjakul, Lynch, Mesaros ve Blair’in çalışması 31 Aralık 2026’da Analytical Chemistry’de çevrimiçi yayımlandı (DOI: 10.1021/acs.analchem.6c06475). Bu haber, araştırmacıların yayımlanan özetindeki bulguları aktarır. Kanıt düzeyi: insan otopsi dokusunda laboratuvar yöntem doğrulaması. Katılımcılara bir tedavi verilmedi; klinik çalışma fazı yok."],
+      ["Yöntem neyi ölçtü?", "Araştırmacılar, olgun frataxin proteinini kütle spektrometrisiyle ölçtü ve ölçümün kalp dokusunda çok düşük düzeylerde ne kadar güvenilir olduğunu bilinen miktarda protein ekleyerek sınadı. Beş FA kalp örneğinde ortalama 0,03 ng/mg, on kontrol kalp örneğinde 4,9 ng/mg olgun frataxin ölçüldü. Bunlar iki küçük doku grubunun ortalamaları; bir tedaviden önce ve sonra ölçülen değerler değil."],
+      ["Hastalar için ne anlama geliyor?", "Bu yöntem, frataxini artırmayı amaçlayan araştırmalarda kalp dokusundaki protein miktarını ölçmeye yardımcı olabilir. Çalışma, kan ölçümünün kalp dokusunu ne ölçüde yansıttığını veya frataxin artışının kalp işlevinde iyileşme sağlayıp sağlamadığını göstermiyor. Ölçüm yönteminin doğrulanması, biyobelirtecin klinik yararın yerine geçebileceğinin doğrulanması değildir."]
+    ]
+  },
+  {
     "id": "fa-gen-rna-tasiyicilari-derleme-2026",
     "topic_label": "Gen ve RNA araştırmaları · Taşıyıcılar",
     "iso": "2026-12-28",
